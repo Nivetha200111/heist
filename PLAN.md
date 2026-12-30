@@ -2,7 +2,7 @@
 
 **Status: approved on 2026-12-30 with 6 pages, judged after 5 extra
 recordings. No results exist yet.** The scorer, learner, asker, runner and replay page are
-built and tested with a stand-in for the model. No paid call has been made.
+built. The practice seed ran on 2026-12-30 and does not count.
 
 Question: with the same number of recordings, do the ones Heist asks for give a
 more accurate rule map than random ones?
@@ -185,6 +185,11 @@ assumed, so these estimates are lower than before.
 | Claude Sonnet 5.6 | $16 | $19 | $29 |
 | Claude Haiku 5.5 | $1 | $1 | $1 |
 
+- **The practice seed really cost $2.17** (31 calls), so the 5 counted seeds should cost
+  about $11. The table above was far too high, because the model thought much less than I
+  guessed and caching saved more than I counted on.
+- Practice scores, not counted: at 5 extra recordings, asked 98% and random 65%.
+  At 10, asked 100% and random 79%. No prompt was changed after seeing them.
 - The thinking length is a guess. The practice seed will show the real cost, and I
   will report it before the counted seeds.
 - The code will stop at a **$60 total**.
@@ -228,10 +233,10 @@ Wikipedia". Not "it cracked Wikipedia".
 2. ~~Settings, accounts, pages, answer key, scenario list, and the pool/exam split.~~ Done.
 3. ~~Recorder, then record every scenario once.~~ Done.
 4. ~~Scorer, tested with the true rules (48 of 48) and an empty map (0).~~ Done.
-5. Learner and asker: ~~built, dry run passed.~~ Then the practice seed. Report its cost.
+5. Learner and asker: ~~built, dry run passed, practice seed run and its cost reported.~~ Done.
 6. Commit the final prompts, run 5 seeds, plot accuracy against number of recordings.
 7. Write up the result. If it fails, the first line says so.
-8. Put the replay page on Railway, behind a password until you say it can be public. Only
+8. ~~Put the replay page on Railway~~ (practice run is up; update it after the counted seeds), behind a password until you say it can be public. Only
    `dist/` is uploaded, never the repo, because the repo has the answer key in it.
 
 **What may change after the practice seed:** only fixes for crashes and badly formed
