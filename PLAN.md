@@ -24,20 +24,25 @@ choose. The model knows how Wikipedia works in general, but not our settings.
 - Which pages are locked, and for whom. Editing and moving are locked separately.
 - Who is allowed to move pages at all.
 
-**What I found in the source** (I have read it, but **have not started the app**)
+**What the app really does.** On 2026-12-30 I ran it here with throwaway settings and
+4 test pages, and tried 17 edits and moves in a real browser. All 17 outcomes matched
+the source, and the database confirmed which changes were saved.
 
 - The "this page is protected" message is the same at every lock level. A refusal
   shows that a page is locked, but not who could get in.
-- Someone who is allowed to edit a locked page sees a notice about the lock. So
-  successful edits can teach more than refusals.
+- Someone who is allowed to edit or move a locked page sees a notice that spells out
+  both of its locks. So successes can teach more than refusals.
+- A refused move lists the groups that are allowed to move pages.
+- The page tabs show whether this person can edit the page and whether they can move it.
 - Locking a page against edits also stops people moving it, even if its move setting
   is open.
 - One refusal can list two reasons at once.
+- On a page locked for trusted editors, the notice's first line wrongly says "only
+  administrators can edit it". The line under it is right. Both arms see this.
 
-**First check after approval:** start the app and click through an edit, a move and
-each kind of refusal. MediaWiki needs PHP 8.3 or newer, which isn't on this machine.
-I would download a portable copy of PHP. Docker is the fallback, and it wasn't
-running when I checked. If neither works, I stop and come back to you.
+**Setup:** `scripts/get_app.py` downloads MediaWiki and a portable PHP 8.3 and checks
+both against fixed checksums. `scripts/setup_app.py` installs a private copy that only
+this machine can reach. No Docker needed.
 
 ## 2. How the test works
 
@@ -102,14 +107,19 @@ recording would clear up the most.
 | 8 | No | Simple | 87% | 92% | 4 points | about 0% | 15 |
 | 8 | Yes | Simple | 76% | 84% | 8 points | about 30% | 30 |
 | 8 | Yes | Smart | 75% | 87% | 12 points | about 74% | 20 |
-| **6 (this plan)** | **Yes** | Simple | 75% | 89% | 14 points | **about 92%** | 20 |
+| 6 | Yes | Simple | 75% | 89% | 14 points | about 92% | 20 |
+| **6, with the clues real screens show (this plan)** | **Yes** | Simple | 86% | 98% | 12 points | **about 82%** | 20 |
 | 5 | Yes | Simple | 85% | 99% | 14 points | about 89% | 15 |
 
 - **We chose 6 pages over 8 before any results.** With 8, Heist could be useful and
   still fail, because 13 recordings can't cover 8 pages well. Going down to 6 gives
   Heist more room to win, so the final report must say so.
+- **Real screens give away more than I had assumed.** The last row adds the clues seen
+  in the running app. Random recordings gain most, so the gap shrinks to 12 points.
+- **We show the learner the whole screen.** Hiding the page tabs would raise the chance
+  of passing to about 95%, but that would tilt the test towards Heist.
 - **A lucky pass is unlikely.** If asking were no better than random, Heist would pass
-  about 1 time in 100.
+  about 1 time in 100 or less.
 
 These figures are rough. An earlier simulation gave 8 pages a gap of about 18 points,
 but it wrongly assumed that refusals reveal the lock level. This table replaces it.
@@ -147,7 +157,9 @@ doesn't have. It needs a Claude Console account with credits. Either:
 
 | Risk | What I'll do |
 |---|---|
-| **The app doesn't start.** It is bigger than a small demo app and needs PHP. | Check this first, before building anything else. |
+| ~~The app doesn't start.~~ | Checked on 2026-12-30: it runs, and edits, moves and refusals all work. |
+| **Slow recording.** The first loads take many seconds, later attempts 1 to 23. | Warm the app up first, and turn page scripts off, which MediaWiki supports. |
+| **Menus push the message off the screenshot.** | Use the classic Wikipedia look, and check the message is visible in every recording. |
 | **The real screens differ from the source I read.** | Compare every recorded outcome with the answer key. If they disagree, the real app wins. |
 | **The model already knows Wikipedia's usual rules.** | Use settings that differ from the real site. Both arms get the same benefit. |
 | **The number of pages affects the odds.** See section 3. | Fixed at 6 before anything was built. It doesn't change again. |
@@ -162,7 +174,7 @@ Wikipedia". Not "it cracked Wikipedia".
 
 ## 6. Order of work after approval
 
-1. Download script (fixed version 1.47.2), start the app, click through every step.
+1. ~~Download script (fixed version 1.47.2), start the app, click through every step.~~ Done.
 2. Settings, accounts, pages, answer key, scenario list, and the pool/exam split.
 3. Recorder, then record every scenario once.
 4. Scorer, tested with the answer key (should score 100%) and an empty map (0%).
