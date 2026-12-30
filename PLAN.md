@@ -1,6 +1,6 @@
 # Heist kill test: plan
 
-**Status: waiting for approval. Nothing is built and no results exist yet.**
+**Status: approved on 2026-12-30 with 6 pages. No results exist yet.**
 
 Question: with the same number of recordings, do the ones Heist asks for give a
 more accurate rule map than random ones?
@@ -42,8 +42,8 @@ running when I checked. If neither works, I stop and come back to you.
 ## 2. How the test works
 
 **Scenario:** one account tries one action on one page, such as "an account made 5
-days ago with 20 edits tries to move the page Volcano". There are 160: 10 kinds of
-account, 8 pages and 2 actions.
+days ago with 20 edits tries to move the page Volcano". There are 120: 10 kinds of
+account, 6 pages and 2 actions.
 
 **Accounts:** not logged in, six ordinary accounts of different ages and edit counts,
 a trusted editor, an administrator, and a blocked user. The age and edit count are
@@ -53,8 +53,8 @@ written in the scenario, so both arms see them.
 protected; must log in and page protected; not allowed to move and page protected.
 The reason has to be right, not just "refused".
 
-**Pool and exam:** code lists every combination and splits them once at random: 96
-for the pool both arms pick from, and 64 for the exam. The exam scenarios are never
+**Pool and exam:** code lists every combination and splits them once at random: 72
+for the pool both arms pick from, and 48 for the exam. The exam scenarios are never
 shown to the learner or the asker.
 
 1. **Recorder:** resets the app, runs a scenario with Playwright, and saves
@@ -78,7 +78,7 @@ chosen by the asker. There are 5 seeds, plus one practice seed that is never cou
 - I have read the rules, so I could leak hints by accident. The prompts and the
   rule-map format will use only what is visible on screen or in the scenario.
 - The report will also show the score from always guessing the commonest outcome,
-  which was 36% in the simulation.
+  which was 42% in the simulation.
 
 ## 3. Pass rule (fixed before any results)
 
@@ -100,14 +100,14 @@ recording would clear up the most.
 | Pages | Reason must be right? | Asker | Random | Asked | Gap | Chance of passing | Simulated seeds |
 |---|---|---|---|---|---|---|---|
 | 8 | No | Simple | 87% | 92% | 4 points | about 0% | 15 |
-| **8 (this plan)** | **Yes** | Simple | 76% | 84% | 8 points | **about 30%** | 30 |
-| **8 (this plan)** | **Yes** | Smart | 75% | 87% | 12 points | **about 74%** | 20 |
-| 6 | Yes | Simple | 75% | 89% | 14 points | about 92% | 20 |
+| 8 | Yes | Simple | 76% | 84% | 8 points | about 30% | 30 |
+| 8 | Yes | Smart | 75% | 87% | 12 points | about 74% | 20 |
+| **6 (this plan)** | **Yes** | Simple | 75% | 89% | 14 points | **about 92%** | 20 |
 | 5 | Yes | Simple | 85% | 99% | 14 points | about 89% | 15 |
 
-- **8 pages is a hard test.** Heist could be useful and still fail, because 13
-  recordings can't cover 8 pages well.
-- **6 pages has more room**, with the same pass rule and the same number of model calls.
+- **We chose 6 pages over 8 before any results.** With 8, Heist could be useful and
+  still fail, because 13 recordings can't cover 8 pages well. Going down to 6 gives
+  Heist more room to win, so the final report must say so.
 - **A lucky pass is unlikely.** If asking were no better than random, Heist would pass
   about 1 time in 100.
 
@@ -150,7 +150,7 @@ doesn't have. It needs a Claude Console account with credits. Either:
 | **The app doesn't start.** It is bigger than a small demo app and needs PHP. | Check this first, before building anything else. |
 | **The real screens differ from the source I read.** | Compare every recorded outcome with the answer key. If they disagree, the real app wins. |
 | **The model already knows Wikipedia's usual rules.** | Use settings that differ from the real site. Both arms get the same benefit. |
-| **8 pages may be too hard to pass.** See section 3. | Settle the number of pages before anything is built, then don't change it. |
+| **The number of pages affects the odds.** See section 3. | Fixed at 6 before anything was built. It doesn't change again. |
 | **5 seeds is few.** | Report every seed, not just the average. 10 seeds would cost about twice as much. |
 | **The learner is too weak to generalise.** | Look at the rule maps from the practice seed before spending on the counted seeds. |
 | **The rule-map format gives hints.** Plain code can only apply rules written in a fixed format, and that format decides what a rule can mention. | Keep it the same for both arms, and commit it before the practice seed. |
