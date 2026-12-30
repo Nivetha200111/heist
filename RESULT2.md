@@ -1,7 +1,7 @@
 # Round 2 result: it passed
 
 After 5 extra recordings, the ones Heist asked for gave a more accurate rule map than random
-ones, by more than the bar we had set. This is on one app, in five runs.
+ones, by more than the bar I had set. This is on one app, in five runs.
 
 | Pass rule, fixed beforehand | Needed | Got |
 |---|---|---|

@@ -46,7 +46,7 @@ section{padding:0 clamp(18px,5vw,80px)}
 footer{background:var(--ink);color:#fff;padding:34px clamp(18px,5vw,80px);font-weight:600;font-size:21px}
 @media(max-width:900px){body{font-size:18px}.hero h1{margin-top:8px}.peek{position:relative;width:calc(100% + 36px);margin:auto -18px 0;aspect-ratio:1.75}.peek img{width:172%;left:-33%;top:-13%}.go{margin:26px 0 34px}
  .stick{display:flex;flex-direction:column;gap:12px;padding:16px 0 14px}.cap,.steps{padding:0 18px}.cap{min-height:142px;font-size:27px}.cap p{margin-top:7px;font-size:17px}.screen{aspect-ratio:1.5;flex:none}.pic{top:-6%}
- .book{margin:0 18px;padding:11px 14px;flex:0 1 auto}.book h3{font-size:14px;margin-bottom:5px}.book li{font-size:15px;padding:5px 0;min-height:0;border-top-width:1px;line-height:1.15}.steps{margin-top:auto;font-size:14px}
+ .book{margin:0 18px;padding:11px 14px;flex:0 1 auto}.book h3{font-size:14px;margin-bottom:5px}.book li{font-stretch:84%;font-size:16px;padding:5px 0;min-height:0;border-top-width:1px;line-height:1.15}.steps{margin-top:auto;font-size:14px}
  .nums,.next dl div{grid-template-columns:1fr}.nums{gap:34px}.nums b{font-size:47vw}.nums div+div b{font-size:31vw}.eng dl{grid-template-columns:1fr;gap:4px}.eng dd{margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -68,7 +68,7 @@ footer{background:var(--ink);color:#fff;padding:34px clamp(18px,5vw,80px);font-w
  </div>
 </section>
 <section class="result" id="result">
- <h2>Then we tested it on situations it had never seen.</h2>
+ <h2>Then I tested it on situations it had never seen.</h2>
  <div class="nums"><div><b id="a">–</b><p>of answers right when it chose what to watch</p></div><div><b id="b">–</b><p>right when it was shown random recordings instead</p></div></div>
  <p class="plain">Each question was like: “Can this person rename this page? If not, why not?” It saw the same number of recordings both times. The only difference was that one time it got to ask. Scores are averages of five tests.</p>
 </section>
@@ -88,24 +88,24 @@ const $ = (id) => document.getElementById(id), still = matchMedia("(prefers-redu
 const h = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 // What the page says at each step of run 1. The rules are the AI's own, put in plainer words; sealed/check_page.py checks them against its saved maps.
 const STEPS = [
-  { rec: 0, head: "It starts by watching.", sub: "Hazel edits a page on a small wiki. It works." },
-  { rec: 1, head: "Willow tries to rename a page.", sub: "Refused. The page is locked, but the app doesn't say who has the key." },
-  { rec: 2, head: "Aspen tries. Refused too.", sub: "That's all we give it: three recordings." },
+  { rec: 0, head: "It starts by watching.", sub: "A regular user edits a page on a small test wiki. It works. (Names on the screens are made-up accounts.)" },
+  { rec: 1, head: "A trusted editor tries to rename a page.", sub: "Refused. The page is locked, but the app doesn't say who has the key." },
+  { rec: 2, head: "A regular user tries. Refused too.", sub: "That's all it gets to start with: three recordings." },
   { rec: 2, head: "It writes down what it knows, and what it doesn't.", sub: "Four pages are still a mystery. It can ask to see five more recordings." },
   { rec: 3, head: "So it asks to watch the boss.", sub: "Like a new hire saying “can you show me?” The administrator's screen spells the rule out." },
-  { rec: 4, head: "That worked, so it asks again.", sub: "Same person, next mystery page: Harbour." },
-  { rec: 5, head: "And again.", sub: "Comet turns out to have a different rule." },
-  { rec: 6, head: "One mystery page left.", sub: "Ordinary users can't touch Orchid at all." },
+  { rec: 4, head: "That worked, so it asks again.", sub: "Same person, next mystery page: one called Harbour." },
+  { rec: 5, head: "And again.", sub: "The Comet page turns out to have a different rule." },
+  { rec: 6, head: "One mystery page left.", sub: "Regular users can't touch the Orchid page at all." },
   { rec: 7, head: "Last question: how new is too new?", sub: "It asks to watch someone who joined 5 days ago. Refused. So 5 days is still too new." },
 ];
 const RULES = [
   { at: 3, text: "Blocked people can't change anything." },
   { at: 3, text: "You have to log in to rename a page." },
-  { at: 3, text: "Only administrators can change Glacier." },
-  { at: 4, page: "Volcano", text: "Only administrators can rename Volcano." },
-  { at: 5, page: "Harbour", text: "Anyone can edit Harbour, but new accounts can't rename it." },
-  { at: 6, page: "Comet", text: "Only trusted editors and administrators can rename Comet." },
-  { at: 7, page: "Orchid", text: "Only trusted editors and administrators can change Orchid." },
+  { at: 3, text: "Only administrators can change the Glacier page." },
+  { at: 4, page: "Volcano", text: "Only administrators can rename the Volcano page." },
+  { at: 5, page: "Harbour", text: "New accounts can't rename the Harbour page." },
+  { at: 6, page: "Comet", text: "Only trusted editors and admins can rename the Comet page." },
+  { at: 7, page: "Orchid", text: "Only trusted editors and admins can change the Orchid page." },
   { at: 8, guess: "A guess: very new accounts can't rename pages.", text: "At 5 days old, an account is too new to rename pages." },
 ];
 let D, films, step = -1, turn = 0;
@@ -116,7 +116,7 @@ function screen(s, mark) {
 }
 function book(n, fresh) {
   RULES.forEach((r, i) => {
-    const li = $("rules").children[i], done = n >= r.at, words = done ? r.text : r.page ? `${r.page}: no idea yet` : r.guess || r.text;
+    const li = $("rules").children[i], done = n >= r.at, words = done ? r.text : r.page ? `${r.page} page: no idea yet` : r.guess || r.text;
     li.className = n < 3 ? "off" : done ? "" : r.page ? "blank" : "guess"; if (li.textContent !== words) li.firstChild.textContent = words;
     if (fresh && done && r.at === n) { li.classList.add("new"); if (n > 3 && $("book").scrollHeight > $("book").clientHeight) $("book").scrollTop = li.offsetTop - $("book").offsetTop - 60; }
   });

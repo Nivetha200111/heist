@@ -4,6 +4,7 @@ Usage: python scripts/build_site.py && python video/make.py [--stills DIR]
 Needs ffmpeg on the PATH. Writes video/heist-linkedin.mp4.
 """
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,29 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-FPS, WORKERS, BASE = 30, 4, "http://heist.test/"
+FPS, WORKERS, BASE = 30, 9, "http://heist.test/"
+
+VOICE = json.loads((ROOT / "video/voice.json").read_text(encoding="utf-8"))
+SPOKEN = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ROOT / "video/voice.mp3")], capture_output=True, text=True, check=True).stdout)
+
+
+def when(t):
+    """Where a moment in voice.mp3 lands in the video, after the added pauses."""
+    return round(VOICE["lead"] + t + sum(extra for at, extra in VOICE["pauses"] if t > at), 3)
+
+
+def timeline():
+    # scenes start a touch before their line, so the picture is there when the voice is
+    scenes = [{k: (max(0, when(v) - .15) if k == "start" else when(v)) for k, v in s.items()} for s in VOICE["scenes"]]
+    scenes[0]["start"] = 0
+    return {"length": when(SPOKEN) + VOICE["tail"], "scenes": scenes}
+
+
+def voice_filter():
+    cuts = [0, *(at for at, _ in VOICE["pauses"]), SPOKEN]; extra = [e for _, e in VOICE["pauses"]] + [VOICE["tail"]]
+    parts = [f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,apad=pad_dur={e}[p{i}]" for i, (a, b, e) in enumerate(zip(cuts, cuts[1:], extra))]
+    joined = "".join(f"[p{i}]" for i in range(len(parts)))
+    return ";".join(parts) + f";{joined}concat=n={len(parts)}:v=0:a=1,adelay={int(VOICE['lead'] * 1000)}:all=1,volume=3.3dB,alimiter=limit=0.84:level=false,aresample=48000,pan=stereo|c0=c0|c1=c0[a]"
 
 
 def serve(route):
@@ -23,6 +46,8 @@ def serve(route):
         im = Image.open(ROOT / "dist/shots" / name[4:]).convert("RGB"); out = io.BytesIO()
         im.resize((im.width * 2, im.height * 2), Image.LANCZOS).save(out, "PNG")
         return route.fulfill(body=out.getvalue(), content_type="image/png")
+    if name == "voice.json":
+        return route.fulfill(json=timeline())
     path = ROOT / ("video/scene.html" if name == "scene.html" else f"dist/{name}")
     return route.fulfill(path=path) if path.is_file() else route.fulfill(status=404)
 
@@ -48,7 +73,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         with ProcessPoolExecutor(WORKERS) as pool:
             list(pool.map(shoot, [(tmp, [(n, n / FPS) for n in range(k, total, WORKERS)]) for k in range(WORKERS)]))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
-                        "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                        "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-movflags", "+faststart", str(ROOT / "video/heist-linkedin.mp4")], check=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", "-i", str(ROOT / "video/voice.mp3"),
+                        "-filter_complex", "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];" + voice_filter(), "-map", "[v]", "-map", "[a]", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                        "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(ROOT / "video/heist-linkedin.mp4")], check=True)
     print(f"{length:.1f}s, {total} frames")

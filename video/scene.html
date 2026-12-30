@@ -7,7 +7,7 @@
 h1,h2{margin:0;font-weight:800;font-stretch:84%;letter-spacing:-.018em;line-height:.98}
 #hook{background:#ff5230;z-index:5}#hook h1{font-size:73px}#hook h1 span{background:linear-gradient(#ffd400,#ffd400) no-repeat 0 60%/0 88%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #peek{position:absolute;left:34px;right:0;bottom:0;height:206px;overflow:hidden;background:#fff}#peek img{position:absolute;width:950px;left:-172px;top:-66px}
-#idea{background:#ff5230;z-index:4}#idea h1{font-size:66px}#idea p{font-size:27px;font-weight:600;line-height:1.25;margin:26px 0 0}
+#idea{background:#ff5230;z-index:4}#idea h1{font-size:62px}#idea p{font-size:27px;font-weight:600;line-height:1.25;margin:26px 0 0}
 #cap{position:absolute;left:26px;right:26px;top:24px;color:#fff}#cap h2{font-size:42px}#cap p{margin:9px 0 0;font-size:23px;line-height:1.2;font-weight:600;color:#ffcfc4}
 #screen{position:absolute;left:0;width:540px;overflow:hidden;background:#f6f6f6}#screen img{position:absolute;max-width:none}
 #mark{position:absolute;outline:4px solid #ffd400;box-shadow:0 0 0 2000px #130a1280}
@@ -21,27 +21,27 @@ h1,h2{margin:0;font-weight:800;font-stretch:84%;letter-spacing:-.018em;line-heig
 <div id="screen"><img id="pic"><i id="mark"></i><b id="chip"></b></div>
 <div id="book"><h3>The rulebook it's writing</h3></div>
 <div class="panel" id="hook"><h1>Most workplace software has rules <span>nobody wrote down.</span></h1><div id="peek"><img id="peekpic"></div></div>
-<div class="panel" id="idea"><h1>This AI works them out by watching.</h1><p>Like a new hire would. Here's a replay of a real run.</p></div>
-<div class="panel" id="result"><h2>Then we tested it on situations it had never seen.</h2><b id="a"></b><p>right when it chose what to watch</p><b id="b"></b><p>right with random recordings</p><small>Average of five tests on one app: our own copy of the software behind Wikipedia.</small></div>
+<div class="panel" id="idea"><h1>So I built an AI that works them out by watching.</h1><p>Like a new hire would. Here's a replay of a real run.</p></div>
+<div class="panel" id="result"><h2>Then I tested it on situations it had never seen.</h2><b id="a"></b><p>right when it chose what to watch</p><b id="b"></b><p>right with random recordings</p><small>Average of five tests on one app: my own copy of the software behind Wikipedia.</small></div>
 <div class="panel" id="end"><h1>Heist</h1><p>An AI that watches, asks, and writes the missing rulebook.</p><small>Built by Nivetha<br>Link in the post</small></div>
 <script>
 const $ = (id) => document.getElementById(id), clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; }, mix = (a, b, k) => a + (b - a) * k;
 const WIDE = [176, 0, 824], NEAR = [186, 72, 560], NOTE = [232, 366, 590], LEVELS = [240, 408, 640];  // LEVELS: the log line naming each lock level
-// Every caption is ours; the rules and recordings come from the published page and its data.
+// The captions are written by hand; the rules and recordings come from the published page and its data.
 const SCENES = [
-  { id: "hook", len: 3.8 }, { id: "idea", len: 3.7 },
-  { rec: 0, len: 4.4, head: "First, it watches three recordings.", sub: "Hazel edits a page on a small wiki.", chip: "It worked" },
-  { rec: 1, len: 3.5, head: "Willow tries to rename a page.", sub: "The page is locked.", chip: "Refused" },
-  { rec: 2, len: 4, head: "Aspen tries too.", sub: "The app won't say who is allowed.", chip: "Refused" },
-  { rec: 2, len: 4.8, book: 3, big: 1, head: "It writes down what it knows, and what it doesn't." },
-  { rec: 3, len: 6.8, book: 4, first: 1, head: "So it asks to watch the boss.", sub: "Their screen gives the rule: “only administrators can move it.”" },
-  { rec: 4, len: 3, book: 5, head: "It asks again.", sub: "Same person, next page." },
-  { rec: 5, len: 2.6, book: 6, head: "And again.", sub: "A different rule this time." },
-  { rec: 6, len: 2.8, book: 7, head: "And again.", sub: "Last mystery page." },
-  { rec: 7, len: 4.6, book: 8, head: "Last question: how new is too new?", sub: "A 5-day-old account? Refused.", chip: "Refused" },
-  { id: "result", len: 6.5 }, { id: "end", len: 4 },
+  { id: "hook" }, { id: "idea" },
+  { rec: 0, head: "First, it watches three recordings.", sub: "A regular user edits a page.", chip: "It worked" },
+  { rec: 1, head: "A trusted editor tries to rename a page.", sub: "The page is locked.", chip: "Refused" },
+  { rec: 2, head: "A regular user tries too.", sub: "The app won't say who is allowed.", chip: "Refused" },
+  { rec: 2, book: 3, big: 1, head: "It writes down what it knows, and what it doesn't." },
+  { rec: 3, book: 4, first: 1, head: "So it asks to watch the boss.", sub: "Their screen gives the rule: “only administrators can move it.”" },
+  { rec: 4, book: 5, head: "It asks again.", sub: "Same person, next page." },
+  { rec: 5, book: 6, head: "And again.", sub: "A different rule this time." },
+  { rec: 6, book: 7, head: "And again.", sub: "Last mystery page." },
+  { rec: 7, book: 8, head: "Last question: how new is too new?", sub: "A 5-day-old account? Refused.", chip: "Refused" },
+  { id: "result" }, { id: "end" },
 ];
-let at = 0; for (const s of SCENES) { s.at = at; at += s.len; } const LENGTH = at, first = (id) => SCENES.find((s) => s.id === id).at;
+let LENGTH; const first = (id) => SCENES.find((s) => s.id === id).at;
 let films, RULES;
 function slide(el, from, until, t) { const show = t >= from && t < until + .5; el.style.visibility = show ? "" : "hidden"; el.style.transform = `translateY(${from ? mix(675, 0, ease((t - from) / .5)) : 0}px)`; }
 function render(t) {
@@ -50,32 +50,34 @@ function render(t) {
   $("hook").querySelector("span").style.backgroundSize = `${100 * ease((t - 1.5) / .8)}% 88%`;
   $("idea").style.visibility = t < SCENES[2].at + .5 ? "" : "hidden"; $("idea").style.transform = `translateY(${mix(0, -675, ease((t - SCENES[2].at) / .5))}px)`;
   slide($("result"), first("result"), 1e9, t); slide($("end"), first("end"), 1e9, t);
+  const res = SCENES.find((s) => s.id === "result"); $("result").querySelectorAll("b").forEach((b, k) => { const z = ease((t - (k ? res.b : res.a)) / .3); b.style.opacity = z * (k ? .55 : 1); b.style.transform = `translateY(${mix(24, 0, z)}px)`; b.nextElementSibling.style.opacity = z; });
   // the demonstration underneath
   const s = [...SCENES].reverse().find((x) => x.films !== null && x.rec != null && t >= x.at) || SCENES[2], u = Math.max(0, t - s.at), i = SCENES.indexOf(s), prev = SCENES[i - 1];
   const [h, p] = $("cap").children, rise = s.head === prev.head ? 1 : ease(u / .3); h.textContent = s.head; p.textContent = s.sub || ""; $("cap").style.transform = `translateY(${mix(14, 0, rise)}px)`; $("cap").style.opacity = mix(.0, 1, rise);
-  const shots = films[s.rec].shots, m = shots.findIndex((x) => x.mark), last = m >= 0 ? m : shots.length - 1, lead = s.big ? 0 : s.first ? 1.5 : s.book ? .7 : i === 2 ? 2.4 : 1.1;
+  const shots = films[s.rec].shots, m = shots.findIndex((x) => x.mark), last = m >= 0 ? m : shots.length - 1, lead = s.big ? 0 : s.show - s.at;
   const n = u >= lead || s.big ? last : Math.min(last, Math.floor(u / lead * last)), shot = shots[n], done = u >= lead;
   // screen: tall while it only watches, shorter once the rulebook sits below it
-  const shrink = s.first ? ease((u - 3.9) / .6) : s.book ? 1 : 0, H = mix(405, 208, shrink), top = 158, gone = s.big ? ease(u / .5) : 0, back = s.first ? 1 - ease(u / .4) : 0;
+  const shrink = s.first ? ease((t - s.shrink) / .6) : s.book ? 1 : 0, H = mix(405, 208, shrink), top = 158, gone = s.big ? ease(u / .5) : 0, back = s.first ? 1 - ease(u / .4) : 0;
   $("screen").style.cssText = `top:${top}px;height:${H}px;transform:translateX(${-560 * Math.max(gone, back)}px)`;
   const z = s.big ? 1 : ease((u - lead - .15) / .8), to = m >= 0 ? (s.rec === 5 || s.rec === 6 ? LEVELS : NOTE) : s.rec === 7 ? [186, 70, 560] : NEAR, w = mix(WIDE[2], to[2], z), k = 540 / w, x = mix(WIDE[0], to[0], z);
   let y = mix(WIDE[1], to[1], z); if (m >= 0) y -= mix(H / k / 2 - 100, 0, shrink) * z;
   const img = $("pic"), src = "big/" + shot.src.split("/")[1]; if (img.getAttribute("src") !== src) img.src = src;
   img.style.cssText = `width:${1000 * k}px;left:${-x * k}px;top:${-y * k}px`;
   const mk = $("mark"); if (done && shot.mark && !s.big) { const [a, b, c, d] = shot.mark; mk.style.cssText = `left:${(a * 10 - x) * k}px;top:${(b * 7 - y) * k}px;width:${c * 10 * k}px;height:${d * 7 * k}px;opacity:${clamp((u - lead) / .3)}`; } else mk.style.cssText = "display:none";
-  const c = $("chip"), pop = s.chip && done ? ease((u - lead) / .25) : 0; c.textContent = s.chip || ""; c.style.cssText = `transform:scale(${pop});background:${s.chip === "It worked" ? "#12a150" : "#ff5230"};color:${s.chip === "It worked" ? "#fff" : "#130a12"};${s.book ? 'top:14px;bottom:auto' : 'bottom:20px'}`;
+  const c = $("chip"), pop = s.chip ? ease((t - s.chipAt) / .25) : 0; c.textContent = s.chip || ""; c.style.cssText = `transform:scale(${pop});background:${s.chip === "It worked" ? "#12a150" : "#ff5230"};color:${s.chip === "It worked" ? "#fff" : "#130a12"};${s.book ? 'top:14px;bottom:auto' : 'bottom:20px'}`;
   // rulebook
-  const big = s.big ? 1 : 0, B = $("book"); let by = s.big ? mix(700, 158, ease((u - .15) / .5)) : s.first ? mix(700, 376, ease((u - 3.9) / .6)) : 376; B.style.top = by + "px"; B.style.visibility = s.book ? "" : "hidden";
-  const learn = s.big ? .7 : s.first ? 4.8 : s.rec === 7 ? 1.9 : 1.1;
+  const big = s.big ? 1 : 0, B = $("book"); let by = s.big ? mix(700, 158, ease((u - .15) / .5)) : s.first ? mix(700, 376, ease((t - s.shrink) / .6)) : 376; B.style.top = by + "px"; B.style.visibility = s.book ? "" : "hidden";
+  const learn = s.learn - s.at;
   RULES.forEach((r, j) => {
-    const row = B.children[j + 1], known = r.at < s.book || (r.at === s.book && u >= learn), sp = row.firstChild; sp.textContent = known ? r.text : r.page ? `${r.page}: no idea yet` : r.guess || r.text;
+    const row = B.children[j + 1], known = r.at < s.book || (r.at === s.book && u >= learn), sp = row.firstChild; sp.textContent = known ? r.text : r.page ? `${r.page} page: no idea yet` : r.guess || r.text;
     const fresh = known && r.at === s.book && !(s.big && j > 2), dim = !known && r.page;
     row.style.cssText = `height:${big ? 45 : 25.5}px;font-size:${big ? 24 : 18}px;font-weight:${known ? 700 : 500};color:${dim ? "#8b7f89" : "#130a12"}`; if (r.guess && !known) sp.style.fontSize = big ? "22px" : ""; else sp.style.fontSize = "";
     sp.style.backgroundSize = `${fresh ? 100 * ease((u - learn - (s.big ? j * .25 : 0)) / .4) : 0}% 100%`;
   });
 }
 window.ready = (async () => {
-  const [d, html] = await Promise.all([fetch("data.json").then((r) => r.json()), fetch("index.html").then((r) => r.text())]);
+  const [d, html, voice] = await Promise.all([fetch("data.json").then((r) => r.json()), fetch("index.html").then((r) => r.text()), fetch("voice.json").then((r) => r.json())]);
+  LENGTH = voice.length; if (voice.scenes.length !== SCENES.length) throw new Error("one spoken line per scene"); SCENES.forEach((s, i) => { const v = voice.scenes[i]; Object.assign(s, { ...v, chip: s.chip, chipAt: v.chip, at: v.start }); });
   RULES = Function("return " + html.match(/const RULES = (\[[\s\S]*?\n\]);/)[1])();
   const run = d.seeds.find((s) => s.counted); films = [...run.start, ...run.asked.map((s) => s.recording)].map((id) => d.recordings[id]);
   $("a").textContent = Math.round(d.result.curve.asked[5]) + "%"; $("b").textContent = Math.round(d.result.curve.random[5]) + "%";
