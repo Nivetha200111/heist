@@ -28,7 +28,9 @@ The teams get neutral names, so what the model knows about WordPress's usual rol
 
 **Three possible results:** it worked, it was sent for review, or it was refused. One is a real surprise: if someone may edit but not publish, saving a published post takes it offline. WordPress's yes-or-no permission check doesn't say so, so the answer key records what the app really did.
 
-**Why it's harder than Wikipedia's software:** nothing on screen spells a rule out. People are told "Sorry, you are not allowed to edit this item", or the button just isn't there.
+**Why it's harder than Wikipedia's software:** no screen explains a rule in words, or shows more than one team's rules. People are told "Sorry, you are not allowed to edit this item", or the button just isn't there.
+
+**The screens do give clues about the team being watched.** Besides the list, the editor's main button says Publish or Submit for Review, and a Move to trash button appears only if that person may trash that post. The simulation in section 3 counts all of these.
 
 ## 2. How the test works
 
