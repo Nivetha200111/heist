@@ -1,6 +1,6 @@
 # WordPress test: plan
 
-**Status: waiting for a yes, and for a choice of pass rule (section 3). Nothing is drawn, locked or paid for yet.**
+**Status: pass rule B chosen and locked on 30 December 2026, before any rules were drawn or anything was paid for.**
 
 **The question:** Heist beat random recordings on the software behind Wikipedia. Does it also do so on a second app that never explains its rules?
 
@@ -38,7 +38,11 @@ The teams get neutral names, so what the model knows about WordPress's usual rol
 
 **Practice uses a separate set of made-up rules.** After it, only crashes and badly formed answers get fixed.
 
-## 3. Pass rule: two choices
+## 3. Pass rule (locked)
+
+**Heist passes if, after 5 extra recordings, it beats random recordings by 5 points or more on average, and is ahead in at least 8 of 10 tests.** Every step is still plotted. This doesn't change after results are seen.
+
+It is a lower bar than the Wikipedia test's 10 points. This is how it was chosen:
 
 I simulated the test with a near-perfect learner and asker. After 5 extra recordings it gave about 85% when asking and 76% with random recordings. **The most Heist can be expected to win by here is about 9 points.** Wikipedia's software left more room, because one screen there settled a page's rules for everyone.
 
@@ -50,7 +54,7 @@ I simulated the test with a near-perfect learner and asker. After 5 extra record
 | Chance of passing by luck alone | about 1% | about 1% |
 | Expected cost, with practice | $8 to $10 | $14 to $18 |
 
-**I recommend B.** With A, a fail would say little, because even a near-perfect Heist would fail about two times in three. B is a lower bar, and any write-up has to say so, but it is no easier to pass by luck. Whichever is chosen is fixed before any rules are drawn.
+**B was chosen.** With A, a fail would say little, because even a near-perfect Heist would fail about two times in three. B is a lower bar, and any write-up has to say so, but it is no easier to pass by luck. 
 
 These are simulations of an ideal Heist. The real one will do worse, so its true chance is lower than the table says.
 
