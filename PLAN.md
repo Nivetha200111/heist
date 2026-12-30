@@ -35,6 +35,7 @@ the source, and the database confirmed which changes were saved.
   both of its locks. So successes can teach more than refusals.
 - A refused move lists the groups that are allowed to move pages.
 - The page tabs show whether this person can edit the page and whether they can move it.
+- A page locked against edits shows a padlock. It looks the same at every lock level.
 - Locking a page against edits also stops people moving it, even if its move setting
   is open.
 - One refusal can list two reasons at once.
@@ -74,6 +75,8 @@ shown to the learner or the asker.
 
 1. **Recorder:** resets the app, runs a scenario with Playwright, and saves
    screenshots and actions. Each scenario is recorded once and reused by both arms.
+   All 120 were recorded on 2026-12-30 (283 screenshots). What the app did matched the
+   answer key every time. Exam recordings are kept apart, in `sealed/recordings/`.
 2. **Learner:** a model call that sees recordings only. It returns a JSON rule map
    with a confidence for each rule and a list of what it hasn't seen.
 3. **Asker:** a model call that sees the rule map and the pool's descriptions,
@@ -150,6 +153,8 @@ judged at other points.
   | 10 (the first rule) | 90% | 99% | 9 points | about 34% |
 - **We show the learner the whole screen.** Hiding the page tabs would not help
   when judged at 5: the chance of passing drops to about 57%.
+- **The padlock was found after this table was made.** Adding it leaves the plan's setup
+  about the same: 82% random, 96% asked, and about a 72% chance of passing.
 - **A lucky pass is unlikely, but less so than at 10.** If asking were no better than
   random, Heist would pass about 4 times in 100 judged at 5, against about 1 in 100 at 10.
 
@@ -158,14 +163,15 @@ but it wrongly assumed that refusals reveal the lock level. This table replaces 
 
 ## 4. Cost of model calls
 
-105 learner calls and 50 asker calls. Each recording is about 4 screenshots at
-1000 x 700, or roughly 4,100 tokens.
+105 learner calls and 50 asker calls. The real recordings average 2.4 screenshots at
+1000 x 700, or roughly 2,500 tokens each with the actions. That is less than I first
+assumed, so these estimates are lower than before.
 
 | Model | 5 seeds | With practice seed | If the model thinks twice as long |
 |---|---|---|---|
-| **Claude Opus 5.6** (recommended) | $37 | **$45** | $65 |
-| Claude Sonnet 5.6 | $19 | $22 | $32 |
-| Claude Haiku 5.5 | $1 | $1 | $2 |
+| **Claude Opus 5.6** (recommended) | $32 | **$38** | $58 |
+| Claude Sonnet 5.6 | $16 | $19 | $29 |
+| Claude Haiku 5.5 | $1 | $1 | $1 |
 
 - The thinking length is a guess. The practice seed will show the real cost, and I
   will report it before the counted seeds.
@@ -190,8 +196,8 @@ doesn't have. It needs a Claude Console account with credits. Either:
 | Risk | What I'll do |
 |---|---|
 | ~~The app doesn't start.~~ | Checked on 2026-12-30: it runs, and edits, moves and refusals all work. |
-| **Slow recording.** The first loads take many seconds, later attempts 1 to 23. | Warm the app up first, and turn page scripts off, which MediaWiki supports. |
-| **Menus push the message off the screenshot.** | Fixed by using the classic Wikipedia look. Still check every recording. |
+| ~~Slow recording.~~ | Fixed: all 120 took about 3 minutes. |
+| **Menus push the message off the screenshot.** | Fixed by using the classic Wikipedia look. The recorder checks that every refusal message is inside the screenshot. |
 | **The real screens differ from the source I read.** | Compare every recorded outcome with the answer key. If they disagree, the real app wins. |
 | **The model already knows Wikipedia's usual rules.** | Use settings that differ from the real site. Both arms get the same benefit. |
 | **The number of pages affects the odds.** See section 3. | Fixed at 6 before anything was built. It doesn't change again. |
@@ -208,7 +214,7 @@ Wikipedia". Not "it cracked Wikipedia".
 
 1. ~~Download script (fixed version 1.47.2), start the app, click through every step.~~ Done.
 2. ~~Settings, accounts, pages, answer key, scenario list, and the pool/exam split.~~ Done.
-3. Recorder, then record every scenario once.
+3. ~~Recorder, then record every scenario once.~~ Done.
 4. Scorer, tested with the answer key (should score 100%) and an empty map (0%).
 5. Learner and asker, then the practice seed. Report its cost.
 6. Commit the final prompts, run 5 seeds, plot accuracy against number of recordings.

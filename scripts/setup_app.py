@@ -53,6 +53,8 @@ def copy_data(src, dst):
     for wal in src.glob("*-wal"):
         assert wal.stat().st_size == 0, f"{wal.name} is still in use"
     dst.mkdir(parents=True, exist_ok=True)
+    for f in [*dst.glob("*.sqlite-wal"), *dst.glob("*.sqlite-shm")]:
+        f.unlink()  # left by an interrupted run; it must not be applied to the fresh copy
     for f in src.glob("*.sqlite"):
         shutil.copyfile(f, dst / f.name)
 
