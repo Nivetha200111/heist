@@ -235,6 +235,11 @@ Wikipedia". Not "it cracked Wikipedia".
 4. ~~Scorer, tested with the true rules (48 of 48) and an empty map (0).~~ Done.
 5. Learner and asker: ~~built, dry run passed, practice seed run and its cost reported.~~ Done.
 6. Commit the final prompts, run 5 seeds, plot accuracy against number of recordings.
+   **Interrupted on 2026-12-30** after 32 of 100 steps: the API account reached its spending limit.
+   Finished steps are saved. The rest will carry on from there with the same model, settings and
+   prompts, and nothing is rerun. No verdict is given until all 5 seeds are finished.
+   Also seen: the asker can tell from gaps in the scenario numbers which ones aren't on offer.
+   It never sees those scenarios or what happened in them.
 7. Write up the result. If it fails, the first line says so.
 8. ~~Put the replay page on Railway~~ (practice run is up; update it after the counted seeds), behind a password until you say it can be public. Only
    `dist/` is uploaded, never the repo, because the repo has the answer key in it.
@@ -250,3 +255,6 @@ The brief said no UI and no website. On 2026-12-30 you changed that and asked fo
 Railway that shows the agent working. It plays back real saved runs and doesn't call the
 model, so it needs no API key and visitors can't spend money. Nothing from `sealed/` goes in
 it. It has no say in the test: it only reads what the runner saved.
+
+The page also has a game: open 5 doors, then predict 10 that neither side has watched. It uses
+pool scenarios only, so the exam stays sealed, and it isn't part of the test.

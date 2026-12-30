@@ -1,6 +1,8 @@
 """Pack the replay site into dist/: the page, the saved runs, and their screenshots.
 
-Nothing from sealed/ goes in. The only score shown is how many exam scenarios were right.
+The exam stays sealed: its scenarios and what the app did in them never go in, only how many
+each side got right. The game needs to know what the app did in the pool's scenarios. The pool's
+screenshots already show that.
 
 Usage: python scripts/build_site.py                 real runs only, ready to deploy
        python scripts/build_site.py --preview DIR   runs from a dry run, for looking at the
@@ -13,7 +15,7 @@ from pathlib import Path
 
 import agent
 from rule_map import ACTIONS, PAGES, applies, facts
-from run import EXTRA, report
+from run import EXTRA, JUDGE_AT, report
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -66,7 +68,11 @@ def main():
     pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
     rows, by_id = people(pool), {s["id"]: s for s in pool}
     assert len(rows) == 10
-    seeds, used = [], set()
+    observed = json.loads((ROOT / "sealed" / "observed.json").read_text(encoding="utf-8"))
+    exam = {s["id"] for s in json.loads((ROOT / "sealed" / "exam.json").read_text(encoding="utf-8"))}
+    if exam & set(by_id):
+        raise SystemExit("the pool holds exam scenarios. Not packing them.")
+    seeds = []
     for path in sorted(runs.glob("seed-*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
         if min(len(d["random"]), len(d["asked"])) < EXTRA:
@@ -74,10 +80,10 @@ def main():
             continue
         if d["note"] and not preview:
             raise SystemExit(f"{path.name} is test data ({d['note']}). Not packing it.")
-        used |= set(d["start"]) | {s["recording"] for arm in ("random", "asked") for s in d[arm]}
         seeds.append({"seed": d["seed"], "counted": d["counted"], "start": d["start"], "first": step(d["first"], rows),
-                      "random": [{k: v for k, v in step(s, rows).items() if k in ("recording", "right", "percent")}
-                                 for s in d["random"]],
+                      "random": [{k: v for k, v in step(s, rows).items()
+                                  if k in ("recording", "right", "percent") or (k == "doors" and n == JUDGE_AT)}
+                                 for n, s in enumerate(d["random"], 1)],
                       "asked": [step(s, rows) for s in d["asked"]]})
     if not seeds:
         raise SystemExit("no finished runs to show yet")
@@ -87,7 +93,7 @@ def main():
         shutil.rmtree(out)
     (out / "shots").mkdir(parents=True)
     recordings = {}
-    for rid in sorted(used):
+    for rid in sorted(by_id):
         folder = ROOT / "recordings" / "pool" / rid
         rec = json.loads((folder / "actions.json").read_text(encoding="utf-8"))
         shots = []
@@ -97,7 +103,7 @@ def main():
             shots.append({"did": s["did"], "src": f"shots/{name}"})
         s = by_id[rid]
         recordings[rid] = {"sentence": s["description"], "row": next(i for i, p in enumerate(rows) if s["description"].startswith(p["lead"] + " tries")),
-                           "col": PAGES.index(s["page"]) * 2 + ACTIONS.index(s["action"]), "shots": shots}
+                           "col": PAGES.index(s["page"]) * 2 + ACTIONS.index(s["action"]), "result": observed[rid], "shots": shots}
     data = {"test_data": bool(preview), "model": agent.MODEL, "people": [{"name": p["name"], "detail": p["detail"]} for p in rows],
             "pages": PAGES, "actions": ACTIONS, "recordings": recordings, "seeds": seeds, "result": report(runs)}
     (out / "data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
