@@ -5,50 +5,57 @@
 Question: with the same number of recordings, do the ones Heist asks for give a
 more accurate rule map than random ones?
 
-## 1. Which app to test on
+## 1. The app: the software behind Wikipedia
 
-All three are MIT licensed, small, and use a local database file, so none should
-need Docker. I read their source. **I have not started any of them yet.**
+We test on [MediaWiki](https://github.com/wikimedia/mediawiki), the open-source
+software that runs Wikipedia (version 1.47.2, GPL licence). We run our own private
+copy with our own settings and never touch the real site.
 
-| App | What it does | Hidden rules | Main drawback |
-|---|---|---|---|
-| **[GearLoan](https://github.com/sinan-can-demir/gearloan)** (recommended) | A college lends out music gear | Who may borrow what, instant or staff approval, loan limits, overdue blocks, extension limits | Some staff steps have no button (see below) |
-| [BookIt](https://github.com/Varshini-arsh/bookit-lab-equipment-booking) | A lab books out equipment | Safety certificates, maximum hours, opening hours, clashes, approval | Rules depend on the clock, so replays are harder to keep identical |
-| [Placement Portal](https://github.com/guruizm-IITM/Placement-Portal-Application) | Students apply to approved job drives | Company approval, drive approval, blacklists | Few rules, and simple ones, so random may learn them all |
+**The one workflow:** can this person edit or move this page, and if not, why not?
 
-I ruled out TimeOff.Management, the best-known app of this kind. It was last
-updated in January 2024 and relies on old packages I expect to fail on this
-machine. It is also well known, so the model may already know its rules.
+**Why this app:** everyone knows Wikipedia, and the rules that matter are settings we
+choose. The model knows how Wikipedia works in general, but not our settings.
 
-**Why GearLoan:** its rules combine (who you are, which item, what you already
-have on loan), and most of them stay invisible until you try something. Its last
-change was in October 2026 and it is little known. Most outcomes also depend on test
-data I would create, so the model can't already know the answers.
+**Hidden rules the learner has to work out**
 
-**What I found in GearLoan's source:**
+- Whether people who aren't logged in can edit.
+- How old an account must be, and how many edits it needs, before it counts as
+  established.
+- Which pages are locked, and for whom. Editing and moving are locked separately.
+- Who is allowed to move pages at all.
 
-- Borrowers have buttons to request, cancel and extend. Staff can approve and
-  mark items overdue. Check-out and return have no button, so scenarios that need
-  an item already on loan will be set up before the recording starts.
-- The README says students are limited to 3 loans, but the default setup sets no
-  limit. The answer key will come from the code and our test data, not the README.
-- It ships with no users or gear. I would create them, and that choice affects how
-  hard the test is.
+**What I found in the source** (I have read it, but **have not started the app**)
 
-**First check after approval:** start the app and click through each step. If
-request or extend doesn't work, I stop and come back to you.
+- The "this page is protected" message is the same at every lock level. A refusal
+  shows that a page is locked, but not who could get in.
+- Someone who is allowed to edit a locked page sees a notice about the lock. So
+  successful edits can teach more than refusals.
+- Locking a page against edits also stops people moving it, even if its move setting
+  is open.
+- One refusal can list two reasons at once.
+
+**First check after approval:** start the app and click through an edit, a move and
+each kind of refusal. MediaWiki needs PHP 8.3 or newer, which isn't on this machine.
+I would download a portable copy of PHP. Docker is the fallback, and it wasn't
+running when I checked. If neither works, I stop and come back to you.
 
 ## 2. How the test works
 
-**Scenario:** one short situation, such as "a student with two loans requests the
-cello". It ends in one outcome: approved instantly, waits for staff, extended,
-extension refused, or a request refused for one of four reasons (wrong role,
-already taken, overdue item, too many loans).
+**Scenario:** one account tries one action on one page, such as "an account made 5
+days ago with 20 edits tries to move the page Volcano". There are 160: 10 kinds of
+account, 8 pages and 2 actions.
 
-**Pool and exam:** about 95 scenarios from 5 kinds of gear, listed by code to
-cover every combination. They are split once at random: about 57 for the pool both
-arms pick from, and about 38 for the exam. The exam scenarios are never shown to
-the learner or the asker.
+**Accounts:** not logged in, six ordinary accounts of different ages and edit counts,
+a trusted editor, an administrator, and a blocked user. The age and edit count are
+written in the scenario, so both arms see them.
+
+**Outcomes:** allowed; blocked; must log in; not allowed to move pages; page
+protected; must log in and page protected; not allowed to move and page protected.
+The reason has to be right, not just "refused".
+
+**Pool and exam:** code lists every combination and splits them once at random: 96
+for the pool both arms pick from, and 64 for the exam. The exam scenarios are never
+shown to the learner or the asker.
 
 1. **Recorder:** resets the app, runs a scenario with Playwright, and saves
    screenshots and actions. Each scenario is recorded once and reused by both arms.
@@ -66,12 +73,12 @@ chosen by the asker. There are 5 seeds, plus one practice seed that is never cou
 
 **Keeping it honest**
 
-- The app's source and the answer key live in `sealed/`. The learner is an API call
-  with no file access, and is handed only the recordings.
+- The app's source, its settings and the answer key live in `sealed/`. The learner is
+  an API call with no file access, and is handed only the recordings.
 - I have read the rules, so I could leak hints by accident. The prompts and the
-  rule-map format will use only what is visible on screen, and will be committed
-  before the first counted run.
-- The report will also show the score from always guessing the commonest outcome.
+  rule-map format will use only what is visible on screen or in the scenario.
+- The report will also show the score from always guessing the commonest outcome,
+  which was 36% in the simulation.
 
 ## 3. Pass rule (fixed before any results)
 
@@ -85,30 +92,37 @@ Anything else is a fail. This rule does not change after results are seen.
 
 ### Is a 10-point gap possible?
 
-I ran a small simulation to check, using my own copy of the rules, no app and no
-model calls. It assumed a near-perfect learner and asker, so these are best cases.
+I simulated the test using rules copied from MediaWiki's source, with made-up settings,
+no app and no model calls. The learner is near perfect, so these are best cases. The
+"simple" asker picks whatever it is least sure about. The "smart" one works out which
+recording would clear up the most.
 
-| Kinds of gear | Must the refusal reason be right? | Random | Asked | Gap | Chance of passing | Simulated seeds |
-|---|---|---|---|---|---|---|
-| 8 | No | 71% | 76% | 5 points | about 6% | 16 |
-| 5 | No | 74% | 86% | 12 points | about 71% | 16 |
-| **5 (chosen)** | **Yes** | 71% | 85% | 14 points | about 82% | 16 |
-| 8 | Yes | 60% | 78% | 18 points | about 98% | 5 |
+| Pages | Reason must be right? | Asker | Random | Asked | Gap | Chance of passing | Simulated seeds |
+|---|---|---|---|---|---|---|---|
+| 8 | No | Simple | 87% | 92% | 4 points | about 0% | 15 |
+| **8 (this plan)** | **Yes** | Simple | 76% | 84% | 8 points | **about 30%** | 30 |
+| **8 (this plan)** | **Yes** | Smart | 75% | 87% | 12 points | **about 74%** | 20 |
+| 6 | Yes | Simple | 75% | 89% | 14 points | about 92% | 20 |
+| 5 | Yes | Simple | 85% | 99% | 14 points | about 89% | 15 |
 
-With the first design Heist would fail almost regardless of how good it is. **I chose
-a design that gives Heist room to win**, so you should know that choice was made. It was
-made before any real results, it is not the most generous option, and the pool is not
-tilted towards the asker. With so few simulated seeds, these figures are rough.
+- **8 pages is a hard test.** Heist could be useful and still fail, because 13
+  recordings can't cover 8 pages well.
+- **6 pages has more room**, with the same pass rule and the same number of model calls.
+- **A lucky pass is unlikely.** If asking were no better than random, Heist would pass
+  about 1 time in 100.
+
+These figures are rough. An earlier simulation gave 8 pages a gap of about 18 points,
+but it wrongly assumed that refusals reveal the lock level. This table replaces it.
 
 ## 4. Cost of model calls
 
 105 learner calls and 50 asker calls. Each recording is about 4 screenshots at
-1000 x 700, or roughly 4,000 tokens.
+1000 x 700, or roughly 4,100 tokens.
 
 | Model | 5 seeds | With practice seed | If the model thinks twice as long |
 |---|---|---|---|
-| **Claude Opus 5.6** (recommended) | $36 | **$44** | $64 |
-| Claude Sonnet 5.6 | $18 | $22 | $32 |
+| **Claude Opus 5.6** (recommended) | $37 | **$45** | $65 |
+| Claude Sonnet 5.6 | $19 | $22 | $32 |
 | Claude Haiku 5.5 | $1 | $1 | $2 |
 
 - The thinking length is a guess. The practice seed will show the real cost, and I
@@ -119,8 +133,7 @@ tilted towards the asker. With so few simulated seeds, these figures are rough.
 - Opus 5.6 requires 30-day data retention. The screenshots contain only made-up data.
 
 **Needed from you before any model call:** Claude API access, which this machine
-doesn't have. It is billed separately from a claude.ai plan and needs a Claude
-Console account with credits. Either:
+doesn't have. It needs a Claude Console account with credits. Either:
 
 - Install Anthropic's `ant` tool from
   <https://github.com/anthropics/anthropic-cli/releases>, then run `ant auth login`.
@@ -134,20 +147,25 @@ Console account with credits. Either:
 
 | Risk | What I'll do |
 |---|---|
-| **The app doesn't start or a step is broken.** | Check this first, before building anything else. |
-| **The app explains itself.** Refusal messages state the reason, and item pages show some rules. Random may then do nearly as well. | Accept it, since real apps do this too. A small gap is a fail. |
-| **5 seeds is few.** A good asker could still fail by luck, about 1 time in 5 even in the best case. | Report every seed, not just the average. 10 seeds would cost about twice as much. |
-| **The learner is too weak to generalise.** In one simulation, a learner that only copied the closest example did worse with asked recordings than random ones. | Look at the rule maps from the practice seed before spending on the counted seeds. |
-| **The rule-map format gives hints.** Plain code can only apply rules written in a fixed format, and that format decides what a rule can mention. | Use only things visible on screen, the same for both arms, and commit it before the practice seed. |
-| **I made the test data and know the rules.** | Generate scenarios by code, and commit the data and prompts before the counted seeds. |
+| **The app doesn't start.** It is bigger than a small demo app and needs PHP. | Check this first, before building anything else. |
+| **The real screens differ from the source I read.** | Compare every recorded outcome with the answer key. If they disagree, the real app wins. |
+| **The model already knows Wikipedia's usual rules.** | Use settings that differ from the real site. Both arms get the same benefit. |
+| **8 pages may be too hard to pass.** See section 3. | Settle the number of pages before anything is built, then don't change it. |
+| **5 seeds is few.** | Report every seed, not just the average. 10 seeds would cost about twice as much. |
+| **The learner is too weak to generalise.** | Look at the rule maps from the practice seed before spending on the counted seeds. |
+| **The rule-map format gives hints.** Plain code can only apply rules written in a fixed format, and that format decides what a rule can mention. | Keep it the same for both arms, and commit it before the practice seed. |
+| **I choose the settings and know the rules.** | Commit the scenario list, settings and prompts before the counted seeds. |
 | **One app proves little.** | A pass means "worth a second app", not "Heist works". |
+
+**What we can say if it passes:** "it worked out edit rules in the software behind
+Wikipedia". Not "it cracked Wikipedia".
 
 ## 6. Order of work after approval
 
-1. Download script (fixed version `0dd8519`), start the app, click through every step.
-2. Test data, answer key, scenario list, and the pool/exam split.
+1. Download script (fixed version 1.47.2), start the app, click through every step.
+2. Settings, accounts, pages, answer key, scenario list, and the pool/exam split.
 3. Recorder, then record every scenario once.
 4. Scorer, tested with the answer key (should score 100%) and an empty map (0%).
 5. Learner and asker, then the practice seed. Report its cost.
-6. Commit the prompts, run 5 seeds, plot accuracy against number of recordings.
+6. Commit the final prompts, run 5 seeds, plot accuracy against number of recordings.
 7. Write up the result. If it fails, the first line says so.
