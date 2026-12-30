@@ -10,7 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "sealed")]
-from build import ACCOUNTS, LEVELS, LOCKS, PAGES, describe, draw, outcome  # noqa: E402
+import build  # noqa: E402
+from build import ACCOUNTS, LEVELS, LOCKS, PAGES, describe, outcome  # noqa: E402
+from rounds import ROUND, SEALED_DIR  # noqa: E402
 from rule_map import facts, predict, problems  # noqa: E402
 from score import load_exam, score  # noqa: E402
 
@@ -50,10 +52,11 @@ def as_map(t):
 
 def main():
     exam, seen = load_exam()
-    truth = json.loads((ROOT / "sealed" / "truth.json").read_text())
+    truth = json.loads((SEALED_DIR / "truth.json").read_text())
     every = [({"description": describe(a, act, p)}, a, act, p)
              for a in ACCOUNTS for p in PAGES for act in ("edit", "move")]
-    checks = []
+    checks, draw = [], build.draw if ROUND == 1 else build.draw_2
+    let_in = sum(not seen[s["id"]] for s in exam)  # exam scenarios the real app allowed
 
     def check(name, got, want):
         checks.append(got == want)
@@ -71,11 +74,11 @@ def main():
                                            for s, a, act, p in every), 120)
     empty = score({"rules": [], "not_seen_yet": []}, exam, seen)
     check("empty map (right, no answer)", (empty["right"], empty["no_answer"]), (0, 48))
-    check("only 'everything is allowed'", score({"rules": [rule(["allowed"])], "not_seen_yet": []}, exam, seen)["right"], 17)
+    check("only 'everything is allowed'", score({"rules": [rule(["allowed"])], "not_seen_yet": []}, exam, seen)["right"], let_in)
 
     # Take away the catch-all: every allowed case becomes "no answer", nothing else changes.
     bare = score({"rules": true_map["rules"][1:], "not_seen_yet": []}, exam, seen)
-    check("true rules without the catch-all", (bare["right"], bare["no_answer"]), (31, 17))
+    check("true rules without the catch-all", (bare["right"], bare["no_answer"]), (48 - let_in, let_in))
 
     # Other settings: the map must agree with the key's own code, whatever was drawn.
     rng, wrong, tried = random.Random(1), 0, set()

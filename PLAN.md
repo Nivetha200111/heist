@@ -1,6 +1,6 @@
 # Heist kill test: plan
 
-**Finished on 2026-12-30. Heist failed the pass rule below. See [RESULT.md](RESULT.md).**
+**Finished on 2026-12-30. Heist failed the pass rule below. See [RESULT.md](RESULT.md).** A second round with a changed asker is in [ROUND2.md](ROUND2.md).
 
 **Status: approved on 2026-12-30 with 6 pages, judged after 5 extra
 recordings.** The scorer, learner, asker, runner and replay page are
@@ -243,7 +243,7 @@ Wikipedia". Not "it cracked Wikipedia".
    Also seen: the asker can tell from gaps in the scenario numbers which ones aren't on offer.
    It never sees those scenarios or what happened in them.
 7. Write up the result. If it fails, the first line says so.
-8. ~~Put the replay page on Railway~~ (practice run is up; update it after the counted seeds), behind a password until you say it can be public. Only
+8. ~~Put the replay page on Railway~~ (practice run is up; update it after the counted seeds), behind a password at first. You made it public on 2026-12-30. Only
    `dist/` is uploaded, never the repo, because the repo has the answer key in it.
 
 **What may change after the practice seed:** only fixes for crashes and badly formed

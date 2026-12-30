@@ -19,9 +19,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from setup_app import APP, DATA, PHP, SEALED, SNAPSHOTS, URL, WIKI
+from rounds import EXAM_RECORDINGS, POOL_FILE, POOL_RECORDINGS, SEALED_DIR
+from setup_app import APP, DATA, PHP, SNAPSHOTS, URL, WIKI
 
-ROOT = SEALED.parent
 VIEW = {"width": 1000, "height": 700}
 # Words on screen -> reason. A refusal must match at least one.
 REASONS = {
@@ -34,10 +34,10 @@ ASSETS = {}
 
 
 def load_scenarios():
-    pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
-    exam = json.loads((SEALED / "exam.json").read_text(encoding="utf-8"))
-    return [(s, ROOT / "recordings" / "pool" / s["id"]) for s in pool] + \
-           [(s, SEALED / "recordings" / s["id"]) for s in exam]
+    pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
+    exam = json.loads((SEALED_DIR / "exam.json").read_text(encoding="utf-8"))
+    return [(s, POOL_RECORDINGS / s["id"]) for s in pool] + \
+           [(s, EXAM_RECORDINGS / s["id"]) for s in exam]
 
 
 def reset():
@@ -156,7 +156,7 @@ def main():
     wanted = set(sys.argv[1:])
     todo = [(s, out) for s, out in load_scenarios() if (not wanted or s["id"] in wanted) and not out.exists()]
     print(f"{len(todo)} to record", flush=True)
-    seen_path = SEALED / "observed.json"
+    seen_path = SEALED_DIR / "observed.json"
     seen = json.loads(seen_path.read_text()) if seen_path.exists() else {}
     password = (APP / "test_password.txt").read_text()
     log = open(APP / "server.log", "w")

@@ -5,32 +5,35 @@ Usage: python sealed/check_recordings.py
 """
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from rounds import EXAM_RECORDINGS, POOL_FILE, POOL_RECORDINGS, SEALED_DIR  # noqa: E402
 
 
 def read(path):
-    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def main():
     problems, shots, images = [], 0, Counter()
-    locks = read("sealed/truth.json")["pages"]
-    key, seen = read("sealed/answer_key.json"), read("sealed/observed.json")
-    extra = sorted(p.name for p in (ROOT / "recordings").iterdir() if p.name != "pool")
+    locks = read(SEALED_DIR / "truth.json")["pages"]
+    key, seen = read(SEALED_DIR / "answer_key.json"), read(SEALED_DIR / "observed.json")
+    extra = sorted(p.name for p in (ROOT / "recordings").iterdir() if p.name not in ("pool", "round-2"))
     if extra:
         problems.append(f"recordings/ is what the learner reads, but it also holds {extra}")
-    for listing, folder in (("data/pool.json", "recordings/pool"), ("sealed/exam.json", "sealed/recordings")):
+    for listing, folder in ((POOL_FILE, POOL_RECORDINGS), (SEALED_DIR / "exam.json", EXAM_RECORDINGS)):
         scenarios = {s["id"]: s for s in read(listing)}
-        found = {p.name for p in (ROOT / folder).iterdir()}
+        found = {p.name for p in folder.iterdir()}
         if found != set(scenarios):
             problems.append(f"{folder}: missing or extra {sorted(found ^ set(scenarios))}")
         for sid in sorted(found & set(scenarios)):
-            d = ROOT / folder / sid
+            d = folder / sid
             data = json.loads((d / "actions.json").read_text(encoding="utf-8"))
             names = [s["screenshot"] for s in data["steps"]]
             if set(data) != {"id", "scenario", "steps"} or data["scenario"] != scenarios[sid]["description"]:

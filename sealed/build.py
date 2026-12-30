@@ -3,16 +3,21 @@
 SEALED: the learner and the asker must never see this folder. The only file they may
 be shown from here is data/pool.json, which has no outcomes in it.
 
-Everything comes from one fixed seed, drawn once on 2026-12-30 and not redrawn.
+Everything comes from one fixed seed per round, drawn once and not redrawn. Round 1 was
+drawn on 2026-12-30. Round 2 has its own seed and wider ranges, because round 1's choices
+are now known.
 Usage: python sealed/build.py
 """
 import json
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SEED = 20261230
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from rounds import POOL_FILE, ROUND, SEALED_DIR  # noqa: E402
+
+SEED = 20261230 if ROUND == 1 else f"20261230-round-{ROUND}"
 LEVELS = ["everyone", "established", "trusted", "administrators"]  # low to high
 
 # name, kind, days old, edits. None = not logged in.
@@ -44,6 +49,19 @@ def draw(rng):
         "established_min_edits": rng.choice([8, 15]),
         "who_can_move": rng.choice(["everyone", "established", "trusted"]),  # "everyone" = logged in
         "pages": {p: {"edit": e, "move": m} for p, (e, m) in zip(PAGES, locks)},
+    }
+
+
+def draw_2(rng):
+    """Round 2: any 6 different lock pairs where moving is at least as strict as editing (there
+    are 10), and more possible limits. Every limit still matters for at least one account."""
+    pairs = [(e, m) for e in LEVELS for m in LEVELS if LEVELS.index(m) >= LEVELS.index(e)]
+    return {
+        "anonymous_can_edit": rng.choice([True, False]),
+        "established_min_days": rng.choice([6, 9, 12, 18, 25]),
+        "established_min_edits": rng.choice([6, 9, 12, 16, 20]),
+        "who_can_move": rng.choice(["everyone", "established", "trusted"]),
+        "pages": {p: {"edit": e, "move": m} for p, (e, m) in zip(PAGES, rng.sample(pairs, len(PAGES)))},
     }
 
 
@@ -99,12 +117,12 @@ def describe(account, action, page):
 
 
 def save(path, data):
-    path.parent.mkdir(exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
-    truth = draw(random.Random(f"{SEED}-settings"))
+    truth = (draw if ROUND == 1 else draw_2)(random.Random(f"{SEED}-settings"))
     ordinary = [(d, e) for _, kind, d, e in ACCOUNTS if kind == "ordinary"]
     old = [d >= truth["established_min_days"] for d, _ in ordinary]
     busy = [e >= truth["established_min_edits"] for _, e in ordinary]
@@ -114,7 +132,7 @@ def main():
     for a in ACCOUNTS:
         for page in PAGES:
             for action in ("edit", "move"):
-                sid = f"S{len(scenarios) + 1:03}"
+                sid = f"{'S' if ROUND == 1 else 'R'}{len(scenarios) + 1:03}"
                 scenarios.append({"id": sid, "account": a[0], "action": action, "page": page,
                                   "description": describe(a, action, page)})
                 key[sid] = outcome(a, action, page, truth)
@@ -123,10 +141,10 @@ def main():
     pool_ids = set(order[:72])
     pool = [s for s in scenarios if s["id"] in pool_ids]
     exam = [s for s in scenarios if s["id"] not in pool_ids]
-    save(ROOT / "sealed" / "truth.json", truth)
-    save(ROOT / "sealed" / "answer_key.json", key)
-    save(ROOT / "sealed" / "exam.json", exam)
-    save(ROOT / "data" / "pool.json", pool)
+    save(SEALED_DIR / "truth.json", truth)
+    save(SEALED_DIR / "answer_key.json", key)
+    save(SEALED_DIR / "exam.json", exam)
+    save(POOL_FILE, pool)
     for name, part in (("all", scenarios), ("pool", pool), ("exam", exam)):
         c = Counter("+".join(key[s["id"]]) or "allowed" for s in part)
         print(f"{name} {len(part)}: {dict(c.most_common())}")

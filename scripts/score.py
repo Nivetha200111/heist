@@ -11,9 +11,8 @@ import json
 import sys
 from pathlib import Path
 
+from rounds import SEALED_DIR as SEALED
 from rule_map import predict, problems
-
-SEALED = Path(__file__).resolve().parent.parent / "sealed"
 
 
 def load_exam():

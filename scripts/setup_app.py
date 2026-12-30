@@ -12,6 +12,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from rounds import SEALED_DIR
+
 SEALED = Path(__file__).resolve().parent.parent / "sealed"
 APP = SEALED / "app"
 WIKI, PHP, DATA = APP / "mediawiki", APP / "php" / "php.exe", APP / "data"
@@ -63,6 +65,7 @@ def load():
     """Start from the clean install, add the sealed settings and data, and save a snapshot."""
     copy_data(SNAPSHOTS / "installed", DATA)
     shutil.copyfile(SEALED / "settings.php", APP / "settings.php")
+    shutil.copyfile(SEALED_DIR / "truth.json", APP / "truth.json")  # the round being recorded
     password = secrets.token_urlsafe(18)
     (APP / "test_password.txt").write_text(password)
     php("maintenance/run.php", "./../../seed.php", check=True, env={**os.environ, "HEIST_PASSWORD": password})

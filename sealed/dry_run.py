@@ -16,11 +16,12 @@ from types import SimpleNamespace as NS
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import agent  # noqa: E402
+from rounds import POOL_FILE, RUNS, SEALED_DIR  # noqa: E402
 import run  # noqa: E402
 from rule_map import facts  # noqa: E402
 
-POOL = {s["description"]: s for s in json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))}
-SEEN = json.loads((ROOT / "sealed" / "observed.json").read_text())
+POOL = {s["description"]: s for s in json.loads(POOL_FILE.read_text(encoding="utf-8"))}
+SEEN = json.loads((SEALED_DIR / "observed.json").read_text())
 requests, lock = [], threading.Lock()
 
 
@@ -57,6 +58,11 @@ class Stream:
                                   f"{' and '.join(why) or 'allowed'}.", 0.9, actions=[f["action"]], pages=[f["page"]],
                                   people=[f["person"]]))
             answer = {"rules": rules, "not_seen_yet": ["STAND-IN: something it hasn't seen."]}
+        elif "options" in self.req["output_config"]["format"]["schema"]["properties"]:  # round 2's asker
+            numbers = [int(n) for n in re.findall(r"^(\d+): ", texts[-1].split("COULD BE RECORDED NEXT")[1], re.M)]
+            answer = {"options": [{"number": n, "would_show": "STAND-IN", "settles": 1} for n in numbers[:4]],
+                      "biggest_unknown": "STAND-IN: who can do this?", "why": "STAND-IN: it would show who.",
+                      "pick": random.Random(self.n).choice(numbers)}
         else:
             ids = re.findall(r"^(S\d{3}):", texts[0].split("COULD BE RECORDED NEXT")[1], re.M)
             answer = {"biggest_unknown": "STAND-IN: who can do this?", "why": "STAND-IN: it would show who.",
@@ -68,7 +74,7 @@ class Stream:
 
 def main():
     out = Path(sys.argv[1]).resolve()
-    assert out != ROOT / "runs", "never mix a dry run with real results"
+    assert RUNS not in (out, *out.parents), "never mix a dry run with real results"
     client = NS(messages=NS(stream=Stream))
     note = "DRY RUN: not a real result"
     # Stop partway, then carry on, as after an interruption.
@@ -79,24 +85,25 @@ def main():
     result = run.report(out)
 
     sent = json.dumps([{**r, "messages": [[b for b in r["messages"][0]["content"] if b["type"] == "text"]]} for r in requests])
-    exam = json.loads((ROOT / "sealed" / "exam.json").read_text(encoding="utf-8"))
+    exam = json.loads((SEALED_DIR / "exam.json").read_text(encoding="utf-8"))
+    calls = 5 * (1 + run.EXTRA * 3) + 1  # the 1 is a retry
     checks = {
-        "155 calls plus 1 retry": len(requests) == 156, "carried on without repeating": before == 5 * (1 + 4 * 3) + 1,
+        f"{calls} calls, one of them a retry": len(requests) == calls, "carried on without repeating": before == 5 * (1 + 4 * 3) + 1,
         "all 5 seeds finished": result["finished"],
         "no exam scenario was ever sent": not any(s["description"] in sent for s in exam),
         "no exam answers saved": "mistakes" not in "".join(p.read_text() for p in out.glob("seed-*.json")),
-        "ledger has every call": len((out / "calls.jsonl").read_text().splitlines()) == 156,
+        "ledger has every call": len((out / "calls.jsonl").read_text().splitlines()) == calls,
     }
     for seed in run.COUNTED:
         d = json.loads((out / f"seed-{seed}.json").read_text(encoding="utf-8"))
         for arm in ("random", "asked"):
             ids = d["start"] + [s["recording"] for s in d[arm]]
-            checks[f"seed {seed} {arm}: 13 different pool recordings"] = len(set(ids)) == 13 and set(ids) <= {s["id"] for s in POOL.values()}
+            checks[f"seed {seed} {arm}: all different, all from the pool"] = len(set(ids)) == run.START + run.EXTRA and set(ids) <= {s["id"] for s in POOL.values()}
     v = run.verdict
     checks["pass rule"] = (v([5, 5, 5, 5, 4]), v([5, 5, 5, 5, 3]), v([24, 0, 0, 0, 0]), v([8, 8, 8, 1, -1])) == (True, False, False, True)
-    # The budget must hold: with $59.50 spent, no new call may start.
+    # The budget must hold: with 50 cents left, no new call may start.
     ledger = agent.Ledger(out / "none.jsonl")
-    ledger.spent = 59.5
+    ledger.spent = agent.BUDGET - 0.5
     try:
         ledger.hold()
         checks["stops at the budget"] = False

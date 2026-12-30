@@ -1,7 +1,7 @@
 <?php
 // SEALED. The wiki's hidden rules, read from truth.json so they are written down only once.
 // scripts/setup_app.py load copies this file to sealed/app/settings.php.
-$heist = json_decode( file_get_contents( __DIR__ . '/../truth.json' ), true );
+$heist = json_decode( file_get_contents( __DIR__ . '/truth.json' ), true );
 $heistLevel = [ 'everyone' => '', 'established' => 'autoconfirmed', 'trusted' => 'trusted', 'administrators' => 'sysop' ];
 
 $wgGroupPermissions['*']['edit'] = $heist['anonymous_can_edit'];

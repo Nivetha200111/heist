@@ -12,13 +12,15 @@ class HeistCheckKey extends Maintenance {
 	];
 
 	public function execute() {
+		$round = getenv( 'HEIST_ROUND' ) ?: '2';
+		$sub = $round === '1' ? '' : "round-$round/";
 		$dir = __DIR__;
 		$read = static fn ( $f ) => json_decode( file_get_contents( "$dir/$f" ), true );
-		$key = $read( 'answer_key.json' );
+		$key = $read( "{$sub}answer_key.json" );
 		$s = $this->getServiceContainer();
 		$pm = $s->getPermissionManager();
 		$bad = 0;
-		$scenarios = array_merge( $read( '../data/pool.json' ), $read( 'exam.json' ) );
+		$scenarios = array_merge( $read( "../data/{$sub}pool.json" ), $read( "{$sub}exam.json" ) );
 		foreach ( $scenarios as [ 'id' => $id, 'account' => $name, 'action' => $action, 'page' => $page ] ) {
 			$u = $name === null ? $s->getUserFactory()->newAnonymous( '127.0.0.1' ) : $s->getUserFactory()->newFromName( $name );
 			$t = Title::newFromText( $page );

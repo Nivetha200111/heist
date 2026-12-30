@@ -11,21 +11,24 @@
 <style>
 @property --tx{syntax:'<length>';inherits:true;initial-value:300px}
 @property --ty{syntax:'<length>';inherits:true;initial-value:200px}
-:root{color-scheme:dark;--you:#ff7a59;--paper:#0c2c4a;--deep:#08213a;--line:#2a5078;--ink:#eef5fb;--soft:#a9c3da;--mark:#ffd23f;--asked:#c98f00;--random:#4f9be0}
+:root{color-scheme:light;--you:#7a2fc4;--asked:#d42a17;--random:#0e7fa8;--paper:#fff3df;--deep:#ffe3b8;--line:#e3c391;--ink:#24090f;--soft:#6d4340;--mark:#d42a17;--gold:#ffc61a;--red:#d42a17;--night:#1d0a1c}
+/* the vault wall and the bottom bar are dark, whatever surrounds them */
+.wall,.bar{color-scheme:dark;--paper:#1d0a1c;--deep:#120511;--line:#5a2f50;--ink:#fff3df;--soft:#e0b9c0;--mark:#ffc61a;color:var(--ink)}
+header{--ink:#fff8ec;--soft:#ffe1cf;--line:#ff8d78;--mark:#ffc61a;color:var(--ink)}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;background-color:var(--paper);
- background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:24px 24px}
-.wrap{max-width:1480px;margin:0 auto;padding:24px 28px 116px}
-header{display:grid;grid-template-columns:auto 1fr auto;gap:6px 32px;align-items:center;margin-bottom:22px}
-h1{font:800 84px/.82 "Big Shoulders Stencil",Impact,sans-serif;margin:0;letter-spacing:.01em}
+body{margin:0;color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;background:var(--paper)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 28px 116px}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:6px 32px;align-items:center;margin-bottom:30px;padding:26px 0 28px;position:relative;isolation:isolate}
+header::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--red)}
+h1{color:var(--gold);font:800 112px/.8 "Big Shoulders Stencil",Impact,sans-serif;margin:0;letter-spacing:.01em}
 .lede{margin:0;font-size:19px;max-width:62ch}
 .verdict{margin:6px 0 0;color:var(--soft);max-width:80ch}
 .by{margin:6px 0 0;color:var(--soft)}a{color:var(--ink);text-underline-offset:3px}a:hover{color:var(--mark)}
 .wallhead{margin:0 0 14px;max-width:78ch}.wallhead b{font-weight:600}
 #averages,#lesson{order:-1}#lesson p{max-width:62ch;margin:8px 0 12px}
 .verdict b{color:var(--ink);font-weight:600}
-.test{background:var(--mark);color:#1b1600;font-weight:600;padding:10px 16px;margin:0 0 20px}
-#score{display:flex;gap:30px;margin:0}#score div{border-top:4px solid var(--c);padding-top:6px;min-width:104px}
+.test{background:var(--gold);color:#24090f;font-weight:600;padding:10px 16px;margin:0 0 20px}
+#score{display:flex;gap:12px;margin:0;--ink:#24090f;--soft:#6d4340;color:var(--ink)}#score div{background:#fff8ec;padding:10px 16px 12px;min-width:118px}#score div::after{content:"";display:block;height:7px;margin-top:8px;background:var(--c)}
 #score dt{color:var(--soft);font-size:15px}#score dd{margin:0;font-size:44px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
 h2{font-size:17px;font-weight:600;margin:0 0 2px}
 .sub{margin:0 0 12px;color:var(--soft);font-size:15px}
@@ -35,7 +38,7 @@ main{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:36px 
 .now{margin:0 0 4px;color:var(--mark);font-weight:600;font-size:15px}
 .big{margin:0;font-size:27px;line-height:1.22;font-weight:500;text-wrap:balance;overflow-wrap:anywhere}
 .why{margin:8px 0 0;color:var(--soft);max-width:64ch}
-.screen{background:#fff;border:1px solid var(--ink);position:relative;aspect-ratio:10/7;overflow:hidden}
+.screen{background:#fff;border:3px solid var(--ink);position:relative;aspect-ratio:10/7;overflow:hidden}
 .screen img{width:100%;height:100%;display:block}.screen img[hidden],.screen p[hidden]{display:none}
 .screen p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--soft)}
 .screen.idle{background:var(--deep);border-style:dashed;border-color:var(--line)}
@@ -45,15 +48,15 @@ svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
 svg text{fill:var(--ink)}svg .dim{fill:var(--soft)}
 .modes{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
 .modes button{font-weight:600;font-size:17px;padding:9px 20px}
-.modes button[aria-pressed=true]{background:var(--ink);color:#0a2036;border-color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--gold);color:#24090f;border-color:var(--gold)}
 .stage{perspective:1500px;perspective-origin:50% 40%}
 .wall{--lab:158px;--rh:clamp(38px,5.3vh,50px);position:relative;display:grid;grid-template-columns:var(--lab) repeat(12,minmax(0,1fr));grid-template-rows:22px 20px repeat(10,var(--rh));
- padding:12px 12px 14px 14px;background:linear-gradient(160deg,#0f3558,#0a2747);border:1px solid var(--line);
- transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out,--tx .8s cubic-bezier(.3,.8,.3,1),--ty .8s cubic-bezier(.3,.8,.3,1);box-shadow:0 40px 70px -30px #000a}
+ padding:12px 12px 14px 14px;background:var(--night);border:0;
+ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out,--tx .8s cubic-bezier(.3,.8,.3,1),--ty .8s cubic-bezier(.3,.8,.3,1);box-shadow:0 34px 50px -26px #5a1410b0}
 .wall.live{transition:transform .25s ease-out,--tx .12s linear,--ty .12s linear}
-.wall::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 230px at var(--tx) var(--ty),#ffe08a38 0,#ffe08a12 45%,#03101f4d 100%)}
+.wall::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 230px at var(--tx) var(--ty),#fff0b83d 0,#ffd98a14 45%,#0a02094d 100%)}
 .wall .pg,.wall .ac,.who{position:relative;z-index:1}
-.wall .pg{grid-row:1;text-align:center;font-weight:600;font-size:15px;line-height:20px}
+.wall .pg{grid-row:1;text-align:center;color:var(--pc);font-weight:600;font-size:15px;line-height:20px}
 .wall .ac{grid-row:2;text-align:center;font-size:13px;color:var(--soft);line-height:18px}
 .who{grid-column:1;align-self:center;line-height:1.15;font-weight:600;font-size:15px;padding-right:6px}
 .who small{display:block;font-weight:400;font-size:12px;color:var(--soft);margin-top:2px}
@@ -61,36 +64,36 @@ svg text{fill:var(--ink)}svg .dim{fill:var(--soft)}
 .door.first{border-left:1px solid var(--line)}
 #wall .door:not([aria-disabled]){cursor:pointer}
 .door:focus-visible{outline:2px solid var(--mark);outline-offset:-1px;z-index:2}
-.hole{position:absolute;inset:5px 21% 4px;background:#04172b;border:1px solid #4d7aa3;border-bottom-width:2px}
-.hole::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff0b8,#ffc52e);opacity:var(--g,0);box-shadow:0 0 16px 1px #ffd23f88;transition:opacity .5s}
-.leaf{position:absolute;inset:0;background:linear-gradient(90deg,#1c5080,#164169);border:1px solid #7ea6ca;transform-origin:0 50%;transform:perspective(170px) rotateY(calc(var(--a,0)*-1deg));transition:transform .65s cubic-bezier(.3,1.35,.5,1)}
-.leaf::after{content:"";position:absolute;right:14%;top:50%;width:3px;height:3px;border-radius:50%;background:#cfe2f3}
-.bolt{position:absolute;left:-5px;right:-5px;top:calc(50% - 3px);height:6px;background:var(--ink);opacity:var(--bo,1);transform:scaleX(var(--b,0));transition:transform .28s cubic-bezier(.6,0,.2,1.5),opacity .3s}
-.door.none .leaf{background:#113556;border-color:#3f6a92}
-.door.seen::before{content:"";position:absolute;top:2px;right:7%;width:7px;height:7px;border-radius:50%;background:var(--mark);z-index:1}
-.door.changed .hole{border-color:var(--mark);box-shadow:0 0 0 1px var(--mark)}
-.door.target,.door.hit,.door.miss{z-index:1}.door.target .hole{outline:3px solid var(--mark);outline-offset:3px;box-shadow:0 0 26px 4px #ffd23f8c;animation:beat 1.1s ease-in-out infinite alternate}
-.door.sealed .leaf{background:repeating-linear-gradient(135deg,#0d2a47 0 4px,#163c61 4px 8px);border-color:#2f5579}.door.sealed .leaf::after{display:none}
-.door.hit .hole{outline:3px solid var(--ink);outline-offset:2px}.door.miss .hole{outline:3px solid var(--you);outline-offset:2px}
+.hole{position:absolute;inset:5px 21% 4px;background:#0d030c;border:1px solid color-mix(in srgb,var(--pc) 70%,#1d0a1c);border-bottom-width:2px}
+.hole::before{content:"";position:absolute;inset:0;background:linear-gradient(#fffbe8,#ffe27a);opacity:var(--g,0);box-shadow:0 0 18px 2px color-mix(in srgb,var(--pc) 75%,transparent);transition:opacity .5s}
+.leaf{position:absolute;inset:0;background:linear-gradient(90deg,var(--pc),color-mix(in srgb,var(--pc) 74%,#1d0a1c));border:1px solid color-mix(in srgb,var(--pc) 60%,#fff);transform-origin:0 50%;transform:perspective(170px) rotateY(calc(var(--a,0)*-1deg));transition:transform .65s cubic-bezier(.3,1.35,.5,1)}
+.leaf::after{content:"";position:absolute;right:14%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff8ec}
+.bolt{position:absolute;left:-5px;right:-5px;top:calc(50% - 3px);height:7px;background:#fff8ec;box-shadow:0 1px 0 #0009;opacity:var(--bo,1);transform:scaleX(var(--b,0));transition:transform .28s cubic-bezier(.6,0,.2,1.5),opacity .3s}
+.door{--pc:#ffc61a}.door.none .leaf{background:color-mix(in srgb,var(--pc) 34%,#1d0a1c);border-color:color-mix(in srgb,var(--pc) 55%,#1d0a1c)}
+.door.seen::before{content:"";position:absolute;top:2px;right:7%;width:7px;height:7px;border-radius:50%;background:#fff8ec;box-shadow:0 0 0 2px #1d0a1c;z-index:2}
+.door.changed .hole{border-color:#ffc61a;box-shadow:0 0 0 2px #ffc61a}
+.door.target,.door.hit,.door.miss{z-index:1}.door.target .hole{outline:3px solid var(--mark);outline-offset:3px;box-shadow:0 0 26px 4px #ffc61a8c;animation:beat 1.1s ease-in-out infinite alternate}
+.door.sealed .leaf{background:repeating-linear-gradient(135deg,#2a1228 0 4px,#3a1c37 4px 8px);border-color:#5a2f50}.door.sealed .leaf::after{display:none}
+.door.hit .hole{outline:3px solid #fff8ec;outline-offset:2px}.door.miss .hole{outline:3px dashed #ff5a3c;outline-offset:2px}
 @media(hover:hover){#wall .door:not([aria-disabled]):hover .hole{border-color:var(--mark)}.play .door:not([aria-disabled]):hover .leaf{border-color:var(--mark);transform:perspective(170px) rotateY(calc((var(--a,0) + 12)*-1deg))}.play .door.done:hover .leaf{transform:perspective(170px) rotateY(calc(var(--a,0)*-1deg))}}
-@keyframes beat{to{outline-offset:6px;box-shadow:0 0 34px 10px #ffd23f59}}
+@keyframes beat{to{outline-offset:6px;box-shadow:0 0 34px 10px #ffc61a59}}
 .mind:has(+#results:not([hidden])){min-height:0}.go.plain{background:transparent;color:var(--ink);border-color:var(--line)}
 .enter .wall{animation:rise 1.5s cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{transform:rotateX(64deg) translateY(120px) scale(.82);opacity:0}40%{opacity:1}}
 .key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
-.key .door{display:inline-block;width:32px;height:28px;vertical-align:-9px;margin-right:5px}
+.key .door .hole{background:#3a1c37}.key .door{display:inline-block;width:32px;height:28px;vertical-align:-9px;margin-right:5px}
 .play .watching,body:not(.play) .playing{display:none!important}
 .results{list-style:none;margin:16px 0 0;padding:0}.results li{display:grid;grid-template-columns:76px 1fr 34px;gap:12px;align-items:center;margin:7px 0;font-weight:600}
 .results i{height:18px;background:var(--deep);display:block}.results b{display:block;height:100%;width:0;background:var(--c);transition:width .5s}
 .spent{color:var(--soft);font-size:15px;margin:14px 0 0}.spent b{color:var(--ink);font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
-.steps li{border-top:3px solid var(--ink);padding-top:10px;color:var(--soft)}.steps b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--sc);padding:16px 18px 18px;color:#24090f}.steps li:nth-child(1){--sc:#ffc61a}.steps li:nth-child(2){--sc:#7fd6e8}.steps li:nth-child(3){--sc:#ff9d86}.steps li:nth-child(4){--sc:#d9b5f2}.steps b{display:block;color:#24090f;font-size:18px;font-weight:600}
 .legend{display:flex;gap:22px;margin:0 0 6px;font-size:15px}
-.legend i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-right:7px}
+.legend i{display:inline-block;width:18px;height:5px;vertical-align:4px;margin-right:7px}
 .rules{list-style:none;margin:0;padding:0;max-height:336px;overflow:auto;scrollbar-color:var(--line) transparent}
 .rules li{display:grid;grid-template-columns:1fr 92px;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;overflow-wrap:anywhere}
 .sure{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
-.sure i{display:block;height:3px;background:var(--line);margin-top:3px}.sure b{display:block;height:3px;background:var(--ink)}
+.sure i{display:block;height:5px;background:var(--line);margin-top:3px}.sure b{display:block;height:5px;background:var(--red)}
 details{margin-top:12px}summary{cursor:pointer;color:var(--soft)}
 .thought{white-space:pre-wrap;max-height:260px;overflow:auto;color:var(--soft);overflow-wrap:anywhere;max-width:70ch}
 table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}th,td{text-align:left;padding:4px 22px 4px 0;border-bottom:1px solid var(--line);font-weight:400}
@@ -100,14 +103,14 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
 button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:3px;padding:7px 14px;cursor:pointer;min-height:42px;white-space:nowrap}
 select{background:var(--deep)}button:hover,select:hover{border-color:var(--ink)}
 #say{flex:1;margin:0;font-size:18px;font-weight:500;line-height:1.3}#say span{color:var(--soft);font-weight:400}.go{min-width:108px}
-#play,.go{background:var(--mark);color:#1b1600;border-color:var(--mark);font-weight:600;min-width:86px}
+#play,.go{background:var(--mark);color:#24090f;border-color:var(--mark);font-weight:600;min-width:86px}
 :focus-visible{outline:2px solid var(--mark);outline-offset:2px}
 input[type=range]{flex:1;min-width:60px;accent-color:var(--mark)}
 .count{white-space:nowrap;color:var(--soft);font-variant-numeric:tabular-nums;min-width:128px}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:#0a2036;padding:7px 11px;font-size:14px;line-height:1.35;max-width:270px;border-radius:3px;z-index:5}
+#tip{position:fixed;pointer-events:none;background:#24090f;color:#fff3df;box-shadow:0 0 0 2px #ffc61a;padding:7px 11px;font-size:14px;line-height:1.35;max-width:270px;border-radius:3px;z-index:5}
 #tip[hidden]{display:none}
-@media(max-width:1080px){main,.half{grid-template-columns:minmax(0,1fr)}header{grid-template-columns:1fr}h1{font-size:68px}.big{font-size:23px}.mind{min-height:0}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.wrap{padding:14px 14px 170px}h1{font-size:58px}.lede{font-size:17px}.play .lede,.play .verdict{display:none}.modes{gap:7px;flex-wrap:nowrap}.modes button{font-size:14.5px;padding:7px 11px}#score{gap:14px;margin-top:8px}#score div{min-width:0;flex:1}#score dd{font-size:34px}.wall{--lab:62px;--rh:38px;padding:10px 6px 12px 8px}.who{font-size:12.5px}.who small{display:none}.wall .pg{font-size:12px}.wall .ac{font-size:10.5px}.hole{inset:5px 13% 4px}
+@media(max-width:1080px){main,.half{grid-template-columns:minmax(0,1fr)}header{grid-template-columns:1fr}h1{font-size:88px}.big{font-size:23px}.mind{min-height:0}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap{padding:0 14px 170px}header{padding:16px 0 20px;margin-bottom:20px}h1{font-size:74px}.lede{font-size:17px}.play .lede,.play .verdict{display:none}.modes{gap:7px;flex-wrap:nowrap}.modes button{font-size:14.5px;padding:7px 11px}#score{gap:8px;margin-top:8px}#score div{min-width:0;flex:1}#score dd{font-size:34px}.wall{--lab:62px;--rh:38px;padding:10px 6px 12px 8px}.who{font-size:12.5px}.who small{display:none}.wall .pg{font-size:12px}.wall .ac{font-size:10.5px}.hole{inset:5px 13% 4px}
  .bar>div{padding:10px 14px;flex-wrap:wrap}input[type=range]{order:9;flex-basis:100%}.count{min-width:0;margin-left:auto}#speed{display:none}#race text,#mean text{font-size:19px}#say{flex-basis:100%;font-size:16px}.go{flex:1}.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -161,17 +164,18 @@ input[type=range]{flex:1;min-width:60px;accent-color:var(--mark)}
    <details><summary>Read its thinking for this step</summary><p class="thought" id="thought"></p></details>
   </section>
   <section id="averages" hidden>
-   <h2>Average of the 5 runs that count</h2>
-   <p class="sub">The pass or fail decision was fixed at 5 extra recordings before any run.</p>
+   <h2>Round 2: average of the 5 runs</h2>
+   <p class="sub">Pass or fail is decided at 5 extra recordings. That was fixed before any run.</p>
    <svg id="mean" viewBox="0 0 640 300" role="img" aria-label="Average accuracy after each extra recording"></svg>
    <details><summary>Show the numbers</summary><table id="meanNumbers"></table></details>
   </section>
   <section id="lesson" hidden>
-   <h2>Why asking didn't beat luck</h2>
-   <p>One rule fooled the AI every time. Anyone can edit the page Volcano, but only trusted editors can move it.</p>
-   <p>After 5 requests, it got the same 4 Volcano questions wrong in all 5 runs. That's 20 of its 37 mistakes. It had never asked to see anyone move that page. It assumed Volcano was an ordinary page and was 70% to 90% sure.</p>
-   <p>It chased the doubts it had picked out and trusted its guesses about the rest. The next thing to test is making it look at every page once before it digs into a doubt.</p>
-   <p class="sub">We worked this out after seeing the results, so it's a lead to test, not a proven cause.</p>
+   <h2>Round 1 failed, and here's what changed</h2>
+   <p class="sub" id="oldline"></p>
+   <svg id="old" viewBox="0 0 640 300" role="img" aria-label="Round 1: average accuracy after each extra recording"></svg>
+   <p>The first version chose its next recording without seeing any screenshots. So it never noticed that the app spells out a page's locks to people who are let in, and it never once asked to watch the administrator.</p>
+   <p>In round 2 it sees the recordings, compares several options, and plans the picks it has left. Everything else stayed the same, and the hidden rules were drawn again from scratch.</p>
+   <details><summary>Show the numbers</summary><table id="oldNumbers"></table></details>
   </section>
   </div>
  </main>
@@ -184,7 +188,7 @@ input[type=range]{flex:1;min-width:60px;accent-color:var(--mark)}
   </ol></section>
  <section class="about"><h2>What you're looking at</h2>
   <p>The app is our own private copy of MediaWiki, the software behind Wikipedia, with settings we drew at random. It isn't Wikipedia itself. Every screenshot is from a real run in that copy.</p>
-  <p>Both sides start from the same 3 recordings and get 10 more, one at a time. One side gets random ones and the other gets the ones the AI asks for. This page plays back saved runs. It doesn't run the AI while you watch.</p>
+  <p>Both sides start from the same 3 recordings and get 5 more, one at a time. One side gets random ones and the other gets the ones the AI asks for. This page plays back saved runs. It doesn't run the AI while you watch.</p>
   <p>The game is for fun and isn't part of the test. It checks only whether someone gets in, not why. It uses the rules Heist had really written after 5 extra recordings, and leaves out the administrator and the blocked user because they're too easy.</p></section>
 </div>
 <div class="bar"><div class="watching">
@@ -195,6 +199,7 @@ input[type=range]{flex:1;min-width:60px;accent-color:var(--mark)}
 </div><div class="playing"><p id="say" aria-live="polite"></p><button class="go" id="yes" hidden></button><button class="go" id="no" hidden></button></div></div>
 <div id="tip" hidden></div>
 <script>
+const HUES = ["#ff5a2b", "#b56bff", "#3fc8ee", "#16b89a", "#ffb400", "#ff5fa8"];  // Volcano, Comet, Glacier, Harbour, Lantern, Orchid
 const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
 const h = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -229,13 +234,13 @@ function tip(node, text) {
 // ---- the wall ----
 function buildWall() {
   const w = $("wall"); w.replaceChildren();
-  D.pages.forEach((p, i) => { const e = h("span", p, "pg"); e.style.gridColumn = `${i * 2 + 2}/span 2`; w.append(e);
+  D.pages.forEach((p, i) => { const e = h("span", p, "pg"); e.style.gridColumn = `${i * 2 + 2}/span 2`; e.style.setProperty("--pc", HUES[i]); w.append(e);
     D.actions.forEach((a, j) => { const s = h("span", a, "ac"); s.style.gridColumn = i * 2 + j + 2; w.append(s); }); });
   doors = D.people.map((p, r) => {
     const who = h("span", p.name, "who"); if (p.detail) who.append(h("small", p.detail)); who.style.gridRow = r + 3; w.append(who);
     return Array.from({ length: 12 }, (_, c) => {
       const b = h("button", null, "door"), hole = h("i", null, "hole"); hole.append(h("i", null, "leaf"), h("i", null, "bolt")); b.append(hole);
-      b.style.gridRow = r + 3; b.style.gridColumn = c + 2; b.tabIndex = r || c ? -1 : 0; b.type = "button";
+      b.style.gridRow = r + 3; b.style.gridColumn = c + 2; b.style.setProperty("--pc", HUES[c >> 1]); b.tabIndex = r || c ? -1 : 0; b.type = "button";
       b.onclick = () => clickDoor(r, c); tip(b, () => b.getAttribute("aria-label"));
       b.addEventListener("focus", () => { doors.flat().forEach((x) => { x.tabIndex = -1; }); b.tabIndex = 0; if (G) torch(b); });
       b.addEventListener("keydown", (e) => { const m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]; if (!m) return; e.preventDefault(); doors[r + m[0]]?.[c + m[1]]?.focus(); });
@@ -365,7 +370,7 @@ async function reveal() {
     maps.forEach((m, i) => { const d = m[rec.row][rec.col][0]; if (d !== null && !d.length === open) score[i + 1]++; }); paint();
   }
   const [you, ai] = score; G.phase = "done";
-  panel("Result", you > ai ? `You beat the AI, ${you} to ${ai}.` : you === ai ? `A draw. You both got ${you} of ${CALLS}.` : `The AI beat you, ${ai} to ${you}.`, "White outlines are the ones you got right. Orange ones you missed.");
+  panel("Result", you > ai ? `You beat the AI, ${you} to ${ai}.` : you === ai ? `A draw. You both got ${you} of ${CALLS}.` : `The AI beat you, ${ai} to ${you}.`, "Solid white outlines are the ones you got right. Dashed red ones you missed.");
   const list = (ids) => ids.map((id) => { const r = at_(id); return `${D.people[r.row].name} ${D.actions[r.col % 2]} ${D.pages[r.col >> 1]}`; }).join(", ");
   $("spent").replaceChildren(h("b", "You opened: "), document.createTextNode(list(G.picks) + "."), h("br"), h("b", "Heist asked for: "), document.createTextNode(list(run.asked.slice(0, 5).map((s) => s.recording)) + "."));
   bar("Play again?", "You'll get 10 different predictions.", ["Play again", startGame], ["Watch the AI", () => mode(false)]); $("no").classList.add("plain");
@@ -377,17 +382,17 @@ function mode(play) {
   tok++; G = null; $("tape").hidden = false; $("wait").textContent = "Waiting for this recording"; render();
 }
 
-function drawLines(svg, asked, random) {
+function drawLines(svg, asked, random, n) {
   svg.replaceChildren();
-  const L = 44, R = 500, T = 12, B = 262, x = (k) => L + (R - L) * k / 10, y = (v) => B - (B - T) * v / 100;
+  const L = 44, R = 500, T = 12, B = 262, x = (k) => L + (R - L) * k / n, y = (v) => B - (B - T) * v / 100;
   for (const v of [0, 25, 50, 75, 100]) svg.append(el("path", { d: `M${L} ${y(v)}H${R}`, stroke: "var(--line)" }), el("text", { x: L - 8, y: y(v) + 5, "text-anchor": "end", "font-size": 13, class: "dim" }, v + "%"));
-  for (let k = 0; k <= 10; k++) svg.append(el("text", { x: x(k), y: B + 19, "text-anchor": "middle", "font-size": 13, class: "dim" }, k));
+  for (let k = 0; k <= n; k++) svg.append(el("text", { x: x(k), y: B + 19, "text-anchor": "middle", "font-size": 13, class: "dim" }, k));
   svg.append(el("text", { x: (L + R) / 2, y: B + 37, "text-anchor": "middle", "font-size": 13, class: "dim" }, "Extra recordings watched"));
-  svg.append(el("path", { d: `M${x(5)} ${T}V${B}`, stroke: "var(--soft)", "stroke-dasharray": "3 4" }), el("text", { x: x(5) + 7, y: B - 8, "font-size": 13, class: "dim" }, "judged here"));
+  svg.append(el("path", { d: `M${x(5)} ${T}V${B}`, stroke: "var(--soft)", "stroke-dasharray": "3 4" }), el("text", { x: x(5) - 7, y: B - 8, "text-anchor": "end", "font-size": 13, class: "dim" }, "judged here"));
   const ends = [];
   for (const [vals, color, name] of [[random, "var(--random)", "Random"], [asked, "var(--asked)", "Heist"]]) {
     if (!vals.length) continue;
-    svg.append(el("path", { d: vals.map((v, k) => `${k ? "L" : "M"}${x(k)} ${y(v)}`).join(""), fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linejoin": "round" }));
+    svg.append(el("path", { d: vals.map((v, k) => `${k ? "L" : "M"}${x(k)} ${y(v)}`).join(""), fill: "none", stroke: color, "stroke-width": 3, "stroke-linejoin": "round" }));
     const k = vals.length - 1; svg.append(el("circle", { cx: x(k), cy: y(vals[k]), r: 5, fill: color, stroke: "var(--paper)", "stroke-width": 2 }));
     ends.push({ y: y(vals[k]), text: `${name} ${Math.round(vals[k])}%` });
   }
@@ -395,7 +400,7 @@ function drawLines(svg, asked, random) {
   if (ends.length === 2) { const [a, b] = ends[0].y <= ends[1].y ? ends : [ends[1], ends[0]]; const gap = 18 - (b.y - a.y); if (gap > 0) { a.y -= gap / 2; b.y += gap / 2; } }
   ends.forEach((e) => svg.append(el("text", { x: R + 12, y: e.y + 5, "font-size": 15, "font-weight": 600 }, e.text)));
   for (let k = 0; k < asked.length; k++) {
-    const hit = el("rect", { x: x(k) - (R - L) / 20, y: T, width: (R - L) / 10, height: B - T, fill: "transparent" });
+    const hit = el("rect", { x: x(k) - (R - L) / n / 2, y: T, width: (R - L) / n, height: B - T, fill: "transparent" });
     tip(hit, () => `After ${k} extra: Heist ${asked[k].toFixed(1)}%, random ${random[k].toFixed(1)}%`); svg.append(hit);
   }
 }
@@ -425,7 +430,7 @@ function render() {
   $("did").replaceChildren(...(f.phase === "ask" ? [h("span", "Next up: "), document.createTextNode(rec.sentence)] : [h("span", `Step ${(learned ? rec.shots.length : f.shot + 1)} of ${rec.shots.length}: `), document.createTextNode(shot.did)]));
 
   const shown = Math.max(k, -1), asked = [run.first, ...run.asked].slice(0, shown + 1).map((s) => s.percent), random = [run.first, ...run.random].slice(0, shown + 1).map((s) => s.percent);
-  drawLines($("race"), asked, random); table($("numbers"), asked, random);
+  drawLines($("race"), asked, random, run.asked.length); table($("numbers"), asked, random);
   $("sAsked").textContent = asked.length ? Math.round(asked.at(-1)) + "%" : "–"; $("sRandom").textContent = random.length ? Math.round(random.at(-1)) + "%" : "–";
   $("luck").replaceChildren(...(k > 0 ? [h("span", "Random drew: "), document.createTextNode(D.recordings[run.random[k - 1].recording].sentence)] : []));
 
@@ -433,7 +438,7 @@ function render() {
     const li = h("li", null), s = h("span", Math.round(r.sure * 100) + "% sure", "sure"), i = h("i"), b = h("b"); b.style.width = r.sure * 100 + "%"; i.append(b); s.append(i); li.append(h("span", r.words), s); return li; }) : [h("li", "None yet. It's still watching.")]));
   $("unseen").textContent = state?.unseen.length ? `Still hasn't seen: ${state.unseen[0]}` : "Surest first.";
   $("thought").textContent = (f.phase === "learn" ? state.thinking : step?.ask.thinking) || "No thinking was saved for this step.";
-  $("seek").value = at; $("count").textContent = f.k ? `Recording ${f.k} of 10` : "Starting out";
+  $("seek").value = at; $("count").textContent = f.k ? `Recording ${f.k} of ${run.asked.length}` : "Starting out";
   const next = frames.slice(at + 1).find((n) => n.phase === "watch"); if (next) new Image().src = D.recordings[next.rec].shots[next.shot].src;
 }
 
@@ -448,14 +453,17 @@ function verdict() {
   if (D.test_data) { v.replaceChildren(h("b", "No result yet. "), document.createTextNode("The real runs haven't happened.")); return; }
   if (!r.finished) { v.replaceChildren(h("b", "No result yet. "), document.createTextNode(D.seeds.some((s) => s.counted) ? `${r.seeds_done.length} of the 5 runs that count are done.` : "This is a practice run, so it doesn't count.")); return; }
   const a = Math.round(r.curve.asked[5]), b = Math.round(r.curve.random[5]), wins = r.gaps.filter((g) => g > 0).length;
-  v.replaceChildren(h("b", r.passed ? "It worked. " : "It failed. "), document.createTextNode(`After 5 extra recordings, Heist averaged ${a}% and random averaged ${b}%. Heist was ahead in ${wins} of 5 runs. The bar, set beforehand, was 10 points and 4 of 5 runs.`));
-  $("averages").hidden = false; $("lesson").hidden = r.passed; drawLines($("mean"), r.curve.asked, r.curve.random); table($("meanNumbers"), r.curve.asked, r.curve.random);
+  v.replaceChildren(h("b", r.passed ? "Round 2 passed. " : "Round 2 failed too. "), document.createTextNode(`After 5 extra recordings, Heist averaged ${a}% and random averaged ${b}%. Heist was ahead in ${wins} of 5 runs. The bar, set beforehand, was 10 points and 4 of 5 runs.${r.passed ? " Round 1, with an earlier version, failed." : ""}`));
+  $("averages").hidden = false; drawLines($("mean"), r.curve.asked, r.curve.random, r.curve.asked.length - 1); table($("meanNumbers"), r.curve.asked, r.curve.random);
+  const o = D.round_1, w = o.gaps.filter((g) => g > 0).length; $("lesson").hidden = false;
+  $("oldline").textContent = `At 5 extra recordings, Heist averaged ${Math.round(o.curve.asked[5])}% and random averaged ${Math.round(o.curve.random[5])}%. Heist was ahead in ${w} of 5 runs.`;
+  drawLines($("old"), o.curve.asked, o.curve.random, 10); table($("oldNumbers"), o.curve.asked, o.curve.random);
 }
 
 fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
   D = d; for (const id in d.recordings) byDoor[d.recordings[id].row + "," + d.recordings[id].col] = id;
   buildWall(); $("test").hidden = !d.test_data;
-  d.seeds.forEach((s, i) => { const o = h("option", s.counted ? `Run ${s.seed}` : "Practice run"); o.value = i; $("run").append(o); });
+  d.seeds.forEach((s, i) => { const o = h("option", s.counted ? `Run ${i + 1}` : "Practice run"); o.value = i; $("run").append(o); });
   const first = Math.max(0, d.seeds.findIndex((s) => s.counted)); $("run").value = first;
   verdict(); pick(first);
   if (location.hash === "#play") mode(true); else { mode(false); if (!still) setTimeout(() => { if (!G && !timer) schedule(); }, 1500); }

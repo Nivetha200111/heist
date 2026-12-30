@@ -1,4 +1,5 @@
-"""Run the test: same start, then 10 more recordings each, random against asked.
+"""Run the test: same start, then more recordings each (10 in round 1, 5 in round 2), random
+against asked.
 
 Usage: python scripts/run.py practice     the practice seed, never counted
        python scripts/run.py counted      the 5 counted seeds
@@ -15,11 +16,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import agent
+from rounds import POOL_FILE, ROUND, RUNS
 from score import load_exam, score
 
-ROOT = Path(__file__).resolve().parent.parent
-START, EXTRA, JUDGE_AT = 3, 10, 5
-PRACTICE, COUNTED = [0], [1, 2, 3, 4, 5]
+START, EXTRA, JUDGE_AT = 3, 10 if ROUND == 1 else 5, 5
+PRACTICE, COUNTED = ([0], [1, 2, 3, 4, 5]) if ROUND == 1 else ([], [11, 12, 13, 14, 15])
 
 
 def draws(seed, pool_ids):
@@ -68,8 +69,9 @@ class Seed:
             else:
                 now = (steps[-1] if steps else self.data["first"])["map"]
                 left = [s for i, s in self.pool.items() if i not in seen]
-                answer, record = agent.ask(client, ledger, f"seed {self.seed} ask {n}", now,
-                                           [self.pool[i] for i in seen], left)
+                args = client, ledger, f"seed {self.seed} ask {n}", now, [self.pool[i] for i in seen], left
+                answer, record = agent.ask(*args) if ROUND == 1 else \
+                    agent.ask_2(*args, [s["ask"] for s in steps], EXTRA - len(steps))
                 step = {"recording": answer["pick"], "ask": answer, "asker": record}
             step |= self.learned(client, ledger, f"seed {self.seed} {name} {n}", seen + [step["recording"]])
             steps.append(step)
@@ -78,8 +80,8 @@ class Seed:
 
 
 def run(seeds, client, out, note=""):
-    out.mkdir(exist_ok=True)
-    pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
+    out.mkdir(parents=True, exist_ok=True)
+    pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
     exam, ledger = load_exam(), agent.Ledger(out / "calls.jsonl")
     todo = [Seed(s, pool, exam, out, note) for s in seeds]
     with ThreadPoolExecutor(6) as jobs:
@@ -115,10 +117,10 @@ def report(out):
 
 
 def main():
-    what, out = (sys.argv[1:] or [""])[0], ROOT / "runs"
+    what, out = (sys.argv[1:] or [""])[0], RUNS
     if what == "report":
         print(json.dumps(report(out), indent=1))
-    elif what in ("practice", "counted"):
+    elif what == "counted" or what == "practice" and PRACTICE:
         import anthropic
         run(PRACTICE if what == "practice" else COUNTED, anthropic.Anthropic(max_retries=5), out)
     else:

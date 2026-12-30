@@ -9,15 +9,22 @@ Usage: python scripts/build_site.py                 real runs only, ready to dep
                                                     page here. Goes to dist-preview/, marked as test data.
 """
 import json
+import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 import agent
+from rounds import POOL_FILE, POOL_RECORDINGS, ROOT, ROUND, RUNS, SEALED_DIR
 from rule_map import ACTIONS, PAGES, applies, facts
 from run import EXTRA, JUDGE_AT, report
 
-ROOT = Path(__file__).resolve().parent.parent
+def round_1():
+    """Round 1's result, worked out by its own settings."""
+    out = subprocess.run([sys.executable, ROOT / "scripts" / "run.py", "report"], capture_output=True, text=True,
+                         check=True, env={**os.environ, "HEIST_ROUND": "1"}).stdout
+    return json.loads(out)
 
 
 def people(pool):
@@ -63,13 +70,13 @@ def step(raw, rows):
 
 def main():
     preview = Path(sys.argv[2]).resolve() if sys.argv[1:2] == ["--preview"] else None
-    runs = preview or ROOT / "runs"
+    runs = preview or RUNS
     out = ROOT / ("dist-preview" if preview else "dist")  # test data never lands in dist/
-    pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
+    pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
     rows, by_id = people(pool), {s["id"]: s for s in pool}
     assert len(rows) == 10
-    observed = json.loads((ROOT / "sealed" / "observed.json").read_text(encoding="utf-8"))
-    exam = {s["id"] for s in json.loads((ROOT / "sealed" / "exam.json").read_text(encoding="utf-8"))}
+    observed = json.loads((SEALED_DIR / "observed.json").read_text(encoding="utf-8"))
+    exam = {s["id"] for s in json.loads((SEALED_DIR / "exam.json").read_text(encoding="utf-8"))}
     if exam & set(by_id):
         raise SystemExit("the pool holds exam scenarios. Not packing them.")
     seeds = []
@@ -94,7 +101,7 @@ def main():
     (out / "shots").mkdir(parents=True)
     recordings = {}
     for rid in sorted(by_id):
-        folder = ROOT / "recordings" / "pool" / rid
+        folder = POOL_RECORDINGS / rid
         rec = json.loads((folder / "actions.json").read_text(encoding="utf-8"))
         shots = []
         for s in rec["steps"]:
@@ -105,7 +112,8 @@ def main():
         recordings[rid] = {"sentence": s["description"], "row": next(i for i, p in enumerate(rows) if s["description"].startswith(p["lead"] + " tries")),
                            "col": PAGES.index(s["page"]) * 2 + ACTIONS.index(s["action"]), "result": observed[rid], "shots": shots}
     data = {"test_data": bool(preview), "model": agent.MODEL, "people": [{"name": p["name"], "detail": p["detail"]} for p in rows],
-            "pages": PAGES, "actions": ACTIONS, "recordings": recordings, "seeds": seeds, "result": report(runs)}
+            "pages": PAGES, "actions": ACTIONS, "recordings": recordings, "seeds": seeds, "result": report(runs),
+            "round": ROUND, "round_1": round_1()}
     (out / "data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     for name in ("index.html", "server.js", "package.json"):
         shutil.copyfile(ROOT / "site" / name, out / name)
