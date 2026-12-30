@@ -24,3 +24,5 @@ sealed/app/
 # The packed site, rebuilt by scripts/build_site.py
 dist/
 dist-preview/
+# Rendered by video/make.py
+video/*.mp4
