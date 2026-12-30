@@ -24,7 +24,7 @@ def main():
     problems, shots, images = [], 0, Counter()
     locks = read(SEALED_DIR / "truth.json")["pages"]
     key, seen = read(SEALED_DIR / "answer_key.json"), read(SEALED_DIR / "observed.json")
-    extra = sorted(p.name for p in (ROOT / "recordings").iterdir() if p.name not in ("pool", "round-2"))
+    extra = sorted(p.name for p in (ROOT / "recordings").iterdir() if p.name not in ("pool", "round-2", "wordpress", "wordpress-practice"))
     if extra:
         problems.append(f"recordings/ is what the learner reads, but it also holds {extra}")
     for listing, folder in ((POOL_FILE, POOL_RECORDINGS), (SEALED_DIR / "exam.json", EXAM_RECORDINGS)):

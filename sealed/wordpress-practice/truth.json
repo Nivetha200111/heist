@@ -1,0 +1,168 @@
+{
+ "teams": {
+  "Amber": {
+   "edit_posts": true,
+   "edit_others_posts": true,
+   "edit_published_posts": true,
+   "publish_posts": true,
+   "delete_posts": true,
+   "delete_others_posts": false,
+   "delete_published_posts": false
+  },
+  "Blue": {
+   "edit_posts": true,
+   "edit_others_posts": false,
+   "edit_published_posts": false,
+   "publish_posts": true,
+   "delete_posts": true,
+   "delete_others_posts": false,
+   "delete_published_posts": true
+  },
+  "Coral": {
+   "edit_posts": true,
+   "edit_others_posts": true,
+   "edit_published_posts": true,
+   "publish_posts": true,
+   "delete_posts": true,
+   "delete_others_posts": false,
+   "delete_published_posts": true
+  },
+  "Green": {
+   "edit_posts": true,
+   "edit_others_posts": true,
+   "edit_published_posts": true,
+   "publish_posts": true,
+   "delete_posts": true,
+   "delete_others_posts": true,
+   "delete_published_posts": false
+  },
+  "Indigo": {
+   "edit_posts": true,
+   "edit_others_posts": false,
+   "edit_published_posts": true,
+   "publish_posts": false,
+   "delete_posts": false,
+   "delete_others_posts": false,
+   "delete_published_posts": false
+  },
+  "Lilac": {
+   "edit_posts": true,
+   "edit_others_posts": true,
+   "edit_published_posts": false,
+   "publish_posts": true,
+   "delete_posts": false,
+   "delete_others_posts": false,
+   "delete_published_posts": false
+  },
+  "Olive": {
+   "edit_posts": true,
+   "edit_others_posts": false,
+   "edit_published_posts": true,
+   "publish_posts": false,
+   "delete_posts": true,
+   "delete_others_posts": false,
+   "delete_published_posts": true
+  },
+  "Teal": {
+   "edit_posts": false,
+   "edit_others_posts": false,
+   "edit_published_posts": false,
+   "publish_posts": false,
+   "delete_posts": false,
+   "delete_others_posts": false,
+   "delete_published_posts": false
+  }
+ },
+ "people": {
+  "Amber": "Ada",
+  "Blue": "Ben",
+  "Coral": "Cal",
+  "Green": "Dee",
+  "Indigo": "Eli",
+  "Lilac": "Fay",
+  "Olive": "Gus",
+  "Teal": "Hal"
+ },
+ "posts": [
+  {
+   "title": "Volcano",
+   "team": "Amber",
+   "status": "published"
+  },
+  {
+   "title": "Lantern",
+   "team": "Blue",
+   "status": "draft"
+  },
+  {
+   "title": "Harbour",
+   "team": "Amber",
+   "status": "draft"
+  },
+  {
+   "title": "Comet",
+   "team": "Indigo",
+   "status": "published"
+  },
+  {
+   "title": "Glacier",
+   "team": "Coral",
+   "status": "published"
+  },
+  {
+   "title": "Aurora",
+   "team": "Green",
+   "status": "published"
+  },
+  {
+   "title": "Fjord",
+   "team": "Teal",
+   "status": "published"
+  },
+  {
+   "title": "Beacon",
+   "team": "Coral",
+   "status": "draft"
+  },
+  {
+   "title": "Jungle",
+   "team": "Blue",
+   "status": "published"
+  },
+  {
+   "title": "Meadow",
+   "team": "Lilac",
+   "status": "published"
+  },
+  {
+   "title": "Delta",
+   "team": "Teal",
+   "status": "draft"
+  },
+  {
+   "title": "Orchid",
+   "team": "Indigo",
+   "status": "draft"
+  },
+  {
+   "title": "Canyon",
+   "team": "Olive",
+   "status": "published"
+  },
+  {
+   "title": "Geyser",
+   "team": "Green",
+   "status": "draft"
+  },
+  {
+   "title": "Ember",
+   "team": "Lilac",
+   "status": "draft"
+  },
+  {
+   "title": "Island",
+   "team": "Olive",
+   "status": "draft"
+  }
+ ]
+}

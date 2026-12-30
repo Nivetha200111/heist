@@ -1,8 +1,8 @@
-"""Run the test: same start, then more recordings each (10 in round 1, 5 in round 2), random
-against asked.
+"""Run the test: same start, then more recordings each (10 in round 1, 5 after that), random
+against asked. HEIST_ROUND picks the round: see rounds.py.
 
 Usage: python scripts/run.py practice     the practice seed, never counted
-       python scripts/run.py counted      the 5 counted seeds
+       python scripts/run.py counted      the counted seeds
        python scripts/run.py report       the result so far, against the pass rule
 
 Every step is saved to runs/ as it finishes. Run the same command again to carry on
@@ -20,7 +20,9 @@ from rounds import POOL_FILE, ROUND, RUNS
 from score import load_exam, score
 
 START, EXTRA, JUDGE_AT = 3, 10 if ROUND == 1 else 5, 5
-PRACTICE, COUNTED = ([0], [1, 2, 3, 4, 5]) if ROUND == 1 else ([], [11, 12, 13, 14, 15])
+PRACTICE, COUNTED = {1: ([0], [1, 2, 3, 4, 5]), 2: ([], [11, 12, 13, 14, 15]), 3: ([], list(range(21, 31))), 30: ([20], [])}[ROUND]
+# The pass rule: average lead in points, and how many seeds must be ahead. Fixed in the plan before any results.
+BAR, AHEAD = (5, 8) if ROUND in (3, 30) else (10, 4)
 
 
 def draws(seed, pool_ids):
@@ -92,12 +94,13 @@ def run(seeds, client, out, note=""):
 
 
 def verdict(extra_right, out_of=48):
-    """The pass rule in PLAN.md: 10 points or more on average, and ahead in at least 4 of 5.
+    """The pass rule: 10 points or more on average and ahead in at least 4 of 5 (PLAN.md),
+    or for WordPress 5 points and 8 of 10 (PLAN-WORDPRESS.md).
 
     extra_right is how many more exam answers arm B got right in each seed. Whole numbers,
     so rounding can't decide the result.
     """
-    return 100 * sum(extra_right) >= 10 * out_of * len(COUNTED) and sum(g > 0 for g in extra_right) >= 4
+    return 100 * sum(extra_right) >= BAR * out_of * len(COUNTED) and sum(g > 0 for g in extra_right) >= AHEAD
 
 
 def report(out):
@@ -108,11 +111,12 @@ def report(out):
             d = json.loads(path.read_text(encoding="utf-8"))
             if min(len(d["random"]), len(d["asked"])) == EXTRA:
                 done.append(d)
-    curve = {arm: [sum((d["first"] if k == 0 else d[arm][k - 1])["score"]["right"] for d in done) / len(done) / 0.48
+    out_of = done[0]["first"]["score"]["out_of"] if done else 48
+    curve = {arm: [sum((d["first"] if k == 0 else d[arm][k - 1])["score"]["right"] for d in done) / len(done) / out_of * 100
                    for k in range(EXTRA + 1)] for arm in ("random", "asked")} if done else {}
     extra = [d["asked"][JUDGE_AT - 1]["score"]["right"] - d["random"][JUDGE_AT - 1]["score"]["right"] for d in done]
-    result = {"seeds_done": [d["seed"] for d in done], "judged_at": JUDGE_AT, "gaps": [round(g / 0.48, 1) for g in extra], "curve": curve,
-              "finished": len(done) == len(COUNTED), "passed": verdict(extra) if len(done) == len(COUNTED) else None}
+    result = {"seeds_done": [d["seed"] for d in done], "judged_at": JUDGE_AT, "gaps": [round(100 * g / out_of, 1) for g in extra], "curve": curve,
+              "finished": bool(done) and len(done) == len(COUNTED), "passed": verdict(extra, out_of) if done and len(done) == len(COUNTED) else None}
     return result
 
 

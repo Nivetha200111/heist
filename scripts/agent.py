@@ -9,13 +9,19 @@ import json
 import threading
 import time
 
-from rounds import POOL_RECORDINGS, ROUND
+from rounds import POOL_RECORDINGS, ROUND, RUNS, WORDPRESS
 from rule_map import ACTIONS, PAGES, PEOPLE, REASONS, SCHEMA, facts, problems
 
 MODEL, EFFORT, MAX_TOKENS = "claude-opus-5-6", "medium", 32000
 # Dollars per million tokens: fresh input, input saved to the cache, cache reads, output.
 PRICE = {"input": 4.00, "cache_write": 5.00, "cache_read": 0.20, "output": 20.00}
-BUDGET = 60.00 if ROUND == 1 else 15.00  # round 2's budget covers trying out the new asker too
+# Round 2's budget covers trying out the new asker too. WordPress has $19 in all: at most $3
+# for practice, and the tests that count get whatever practice didn't use.
+BUDGET = {1: 60.00, 2: 15.00, 3: 19.00, 30: 3.00}[ROUND]
+if ROUND == 3:
+    _practice = RUNS.with_name("wordpress-practice") / "calls.jsonl"
+    if _practice.exists():
+        BUDGET -= sum(json.loads(x)["cost"] for x in _practice.read_text().splitlines())
 RESERVE = 0.80  # more than any single call can cost, held back while it runs
 
 LEARNER = f"""You watch recordings of people using a web app and work out the app's hidden rules.
@@ -201,3 +207,7 @@ def ask_2(client, ledger, label, rule_map, watched, choices, earlier, left, trie
                                  if 1 <= o["number"] <= len(choices)]
             return {**answer, "pick": choices[answer["pick"] - 1]["id"]}, record
     raise RuntimeError(f"{label}: no usable pick after {tries} tries")
+
+
+if WORDPRESS:
+    from words_wordpress import ASKER_2, LEARNER, table  # noqa: E402, F811

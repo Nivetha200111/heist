@@ -22,6 +22,8 @@ WordPress 7.2, a private copy that only this machine can reach. It uses WordPres
 | Trash other people's posts | 50% |
 | Trash published posts | 50% |
 
+A team that can't edit its own drafts can't open the Posts screen at all, so it gets none of the other permissions either.
+
 The teams get neutral names, so what the model knows about WordPress's usual roles doesn't give it the answers.
 
 **Three possible results:** it worked, it was sent for review, or it was refused. One is a real surprise: if someone may edit but not publish, saving a published post takes it offline. WordPress's yes-or-no permission check doesn't say so, so the answer key records what the app really did.
@@ -34,7 +36,7 @@ The teams get neutral names, so what the model knows about WordPress's usual rol
 - **Every recording takes the same path:** log in, open Posts, choose All, then try the action. That is how someone would look for a particular post. The full list is saved as one tall screenshot. Posts the person can open are links; the others are plain text. So one recording says a lot about one team.
 - **Same as before:** both arms start from the same 3 recordings, then get 5 more, one at a time. Same model and effort, plain-code marking, and the learner never sees the sealed folder.
 
-**What has to change in the instructions.** The learner, the asker and the rule format were written for Wikipedia's software: edit and move, account age, number of edits, six pages. They will describe teams, whose post it is, draft or published, and the three results instead. The advice on how to choose a recording stays word for word, apart from those nouns. All of it is locked before the rules are drawn.
+**What has to change in the instructions.** The learner, the asker and the rule format were written for Wikipedia's software: edit and move, account age, number of edits, six pages. They will describe teams, whose post it is, draft or published, and the three results instead. The advice on how to choose a recording stays word for word, apart from those nouns. All of it is locked before the rules are drawn, along with the recorder and its checks, because they decide what the learner sees. I wrote it knowing which permissions WordPress has, though not which team gets what.
 
 **Practice uses a separate set of made-up rules.** After it, only crashes and badly formed answers get fixed.
 
@@ -44,21 +46,23 @@ The teams get neutral names, so what the model knows about WordPress's usual rol
 
 It is a lower bar than the Wikipedia test's 10 points. This is how it was chosen:
 
-I simulated the test with a near-perfect learner and asker. After 5 extra recordings it gave about 85% when asking and 76% with random recordings. **The most Heist can be expected to win by here is about 9 points.** Wikipedia's software left more room, because one screen there settled a page's rules for everyone.
+I simulated the test with a near-perfect learner and asker. After 5 extra recordings it gave about 80% when asking and 72% with random recordings. **The most Heist can be expected to win by here is about 8 points.** Wikipedia's software left more room, because one screen there settled a page's rules for everyone.
 
 | | A: same bar as before | B: lower bar, twice the tests |
 |---|---|---|
 | Average lead needed | 10 points | 5 points |
 | Must be ahead in | 4 of 5 tests | 8 of 10 tests |
-| Chance a near-perfect Heist passes | about 35% | about 74% |
-| Chance of passing by luck alone | about 1% | about 1% |
+| Chance a near-perfect Heist passes | about 35% | about 70% |
+| Chance of passing by luck alone | about 1% | 1% to 2% |
 | Expected cost, with practice | $8 to $10 | $14 to $18 |
 
-**B was chosen.** With A, a fail would say little, because even a near-perfect Heist would fail about two times in three. B is a lower bar, and any write-up has to say so, but it is no easier to pass by luck. 
+**B was chosen.** With A, a fail would say little, because even a near-perfect Heist would fail about two times in three. B is a lower bar, and any write-up has to say so, but it is hardly easier to pass by luck.
+
+**These numbers were corrected after the rule was chosen, and the rule didn't change.** When B was chosen, this section said 85% against 76%, a 74% chance of passing and 1% by luck. Building the test showed two mistakes in the simulation: a team without the first permission gets nothing at all, and WordPress checks each trash permission on its own. Both were fixed before any rules were drawn.
 
 These are simulations of an ideal Heist. The real one will do worse, so its true chance is lower than the table says.
 
-**A simple habit gets part of the way.** In the simulation, always watching the team seen least so far scored about 81%, roughly half of the possible gain. If Heist passes, that doesn't show it is cleverer than this habit. Testing that too would cost about $2.50 more and isn't in the costs above.
+**A simple habit gets part of the way.** In the simulation, always watching the team seen least so far scored about 78%, roughly three quarters of the possible gain, and would pass about 1 time in 3. If Heist passes, that doesn't show it is cleverer than this habit. Testing that too would cost about $2.50 more and isn't in the costs above.
 
 To rerun the simulation: `python scripts/size_wordpress.py 8 .03 120 7`
 
@@ -66,7 +70,7 @@ To rerun the simulation: `python scripts/size_wordpress.py 8 .03 120 7`
 
 - Round 2's counted runs averaged $0.08 per model call, and one test takes 16 calls, so about $1.30 a test.
 - The tall screenshots will push that up, to about $0.10 a call at my estimate. The practice test will show the real figure, and I'll stop there if the total would go past $20.
-- The code will stop at $19 for this app.
+- The code will stop at $19 for this app: at most $3 for practice, and the tests that count get whatever is left.
 - The Console's monthly spend limit has stopped two runs before. It needs about $20 of room before the start.
 
 ## 5. Risks

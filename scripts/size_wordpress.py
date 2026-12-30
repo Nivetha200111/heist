@@ -7,7 +7,7 @@ import random,sys,statistics as st
 CAPS="e eo ep p d do dp".split(); CELLS=[(a,o,s) for a in("edit","trash","publish") for o in(0,1) for s in(0,1) if not(a=="publish" and s)]
 def need(a,o,s):
     if a=="edit": return ["e"]+["eo"]*o+["ep"]*s
-    if a=="trash": return ["e","d"]+["do"]*o+["dp"]*s
+    if a=="trash": return ["e"]+(["do"]*o+["dp"]*s or ["d"])
 def dist(c,P):   # chances of each outcome, given a chance for each permission
     a,o,s=c
     if a=="publish":
@@ -18,7 +18,8 @@ def dist(c,P):   # chances of each outcome, given a chance for each permission
     return {"ok":x,"no":1-x}
 def draw(rng,T):
     q={"e":.85,"eo":.5,"ep":.55,"p":.5,"d":.6,"do":.5,"dp":.5}
-    return [{k:rng.random()<q[k] for k in CAPS} for _ in range(T)]
+    L=[{k:rng.random()<q[k] for k in CAPS} for _ in range(T)]
+    return [{k:v and c["e"] for k,v in c.items()} for c in L]
 def watch(true,c,full,K):   # permissions a recording settles, added to K
     a,o,s=c; K=dict(K); K["e"]=true["e"]
     if not true["e"]: return K
@@ -26,7 +27,7 @@ def watch(true,c,full,K):   # permissions a recording settles, added to K
     for _ in 0,1:
         for (oo,ss) in rows:
             infer(K,true,["eo"]*oo+["ep"]*ss)
-        infer(K,true,["d"]+["do"]*o+["dp"]*s) if (a=="trash" or all(true[k] for k in need("edit",o,s))) else None
+        infer(K,true,["do"]*o+["dp"]*s or ["d"]) if (a=="trash" or all(true[k] for k in need("edit",o,s))) else None
     if a!="trash" and all(true[k] for k in need("edit",o,s)): K["p"]=true["p"]   # Publish or Submit for Review
     return K
 def infer(K,true,ks):

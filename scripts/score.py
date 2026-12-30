@@ -1,4 +1,4 @@
-"""Mark a rule map on the 48 exam scenarios. Plain code, no model.
+"""Mark a rule map on the exam scenarios (48, or 32 for WordPress). Plain code, no model.
 
 A prediction is right only if it matches everything the real app did: allowed, or the
 full set of refusal reasons. No answer counts as wrong. Confidence is not used.
