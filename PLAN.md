@@ -164,7 +164,8 @@ but it wrongly assumed that refusals reveal the lock level. This table replaces 
 ## 4. Cost of model calls
 
 105 learner calls and 50 asker calls. The real recordings average 2.4 screenshots at
-1000 x 700, or roughly 2,500 tokens each with the actions. That is less than I first
+1000 x 700, or roughly 2,500 tokens each with the actions (an
+estimate, to be confirmed with a token count once there is API access). That is less than I first
 assumed, so these estimates are lower than before.
 
 | Model | 5 seeds | With practice seed | If the model thinks twice as long |

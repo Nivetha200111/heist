@@ -19,7 +19,11 @@ def read(path):
 
 def main():
     problems, shots, images = [], 0, Counter()
+    locks = read("sealed/truth.json")["pages"]
     key, seen = read("sealed/answer_key.json"), read("sealed/observed.json")
+    extra = sorted(p.name for p in (ROOT / "recordings").iterdir() if p.name != "pool")
+    if extra:
+        problems.append(f"recordings/ is what the learner reads, but it also holds {extra}")
     for listing, folder in (("data/pool.json", "recordings/pool"), ("sealed/exam.json", "sealed/recordings")):
         scenarios = {s["id"]: s for s in read(listing)}
         found = {p.name for p in (ROOT / folder).iterdir()}
@@ -46,6 +50,11 @@ def main():
                         problems.append(f"{sid}/{n}: wrong size or blank")
                 shots += 1
             images[len(names)] += 1
+            if (d / "1.png").exists():
+                with Image.open(d / "1.png") as im:  # is the padlock drawn exactly when it should be?
+                    icon = sum(p < 200 for p in im.convert("L").crop((955, 98, 978, 124)).tobytes()) > 20
+                if icon != (locks[scenarios[sid]["page"]]["edit"] != "everyone"):
+                    problems.append(f"{sid}: the padlock is wrong")
             if seen.get(sid) != key[sid]:
                 problems.append(f"{sid}: app did {seen.get(sid)}, key says {key[sid]}")
     print(f"{sum(images.values())} recordings, {shots} screenshots, {dict(images)} by number of screenshots")

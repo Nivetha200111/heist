@@ -1,7 +1,7 @@
 """Smoke test: log in as each account, really try edits and moves, check the database.
 
 Needs the server running (python scripts/setup_app.py serve) and a seeded
-snapshot in sealed/app/snapshots/smoke. Screenshots go to recordings/smoke (ignored).
+snapshot in sealed/app/snapshots/smoke. Screenshots go to sealed/app/checks/smoke (ignored).
 """
 import re
 import shutil
@@ -13,7 +13,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-APP, OUT, URL = ROOT / "sealed" / "app", ROOT / "recordings" / "smoke", "http://127.0.0.1:4000"
+APP, OUT, URL = ROOT / "sealed" / "app", ROOT / "sealed" / "app" / "checks" / "smoke", "http://127.0.0.1:4000"
 PASSWORD = (APP / "smoke_password.txt").read_text()
 SAY = {
     "blocked": "has been blocked", "login": r"limited to users in the group: Users|must be a registered user and logged in",
