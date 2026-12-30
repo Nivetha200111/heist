@@ -34,13 +34,15 @@ def timeline():
     return {"length": when(SPOKEN) + VOICE["tail"], "scenes": scenes}
 
 
-def voice_filter():
+def sound_filter(length):
     # (stop here, start again here, silence to add between)
     joins = sorted([(at, at, extra) for at, extra in VOICE["pauses"]] + [(a, b, 0) for a, b in VOICE["skip"]]) + [(SPOKEN, SPOKEN, VOICE["tail"])]
     pieces = [(a, b, e) for a, (b, _, e) in zip([0, *(j[1] for j in joins)], joins)]
     parts = [f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,apad=pad_dur={e}[p{i}]" for i, (a, b, e) in enumerate(pieces)]
     joined = "".join(f"[p{i}]" for i in range(len(parts)))
-    return ";".join(parts) + f";{joined}concat=n={len(parts)}:v=0:a=1,adelay={int(VOICE['lead'] * 1000)}:all=1,volume=3.3dB,alimiter=limit=0.84:level=false,aresample=48000,pan=stereo|c0=c0|c1=c0[a]"
+    return (";".join(parts) + f";{joined}concat=n={len(parts)}:v=0:a=1,adelay={int(VOICE['lead'] * 1000)}:all=1,acompressor=threshold=-20dB:ratio=3:attack=8:release=180,volume={VOICE['gain']}dB,aresample=48000,pan=stereo|c0=c0|c1=c0,asplit[v1][v2];"
+            f"[2:a]dynaudnorm=f=400:g=21:m=8,aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{length},volume={VOICE['music']}dB,afade=t=out:st={length - 2.6}:d=2.6[m0];"
+            f"[m0][v2]sidechaincompress=threshold=0.05:ratio=2.5:attack=80:release=600[m1];[v1][m1]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.84:level=false[a]")
 
 
 def run_one():
@@ -56,13 +58,19 @@ def run_one():
     source = (ROOT / "scripts/score.py").read_text(encoding="utf-8").splitlines()
     keep = [i for i, line in enumerate(source) if line.startswith(("A prediction is right only", "full set of refusal")) or "guesses = {}" in line or "right = len(exam)" in line]
     assert len(keep) == 4, "score.py changed: check the code shown in the video"
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from rule_map import predict  # which exam questions each rulebook got right: only right or wrong goes in the video
+    exam, seen = read("sealed/round-2/exam.json"), read("sealed/round-2/observed.json")
+    right = [[predict(step["map"], s) == seen[s["id"]] for s in exam] for step in [run["first"], *run["asked"]]]
+    assert [sum(r) for r in right] == [step["score"]["right"] for step in [run["first"], *run["asked"]]], "doesn't match the saved scores"
     recordings = {"edit": "R057", "refused": "R078", "boss": run["asked"][0]["recording"]}
     return {
         "films": recordings, "notes": [s["did"] for s in read("recordings/round-2/pool/R057/actions.json")["steps"]] if (ROOT / "recordings/round-2/pool/R057").is_dir() else [s["did"] for s in site["recordings"]["R057"]["shots"]],
         "rule": next(r for r in first["rules"] if r["pages"] == ["Glacier"]), "not_seen": first["not_seen_yet"][0], "blank": ["Volcano", "Comet", "Harbour", "Orchid"],
         "options": options, "why": ask["why"].split(". ")[0] + ".", "learned": next(r for r in run["asked"][0]["map"]["rules"] if r["pages"] == ["Volcano"] and r["actions"] == ["move"]),
         "scores": [run["first"]["score"]["right"], *(a["score"]["right"] for a in run["asked"])],
-        "requests": [f"{who(r)}, {page(r)}" for r in (site["recordings"][a["recording"]] for a in run["asked"])],
+        "right": right,
+        "requests": [f"{who(r)[0].lower()}{who(r)[1:]} {does(r)}" for r in (site["recordings"][a["recording"]] for a in run["asked"])],
         "code": textwrap.fill(f"{source[keep[0]]} {source[keep[1]]}", 42, initial_indent="# ", subsequent_indent="# ") + "\n\n" + "\n".join(source[i].strip() for i in keep[2:]),
     }
 
@@ -102,7 +110,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         with ProcessPoolExecutor(WORKERS) as pool:
             list(pool.map(shoot, [(tmp, [(n, n / FPS) for n in range(k, total, WORKERS)]) for k in range(WORKERS)]))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", "-i", str(ROOT / "video/voice.mp3"),
-                        "-filter_complex", "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];" + voice_filter(), "-map", "[v]", "-map", "[a]", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", "-i", str(ROOT / "video/voice.mp3"), "-i", str(ROOT / "video/music.mp3"),
+                        "-filter_complex", "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];" + sound_filter(length), "-map", "[v]", "-map", "[a]", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                         "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(ROOT / "video/heist-demo.mp4")], check=True)
     print(f"{length:.1f}s, {total} frames")
