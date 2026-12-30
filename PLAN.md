@@ -54,9 +54,18 @@ account, 6 pages and 2 actions.
 a trusted editor, an administrator, and a blocked user. The age and edit count are
 written in the scenario, so both arms see them.
 
-**Outcomes:** allowed; blocked; must log in; not allowed to move pages; page
-protected; must log in and page protected; not allowed to move and page protected.
-The reason has to be right, not just "refused".
+**Outcomes:** allowed, or refused with one or more of four reasons: must log in, not
+allowed to move pages, page protected, blocked. The app lists every reason that applies,
+and the prediction has to match the full set.
+
+**Hidden settings:** drawn once by `sealed/build.py` from a fixed seed, using ranges
+written down beforehand. One range was corrected straight after the draw, before any
+recording: it had drawn a minimum edit count that no account fails on edits alone, so
+that rule could not be tested. Nothing else was redrawn.
+
+**Answer key:** `sealed/answer_key.json`, worked out from the source. MediaWiki's own
+permission code agrees on all 120 scenarios, and a real browser agreed on 20, one of each
+kind.
 
 **Pool and exam:** code lists every combination and splits them once at random: 72
 for the pool both arms pick from, and 48 for the exam. The exam scenarios are never
@@ -83,7 +92,7 @@ chosen by the asker. There are 5 seeds, plus one practice seed that is never cou
 - I have read the rules, so I could leak hints by accident. The prompts and the
   rule-map format will use only what is visible on screen or in the scenario.
 - The report will also show the score from always guessing the commonest outcome,
-  which was 42% in the simulation.
+  which is 35% on this exam.
 
 ## 3. Pass rule (fixed before any results)
 
@@ -108,7 +117,8 @@ recording would clear up the most.
 | 8 | Yes | Simple | 76% | 84% | 8 points | about 30% | 30 |
 | 8 | Yes | Smart | 75% | 87% | 12 points | about 74% | 20 |
 | 6 | Yes | Simple | 75% | 89% | 14 points | about 92% | 20 |
-| **6, with the clues real screens show (this plan)** | **Yes** | Simple | 86% | 98% | 12 points | **about 82%** | 20 |
+| 6, with the clues real screens show | Yes | Simple | 86% | 98% | 12 points | about 82% | 20 |
+| **6, with the final rules, key and split (this plan)** | **Yes** | Simple | 90% | 99% | 9 points | **about 34%** | 20 |
 | 5 | Yes | Simple | 85% | 99% | 14 points | about 89% | 15 |
 
 - **We chose 6 pages over 8 before any results.** With 8, Heist could be useful and
@@ -116,8 +126,21 @@ recording would clear up the most.
   Heist more room to win, so the final report must say so.
 - **Real screens give away more than I had assumed.** The last row adds the clues seen
   in the running app. Random recordings gain most, so the gap shrinks to 12 points.
+- **The final setup is harder to pass than hoped.** With the rules that were drawn,
+  random recordings nearly catch up by the 10th. I did not redraw to get better odds.
+  More pages doesn't help: about 22% with 8 pages and 2% with 10.
+- **The gap is wider earlier.** In the same simulation:
+
+  | Extra recordings | Random | Asked | Gap | Chance of passing if judged here |
+  |---|---|---|---|---|
+  | 3 | 78% | 88% | 10 points | about 44% |
+  | 5 | 81% | 95% | 14 points | about 73% |
+  | 8 | 85% | 98% | 13 points | about 81% |
+  | **10 (this plan)** | 90% | 99% | 9 points | about 34% |
+
+  The pass rule above still says 10. Any change has to be made before the practice seed.
 - **We show the learner the whole screen.** Hiding the page tabs would raise the chance
-  of passing to about 95%, but that would tilt the test towards Heist.
+  of passing to about 63%, but that would tilt the test towards Heist.
 - **A lucky pass is unlikely.** If asking were no better than random, Heist would pass
   about 1 time in 100 or less.
 
@@ -159,7 +182,7 @@ doesn't have. It needs a Claude Console account with credits. Either:
 |---|---|
 | ~~The app doesn't start.~~ | Checked on 2026-12-30: it runs, and edits, moves and refusals all work. |
 | **Slow recording.** The first loads take many seconds, later attempts 1 to 23. | Warm the app up first, and turn page scripts off, which MediaWiki supports. |
-| **Menus push the message off the screenshot.** | Use the classic Wikipedia look, and check the message is visible in every recording. |
+| **Menus push the message off the screenshot.** | Fixed by using the classic Wikipedia look. Still check every recording. |
 | **The real screens differ from the source I read.** | Compare every recorded outcome with the answer key. If they disagree, the real app wins. |
 | **The model already knows Wikipedia's usual rules.** | Use settings that differ from the real site. Both arms get the same benefit. |
 | **The number of pages affects the odds.** See section 3. | Fixed at 6 before anything was built. It doesn't change again. |
@@ -175,7 +198,7 @@ Wikipedia". Not "it cracked Wikipedia".
 ## 6. Order of work after approval
 
 1. ~~Download script (fixed version 1.47.2), start the app, click through every step.~~ Done.
-2. Settings, accounts, pages, answer key, scenario list, and the pool/exam split.
+2. ~~Settings, accounts, pages, answer key, scenario list, and the pool/exam split.~~ Done.
 3. Recorder, then record every scenario once.
 4. Scorer, tested with the answer key (should score 100%) and an empty map (0%).
 5. Learner and asker, then the practice seed. Report its cost.

@@ -1,16 +1,21 @@
 """Install a fresh private copy of MediaWiki in sealed/app/ (SQLite, no server).
 
-Run scripts/get_app.py first. Usage: python scripts/setup_app.py
-Then start it: python scripts/setup_app.py serve   (http://127.0.0.1:4000)
+Run scripts/get_app.py first. Then:
+  python scripts/setup_app.py          install
+  python scripts/setup_app.py load     load the test's rules, accounts and pages
+  python scripts/setup_app.py serve    start it at http://127.0.0.1:4000
 """
+import os
 import secrets
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-APP = Path(__file__).resolve().parent.parent / "sealed" / "app"
+SEALED = Path(__file__).resolve().parent.parent / "sealed"
+APP = SEALED / "app"
 WIKI, PHP, DATA = APP / "mediawiki", APP / "php" / "php.exe", APP / "data"
+SNAPSHOTS = APP / "snapshots"
 URL = "http://127.0.0.1:4000"
 EXTENSIONS = "curl fileinfo gd intl mbstring openssl pdo_sqlite sqlite3".split()
 
@@ -40,10 +45,34 @@ def install():
         "--passfile", password, "Testpedia", "Admin", check=True)
     with open(WIKI / "LocalSettings.php", "a") as f:  # our settings live outside MediaWiki
         f.write("\nif ( is_file( __DIR__ . '/../settings.php' ) ) {\n\trequire __DIR__ . '/../settings.php';\n}\n")
+    copy_data(DATA, SNAPSHOTS / "installed")
+
+
+def copy_data(src, dst):
+    """Copy the wiki's databases. Only safe while nothing is using them."""
+    for wal in src.glob("*-wal"):
+        assert wal.stat().st_size == 0, f"{wal.name} is still in use"
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in src.glob("*.sqlite"):
+        shutil.copyfile(f, dst / f.name)
+
+
+def load():
+    """Start from the clean install, add the sealed settings and data, and save a snapshot."""
+    copy_data(SNAPSHOTS / "installed", DATA)
+    shutil.copyfile(SEALED / "settings.php", APP / "settings.php")
+    password = secrets.token_urlsafe(18)
+    (APP / "test_password.txt").write_text(password)
+    php("maintenance/run.php", "./../../seed.php", check=True, env={**os.environ, "HEIST_PASSWORD": password})
+    copy_data(DATA, SNAPSHOTS / "test")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["serve"]:
         php("-S", "127.0.0.1:4000", "-t", WIKI)
-    else:
+    elif sys.argv[1:] == ["load"]:
+        load()
+    elif not sys.argv[1:]:
         install()
+    else:
+        raise SystemExit(__doc__)

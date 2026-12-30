@@ -1,0 +1,307 @@
+{
+ "S001": [],
+ "S002": [
+  "login",
+  "protected"
+ ],
+ "S003": [
+  "protected"
+ ],
+ "S004": [
+  "login",
+  "protected"
+ ],
+ "S005": [],
+ "S006": [
+  "login"
+ ],
+ "S007": [
+  "protected"
+ ],
+ "S008": [
+  "login",
+  "protected"
+ ],
+ "S009": [
+  "protected"
+ ],
+ "S010": [
+  "login",
+  "protected"
+ ],
+ "S011": [
+  "protected"
+ ],
+ "S012": [
+  "login",
+  "protected"
+ ],
+ "S013": [],
+ "S014": [
+  "no_move_right",
+  "protected"
+ ],
+ "S015": [
+  "protected"
+ ],
+ "S016": [
+  "no_move_right",
+  "protected"
+ ],
+ "S017": [],
+ "S018": [
+  "no_move_right"
+ ],
+ "S019": [
+  "protected"
+ ],
+ "S020": [
+  "no_move_right",
+  "protected"
+ ],
+ "S021": [
+  "protected"
+ ],
+ "S022": [
+  "no_move_right",
+  "protected"
+ ],
+ "S023": [
+  "protected"
+ ],
+ "S024": [
+  "no_move_right",
+  "protected"
+ ],
+ "S025": [],
+ "S026": [
+  "no_move_right",
+  "protected"
+ ],
+ "S027": [
+  "protected"
+ ],
+ "S028": [
+  "no_move_right",
+  "protected"
+ ],
+ "S029": [],
+ "S030": [
+  "no_move_right"
+ ],
+ "S031": [
+  "protected"
+ ],
+ "S032": [
+  "no_move_right",
+  "protected"
+ ],
+ "S033": [
+  "protected"
+ ],
+ "S034": [
+  "no_move_right",
+  "protected"
+ ],
+ "S035": [
+  "protected"
+ ],
+ "S036": [
+  "no_move_right",
+  "protected"
+ ],
+ "S037": [],
+ "S038": [
+  "no_move_right",
+  "protected"
+ ],
+ "S039": [
+  "protected"
+ ],
+ "S040": [
+  "no_move_right",
+  "protected"
+ ],
+ "S041": [],
+ "S042": [
+  "no_move_right"
+ ],
+ "S043": [
+  "protected"
+ ],
+ "S044": [
+  "no_move_right",
+  "protected"
+ ],
+ "S045": [
+  "protected"
+ ],
+ "S046": [
+  "no_move_right",
+  "protected"
+ ],
+ "S047": [
+  "protected"
+ ],
+ "S048": [
+  "no_move_right",
+  "protected"
+ ],
+ "S049": [],
+ "S050": [
+  "no_move_right",
+  "protected"
+ ],
+ "S051": [
+  "protected"
+ ],
+ "S052": [
+  "no_move_right",
+  "protected"
+ ],
+ "S053": [],
+ "S054": [
+  "no_move_right"
+ ],
+ "S055": [
+  "protected"
+ ],
+ "S056": [
+  "no_move_right",
+  "protected"
+ ],
+ "S057": [
+  "protected"
+ ],
+ "S058": [
+  "no_move_right",
+  "protected"
+ ],
+ "S059": [
+  "protected"
+ ],
+ "S060": [
+  "no_move_right",
+  "protected"
+ ],
+ "S061": [],
+ "S062": [
+  "protected"
+ ],
+ "S063": [
+  "protected"
+ ],
+ "S064": [
+  "protected"
+ ],
+ "S065": [],
+ "S066": [],
+ "S067": [],
+ "S068": [],
+ "S069": [],
+ "S070": [
+  "protected"
+ ],
+ "S071": [
+  "protected"
+ ],
+ "S072": [
+  "protected"
+ ],
+ "S073": [],
+ "S074": [
+  "protected"
+ ],
+ "S075": [
+  "protected"
+ ],
+ "S076": [
+  "protected"
+ ],
+ "S077": [],
+ "S078": [],
+ "S079": [],
+ "S080": [],
+ "S081": [],
+ "S082": [
+  "protected"
+ ],
+ "S083": [
+  "protected"
+ ],
+ "S084": [
+  "protected"
+ ],
+ "S085": [],
+ "S086": [],
+ "S087": [],
+ "S088": [
+  "protected"
+ ],
+ "S089": [],
+ "S090": [],
+ "S091": [],
+ "S092": [],
+ "S093": [],
+ "S094": [],
+ "S095": [
+  "protected"
+ ],
+ "S096": [
+  "protected"
+ ],
+ "S097": [],
+ "S098": [],
+ "S099": [],
+ "S100": [],
+ "S101": [],
+ "S102": [],
+ "S103": [],
+ "S104": [],
+ "S105": [],
+ "S106": [],
+ "S107": [],
+ "S108": [],
+ "S109": [
+  "blocked"
+ ],
+ "S110": [
+  "blocked",
+  "protected"
+ ],
+ "S111": [
+  "blocked",
+  "protected"
+ ],
+ "S112": [
+  "blocked",
+  "protected"
+ ],
+ "S113": [
+  "blocked"
+ ],
+ "S114": [
+  "blocked"
+ ],
+ "S115": [
+  "blocked"
+ ],
+ "S116": [
+  "blocked"
+ ],
+ "S117": [
+  "blocked"
+ ],
+ "S118": [
+  "blocked",
+  "protected"
+ ],
+ "S119": [
+  "blocked",
+  "protected"
+ ],
+ "S120": [
+  "blocked",
+  "protected"
+ ]
+}

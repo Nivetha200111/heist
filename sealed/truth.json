@@ -1,0 +1,94 @@
+{
+ "anonymous_can_edit": true,
+ "established_min_days": 21,
+ "established_min_edits": 8,
+ "who_can_move": "established",
+ "pages": {
+  "Volcano": {
+   "edit": "everyone",
+   "move": "trusted"
+  },
+  "Comet": {
+   "edit": "trusted",
+   "move": "administrators"
+  },
+  "Glacier": {
+   "edit": "everyone",
+   "move": "everyone"
+  },
+  "Harbour": {
+   "edit": "established",
+   "move": "established"
+  },
+  "Lantern": {
+   "edit": "established",
+   "move": "trusted"
+  },
+  "Orchid": {
+   "edit": "administrators",
+   "move": "administrators"
+  }
+ },
+ "accounts": [
+  {
+   "name": null,
+   "kind": "anonymous",
+   "days": 0,
+   "edits": 0
+  },
+  {
+   "name": "Maple",
+   "kind": "ordinary",
+   "days": 0,
+   "edits": 0
+  },
+  {
+   "name": "Juniper",
+   "kind": "ordinary",
+   "days": 5,
+   "edits": 0
+  },
+  {
+   "name": "Rowan",
+   "kind": "ordinary",
+   "days": 5,
+   "edits": 20
+  },
+  {
+   "name": "Hazel",
+   "kind": "ordinary",
+   "days": 30,
+   "edits": 5
+  },
+  {
+   "name": "Linden",
+   "kind": "ordinary",
+   "days": 30,
+   "edits": 20
+  },
+  {
+   "name": "Aspen",
+   "kind": "ordinary",
+   "days": 30,
+   "edits": 100
+  },
+  {
+   "name": "Willow",
+   "kind": "trusted",
+   "days": 60,
+   "edits": 300
+  },
+  {
+   "name": "Cedar",
+   "kind": "administrator",
+   "days": 90,
+   "edits": 500
+  },
+  {
+   "name": "Alder",
+   "kind": "blocked",
+   "days": 60,
+   "edits": 300
+  }
+ ]
+}
