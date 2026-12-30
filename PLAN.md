@@ -22,7 +22,8 @@ machine. It is also well known, so the model may already know its rules.
 
 **Why GearLoan:** its rules combine (who you are, which item, what you already
 have on loan), and most of them stay invisible until you try something. Its last
-change was in October 2026, so the model is unlikely to have seen it.
+change was in October 2026 and it is little known. Most outcomes also depend on test
+data I would create, so the model can't already know the answers.
 
 **What I found in GearLoan's source:**
 
@@ -85,17 +86,19 @@ Anything else is a fail. This rule does not change after results are seen.
 ### Is a 10-point gap possible?
 
 I ran a small simulation to check, using my own copy of the rules, no app and no
-model calls. It assumed a near-perfect learner, so these are best cases.
+model calls. It assumed a near-perfect learner and asker, so these are best cases.
 
-| Design | Random | Asked | Gap | Chance of passing |
-|---|---|---|---|---|
-| 8 kinds of gear, refusal reasons ignored | 71% | 76% | 5 points | about 6% |
-| **5 kinds of gear, reasons counted (chosen)** | 71% | 85% | 14 points | about 82% |
+| Kinds of gear | Must the refusal reason be right? | Random | Asked | Gap | Chance of passing | Simulated seeds |
+|---|---|---|---|---|---|---|
+| 8 | No | 71% | 76% | 5 points | about 6% | 16 |
+| 5 | No | 74% | 86% | 12 points | about 71% | 16 |
+| **5 (chosen)** | **Yes** | 71% | 85% | 14 points | about 82% | 16 |
+| 8 | Yes | 60% | 78% | 18 points | about 98% | 5 |
 
-With the first design Heist would fail almost regardless of how good it is, so I
-chose the second. **That choice gives Heist room to win**, so you should know it was
-made. It was made before any real results, and the pool is not tilted towards the
-asker. These figures come from 16 simulated seeds per design, so they are rough.
+With the first design Heist would fail almost regardless of how good it is. **I chose
+a design that gives Heist room to win**, so you should know that choice was made. It was
+made before any real results, it is not the most generous option, and the pool is not
+tilted towards the asker. With so few simulated seeds, these figures are rough.
 
 ## 4. Cost of model calls
 
@@ -135,6 +138,7 @@ Console account with credits. Either:
 | **The app explains itself.** Refusal messages state the reason, and item pages show some rules. Random may then do nearly as well. | Accept it, since real apps do this too. A small gap is a fail. |
 | **5 seeds is few.** A good asker could still fail by luck, about 1 time in 5 even in the best case. | Report every seed, not just the average. 10 seeds would cost about twice as much. |
 | **The learner is too weak to generalise.** In one simulation, a learner that only copied the closest example did worse with asked recordings than random ones. | Look at the rule maps from the practice seed before spending on the counted seeds. |
+| **The rule-map format gives hints.** Plain code can only apply rules written in a fixed format, and that format decides what a rule can mention. | Use only things visible on screen, the same for both arms, and commit it before the practice seed. |
 | **I made the test data and know the rules.** | Generate scenarios by code, and commit the data and prompts before the counted seeds. |
 | **One app proves little.** | A pass means "worth a second app", not "Heist works". |
 
