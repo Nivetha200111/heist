@@ -22,8 +22,8 @@ h1,h2{margin:0;font-weight:800;font-stretch:84%;letter-spacing:-.018em;line-heig
 <div id="book"><h3>The rulebook it's writing</h3></div>
 <div class="panel" id="hook"><h1>Most workplace software has rules <span>nobody wrote down.</span></h1><div id="peek"><img id="peekpic"></div></div>
 <div class="panel" id="idea"><h1>So I built an AI that works them out by watching.</h1><p>Like a new hire would. Here's a replay of a real run.</p></div>
-<div class="panel" id="result"><h2>Then I tested it on situations it had never seen.</h2><b id="a"></b><p>right when it chose what to watch</p><b id="b"></b><p>right with random recordings</p><small>Average of five tests on one app: my own copy of the software behind Wikipedia.</small></div>
-<div class="panel" id="end"><h1>Heist</h1><p>An AI that watches, asks, and writes the missing rulebook.</p><small>Built by Nivetha<br>Link in the post</small></div>
+<div class="panel" id="result"><h2>Then I tested it on situations it had never seen.</h2><b id="a"></b><p>right when it chose what to watch</p><b id="b"></b><p>right with random recordings</p><small>Tested on my own copy of the software behind Wikipedia.</small></div>
+<div class="panel" id="end"><h1>Heist</h1><p>An AI that watches, asks, and writes the missing rulebook.</p><small>Built by Nivetha<br>Still being tested<br>Link in the post</small></div>
 <script>
 const $ = (id) => document.getElementById(id), clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; }, mix = (a, b, k) => a + (b - a) * k;
 const WIDE = [176, 0, 824], NEAR = [186, 72, 560], NOTE = [232, 366, 590], LEVELS = [240, 408, 640];  // LEVELS: the log line naming each lock level

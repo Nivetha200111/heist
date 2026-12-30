@@ -1,6 +1,7 @@
 {
-  "about": "Times in seconds inside voice.mp3 (ElevenLabs, eleven_v4), from its word timings. pauses: [where, extra silence]. One scene per spoken line.",
-  "lead": 0.35, "tail": 1.5,
+  "about": "Times in seconds inside voice.mp3 (ElevenLabs, eleven_v4), from its word timings. pauses: [where, extra silence]. One scene per spoken line. skip: stretches of voice.mp3 left out.",
+  "lead": 0.35, "tail": 1.8,
+  "skip": [[55.3, 58.35]],
   "pauses": [[24.5, 0.6], [31.0, 0.4], [44.55, 0.7], [53.65, 0.5]],
   "scenes": [
     {"start": 0}, {"start": 3.51},

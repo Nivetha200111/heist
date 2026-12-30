@@ -23,7 +23,7 @@ SPOKEN = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "forma
 
 def when(t):
     """Where a moment in voice.mp3 lands in the video, after the added pauses."""
-    return round(VOICE["lead"] + t + sum(extra for at, extra in VOICE["pauses"] if t > at), 3)
+    return round(VOICE["lead"] + t + sum(extra for at, extra in VOICE["pauses"] if t > at) - sum(b - a for a, b in VOICE["skip"] if t > a), 3)
 
 
 def timeline():
@@ -34,8 +34,10 @@ def timeline():
 
 
 def voice_filter():
-    cuts = [0, *(at for at, _ in VOICE["pauses"]), SPOKEN]; extra = [e for _, e in VOICE["pauses"]] + [VOICE["tail"]]
-    parts = [f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,apad=pad_dur={e}[p{i}]" for i, (a, b, e) in enumerate(zip(cuts, cuts[1:], extra))]
+    # (stop here, start again here, silence to add between)
+    joins = sorted([(at, at, extra) for at, extra in VOICE["pauses"]] + [(a, b, 0) for a, b in VOICE["skip"]]) + [(SPOKEN, SPOKEN, VOICE["tail"])]
+    pieces = [(a, b, e) for a, (b, _, e) in zip([0, *(j[1] for j in joins)], joins)]
+    parts = [f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,apad=pad_dur={e}[p{i}]" for i, (a, b, e) in enumerate(pieces)]
     joined = "".join(f"[p{i}]" for i in range(len(parts)))
     return ";".join(parts) + f";{joined}concat=n={len(parts)}:v=0:a=1,adelay={int(VOICE['lead'] * 1000)}:all=1,volume=3.3dB,alimiter=limit=0.84:level=false,aresample=48000,pan=stereo|c0=c0|c1=c0[a]"
 
