@@ -231,7 +231,13 @@ Wikipedia". Not "it cracked Wikipedia".
 5. Learner and asker: ~~built, dry run passed.~~ Then the practice seed. Report its cost.
 6. Commit the final prompts, run 5 seeds, plot accuracy against number of recordings.
 7. Write up the result. If it fails, the first line says so.
-8. Put the replay page on Railway.
+8. Put the replay page on Railway, behind a password until you say it can be public. Only
+   `dist/` is uploaded, never the repo, because the repo has the answer key in it.
+
+**What may change after the practice seed:** only fixes for crashes and badly formed
+answers. The practice seed is marked on the same exam, so rewording the prompts to widen
+the gap would be cheating. Any change goes in the report. A counted seed is never deleted
+or run again, and `runs/` is committed straight after each run.
 
 ## 7. The replay page
 

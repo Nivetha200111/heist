@@ -4,7 +4,7 @@ Nothing from sealed/ goes in. The only score shown is how many exam scenarios we
 
 Usage: python scripts/build_site.py                 real runs only, ready to deploy
        python scripts/build_site.py --preview DIR   runs from a dry run, for looking at the
-                                                    page here. Marked as test data, never deploy.
+                                                    page here. Goes to dist-preview/, marked as test data.
 """
 import json
 import shutil
@@ -16,7 +16,6 @@ from rule_map import ACTIONS, PAGES, applies, facts
 from run import EXTRA, report
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
 
 
 def people(pool):
@@ -63,6 +62,7 @@ def step(raw, rows):
 def main():
     preview = Path(sys.argv[2]).resolve() if sys.argv[1:2] == ["--preview"] else None
     runs = preview or ROOT / "runs"
+    out = ROOT / ("dist-preview" if preview else "dist")  # test data never lands in dist/
     pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
     rows, by_id = people(pool), {s["id"]: s for s in pool}
     assert len(rows) == 10
@@ -83,9 +83,9 @@ def main():
         raise SystemExit("no finished runs to show yet")
 
     # Rebuild from scratch, so nothing old is left behind to be deployed.
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    (DIST / "shots").mkdir(parents=True)
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "shots").mkdir(parents=True)
     recordings = {}
     for rid in sorted(used):
         folder = ROOT / "recordings" / "pool" / rid
@@ -93,18 +93,18 @@ def main():
         shots = []
         for s in rec["steps"]:
             name = f"{rid}-{s['screenshot']}"
-            shutil.copyfile(folder / s["screenshot"], DIST / "shots" / name)
+            shutil.copyfile(folder / s["screenshot"], out / "shots" / name)
             shots.append({"did": s["did"], "src": f"shots/{name}"})
         s = by_id[rid]
         recordings[rid] = {"sentence": s["description"], "row": next(i for i, p in enumerate(rows) if s["description"].startswith(p["lead"] + " tries")),
                            "col": PAGES.index(s["page"]) * 2 + ACTIONS.index(s["action"]), "shots": shots}
     data = {"test_data": bool(preview), "model": agent.MODEL, "people": [{"name": p["name"], "detail": p["detail"]} for p in rows],
             "pages": PAGES, "actions": ACTIONS, "recordings": recordings, "seeds": seeds, "result": report(runs)}
-    (DIST / "data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+    (out / "data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     for name in ("index.html", "server.js", "package.json"):
-        shutil.copyfile(ROOT / "site" / name, DIST / name)
-    size = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file()) / 1e6
-    print(f"dist/: {len(seeds)} runs, {len(recordings)} recordings, {size:.1f} MB" + ("  (TEST DATA)" if preview else ""))
+        shutil.copyfile(ROOT / "site" / name, out / name)
+    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file()) / 1e6
+    print(f"{out.name}/: {len(seeds)} runs, {len(recordings)} recordings, {size:.1f} MB" + ("  (TEST DATA)" if preview else ""))
 
 
 if __name__ == "__main__":

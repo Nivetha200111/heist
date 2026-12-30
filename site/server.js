@@ -5,6 +5,11 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json"
 const files = { "/": "index.html", "/data.json": "data.json" };
 for (const f of fs.readdirSync(path.join(__dirname, "shots"))) files[`/shots/${f}`] = `shots/${f}`;
 
+// A second lock: test data never runs on Railway, whatever was uploaded.
+if (process.env.RAILWAY_ENVIRONMENT_NAME && JSON.parse(fs.readFileSync(path.join(__dirname, "data.json"))).test_data) {
+  console.error("This is test data. Not serving it."); process.exit(1);
+}
+
 const hash = (s) => crypto.createHash("sha256").update(s).digest();
 const password = process.env.SITE_PASSWORD;
 const allowed = (req) => {
