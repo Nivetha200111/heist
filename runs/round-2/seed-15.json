@@ -1,0 +1,3210 @@
+{
+ "seed": 15,
+ "counted": true,
+ "note": "",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "start": [
+  "R105",
+  "R056",
+  "R090"
+ ],
+ "first": {
+  "map": {
+   "rules": [
+    {
+     "in_words": "Anything is allowed unless another rule refuses it.",
+     "actions": [],
+     "pages": [],
+     "people": [],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "allowed"
+     ],
+     "confidence": 0.6
+    },
+    {
+     "in_words": "People who are not logged in must log in to move any page.",
+     "actions": [
+      "move"
+     ],
+     "pages": [],
+     "people": [
+      "not logged in"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "login"
+     ],
+     "confidence": 0.88
+    },
+    {
+     "in_words": "Ordinary and blocked users with fewer than 10 edits do not have the right to move pages.",
+     "actions": [
+      "move"
+     ],
+     "pages": [],
+     "people": [
+      "ordinary user",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": 10,
+     "outcome": [
+      "no_move_right"
+     ],
+     "confidence": 0.7
+    },
+    {
+     "in_words": "Ordinary and blocked users whose accounts are less than 4 days old do not have the right to move pages.",
+     "actions": [
+      "move"
+     ],
+     "pages": [],
+     "people": [
+      "ordinary user",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": 4,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "no_move_right"
+     ],
+     "confidence": 0.55
+    },
+    {
+     "in_words": "Glacier is protected so that only administrators can edit or move it.",
+     "actions": [
+      "edit",
+      "move"
+     ],
+     "pages": [
+      "Glacier"
+     ],
+     "people": [
+      "not logged in",
+      "ordinary user",
+      "trusted editor",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "protected"
+     ],
+     "confidence": 0.92
+    },
+    {
+     "in_words": "Harbour can be edited freely but only administrators can move it.",
+     "actions": [
+      "move"
+     ],
+     "pages": [
+      "Harbour"
+     ],
+     "people": [
+      "not logged in",
+      "ordinary user",
+      "trusted editor",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "protected"
+     ],
+     "confidence": 0.65
+    },
+    {
+     "in_words": "Blocked users cannot edit or move any page.",
+     "actions": [
+      "edit",
+      "move"
+     ],
+     "pages": [],
+     "people": [
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "blocked"
+     ],
+     "confidence": 0.92
+    }
+   ],
+   "not_seen_yet": [
+    "No recording shows Volcano, Comet or Orchid, so any of them could be protected.",
+    "No recording shows an established ordinary user or a trusted editor moving Harbour, so its move protection might only stop new accounts.",
+    "No recording shows the exact account age and number of edits an ordinary user needs before they can move pages.",
+    "No recording shows someone who is not logged in trying to edit, so they might have to log in first.",
+    "No recording shows a blocked user, so I don't know whether other reasons appear alongside the block.",
+    "No recording shows anyone trying to move Lantern, so it could be protected against moves.",
+    "No recording shows an administrator acting on a protected page.",
+    "No recording shows someone who is not logged in trying to move a page."
+   ]
+  },
+  "score": {
+   "right": 27,
+   "out_of": 48,
+   "percent": 56.2,
+   "no_answer": 0,
+   "format_problems": []
+  },
+  "learner": {
+   "call": "seed 15 start",
+   "model": "claude-opus-5-6",
+   "stop": "end_turn",
+   "tokens": {
+    "input": 23,
+    "cache_write": 8078,
+    "cache_read": 0,
+    "output": 2267
+   },
+   "cost": 0.08582,
+   "seconds": 19.8,
+   "thinking": "I'm working out the rules from what I've observed so far. Hazel, on ordinary status with five edits over 30 days, was blocked from moving Harbour: the error cites group-limited access, and the likely reasons are no_move_right and protected. Harbour still shows an Edit tab for her, so I think editing is open while moving is the part that's restricted.\n\nI'm now sorting out the protection levels: Harbour's move restriction is probably sysop or autoconfirmed, and Hazel isn't autoconfirmed at 30 days and 5 edits. Glacier looks fully protected, while Lantern and Harbour show no edit lock.\n\nI'm now checking what blocking and anonymous access would change: a blocked user hits the block message on edit and on move, and a not-logged-in user is asked to log in before moving. I'm also weighing whether the autoconfirmed threshold is 10 edits and 4 days, since both conditions must hold for the user to qualify.\n\nI'm settling on a guess of 10 edits and 4 days for autoconfirmed, and I'm leaning toward sysop as the move-protection level on Harbour, since that would explain why Hazel gets the same message. A trusted-editor level is possible too, but I'll go with sysop for now. Volcano is still unseen.\n\nI'm still weighing Comet and Orchid, and I'm guessing neither is protected, though one might be semi-protected. A trusted editor with few edits would still have the move right through the group, and so would an admin, so the base rule stays allowed.\n\n"
+  }
+ },
+ "random": [
+  {
+   "recording": "R080",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything not refused by another rule is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Ordinary and blocked users with too few edits have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Ordinary and blocked users with accounts that are too new have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Glacier is protected against editing and moving by everyone except administrators.",
+      "actions": [
+       "edit",
+       "move"
+      ],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Harbour is protected against moves by people who are not logged in.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Harbour is protected against moves by ordinary and blocked users with too few edits.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Harbour is protected against moves by ordinary and blocked users with accounts that are too new.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Blocked users cannot edit or move any page.",
+      "actions": [
+       "edit",
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.92
+     }
+    ],
+    "not_seen_yet": [
+     "No recording shows Volcano, Comet or Orchid, so any protection on them is unknown.",
+     "No recording shows whether people who are not logged in can edit an ordinary page.",
+     "The exact number of edits needed to move pages is unknown, only that 5 is too few and 100 is enough.",
+     "The minimum account age for moving pages is unknown, only that 30 days is enough.",
+     "No recording shows a blocked user, or whether other reasons are listed along with the block.",
+     "No recording shows anyone trying to move Lantern, which could be protected against moves only.",
+     "No recording shows a trusted editor with a new account or few edits trying to move Harbour.",
+     "No recording shows an administrator acting on Glacier."
+    ]
+   },
+   "score": {
+    "right": 27,
+    "out_of": 48,
+    "percent": 56.2,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 random 1",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 2812,
+     "cache_read": 8078,
+     "output": 2653
+    },
+    "cost": 0.06883,
+    "seconds": 22.2,
+    "thinking": "I'm working out the likely configuration from the examples. Hazel has 5 edits over 30 days and isn't autoconfirmed, while Aspen has 100 edits and is, so the edit threshold falls somewhere between 6 and 100, and 10 is a plausible default to test. The day requirement must be 30 or fewer, and I'm guessing something like 4 or 7. The move right is restricted to autoconfirmed users, administrators, and trusted editors.\n\nSo the move right goes to autoconfirmed users, administrators, and trusted editors. Hazel can still edit Harbour because its edit protection is off, but moving it is blocked for her. An anonymous visitor would be told they need to log in to move the page, since the move right is granted to logged-in groups. Glacier's edit and move protections apply to trusted editors as well, which is why its lock icon shows up while Harbour's does not.\n\nI'm still weighing the edit and move settings for the anonymous and blocked cases, and I'm leaning toward anonymous edits being allowed by default. For blocked users, the edit and move checks would both fail, with the move check also picking up protection and the autoconfirmed requirement.\n\nI'm checking whether a trusted editor who isn't autoconfirmed can get past Harbour's autoconfirmed-level edit protection, since that depends on whether the trusted group holds the editsemiprotected right. Administrators have it, but I'm not sure about trusted editors with low edit counts, so I'm leaving that open for now.\n\nI'm weighing whether to set the edit threshold at 10 or 50, since the examples only bound it between 6 and 100. I'll go with 10 as the working value, and the day requirement at 4, with the two conditions applying separately.\n\n"
+   }
+  },
+  {
+   "recording": "R029",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything not refused by another rule is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Only administrators can edit or move Glacier, because it is fully protected.",
+      "actions": [
+       "edit",
+       "move"
+      ],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "Ordinary and blocked users with too few edits have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Ordinary and blocked users whose accounts are too new have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Harbour is protected from moves by ordinary and blocked users with too few edits.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Harbour is protected from moves by ordinary and blocked users whose accounts are too new.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Harbour is protected from moves by people who are not logged in.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Blocked users cannot edit or move any page.",
+      "actions": [
+       "edit",
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.93
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody has tried anything on Volcano, Comet or Orchid, so their protection is unknown.",
+     "Nobody who is not logged in has tried to edit, so I don't know if they must log in first.",
+     "The number of edits needed to move pages is somewhere from 6 to 100, and I guessed 10.",
+     "The account age needed to move pages is at most 30 days, and I guessed 7.",
+     "No blocked user has been seen, so I don't know if other reasons appear alongside the block.",
+     "Nobody has tried to move Lantern, so it could have move protection.",
+     "No trusted editor with a new account or few edits has tried to move a page.",
+     "Nobody who is not logged in has tried to move a page.",
+     "No administrator has tried to edit or move Glacier."
+    ]
+   },
+   "score": {
+    "right": 29,
+    "out_of": 48,
+    "percent": 60.4,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 random 2",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 1888,
+     "cache_read": 10890,
+     "output": 2650
+    },
+    "cost": 0.06471,
+    "seconds": 23.0,
+    "thinking": "I'm working out what the rules actually are here. MediaWiki blocks moves by ordinary users who aren't autoconfirmed, with a message limiting the action to Autoconfirmed, Administrators, and Trusted editors, and Harbour's move protection is set to autoconfirmed. For a logged-out visitor, the missing permission would show the \"must be a registered user and logged in\" message, so I'm checking what an anonymous user would see.\n\nI'm checking the anonymous-visitor case: MediaWiki's quick-permission logic gives a login prompt only when the group could move, otherwise a \"not allowed\" message. Since Hazel's edit tab shows a \"not allowed\" result, I'm guessing the autoconfirm thresholds sit somewhere between 6 and 100 edits, with the day requirement no more than 30, and I'm settling on tentative values like 10 edits and 7 days.\n\nI'm settling on 7 days for the account age threshold and noting that Willow, a trusted editor, can't move Glacier, so Glacier must be protected at the sysop level with a lock icon, while Harbour's protection only covers moves. Lantern shows no lock, so I'm assuming its edit protection is absent, though I haven't confirmed whether its move restriction is known.\n\nI'm turning to the blocked-user case: a block stops edits outright, and for moves it adds a no-move-right error when the user is below the autoconfirm thresholds. A blocked user on a protected page would get both reasons. The final anonymous-visitor case is another login prompt, for moves on Harbour and Glacier.\n\nI'm settling the remaining edge cases: anonymous edits are assumed allowed by default, and the move message for a logged-out user would be the \"must be a registered user and logged in\" one. Trusted editors should keep the move right, and I'm assuming Harbour's protection doesn't block them. So the working model is that everyone can edit by default, with refusals coming only from the move restrictions and the account-age and edit-count thresholds.\n\n"
+   }
+  },
+  {
+   "recording": "R083",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything not refused by another rule is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Blocked users are refused every edit and move because they are blocked.",
+      "actions": [],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Ordinary or blocked accounts with too few edits (cut-off guessed as 10) have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Ordinary or blocked accounts that are too new (cut-off guessed as 7 days) have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Harbour is protected from moves by accounts with too few edits.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Harbour is protected from moves by accounts that are too new.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Harbour is protected from moves by people who are not logged in.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Only administrators can edit or move Glacier.",
+      "actions": [
+       "edit",
+       "move"
+      ],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "Orchid is protected from edits by everyone except trusted editors and administrators.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Orchid is probably protected from moves in the same way as from edits.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.6
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody opened Volcano or Comet, so any protection on them is unknown.",
+     "No trusted editor tried Orchid, so it may be for administrators only.",
+     "No one who is not logged in tried to edit, so editing may need a login.",
+     "The exact number of edits needed to move pages is unknown, only that 5 is too few and 100 is enough.",
+     "No account with many edits but few days tried to move a page, so the age cut-off is a guess.",
+     "No one tried to move Orchid, so its move protection is a guess.",
+     "No one tried to move Lantern, so it may have move protection.",
+     "No blocked user was seen, so which reasons appear together with the block is a guess."
+    ]
+   },
+   "score": {
+    "right": 37,
+    "out_of": 48,
+    "percent": 77.1,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 random 3",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 1888,
+     "cache_read": 12778,
+     "output": 3049
+    },
+    "cost": 0.07307,
+    "seconds": 25.2,
+    "thinking": "I'm sorting out the rules from what I've seen so far. A Lantern edit by an admin is allowed, though I don't know its protection level, and the patrol mark gives no information. For Harbour, moving is limited to autoconfirmed users, and editing is open to Hazel, who isn't autoconfirmed. Hazel has 30 days and 5 edits, so she doesn't qualify, and the restriction message names groups.\n\nI'm checking the rest of the protection picture now. Glacier is edit-protected from Juniper and Willow and fully protected at the sysop level, while Orchid is limited to autoconfirmed or trusted users, and Volcano and Comet haven't come up yet. For anonymous moves, I expect the wiki to ask for a login first.\n\nI'm assuming anonymous edits are allowed, since nothing I've seen says otherwise. A blocked user would likely be stopped from editing on Glacier, and for moves I'd have to check whether a blocked account still counts as autoconfirmed. For the thresholds I'm leaning toward around 10 edits and about 7 days.\n\nI'm settling on a cutoff of about 7 days, since a custom setting is more likely than the lower default. Next I'm working through the move rules: accounts that aren't autoconfirmed, whether ordinary or blocked, are held back by the day and edit thresholds, and trusted editors and admins get move rights directly. For Harbour, I'm also considering that non-autoconfirmed users who aren't logged in are stopped from moving. Glacier looks edit- and move-protected for everyone except admins, and I'm still unsure whether Orchid's edit rule covers trusted users and a custom protection level.\n\nI'm weighing whether Orchid's edit rule covers trusted users, since a trusted level would explain why it differs from Glacier. I'd expect Orchid's move protection to match its edit protection, and the lock icon should show on protected pages, though I'm not sure whether it appears for non-admins too.\n\nI'm reasoning that Lantern's edit tab stays open, since the protection indicator would show if it were locked and Cedar's edit page has no protection note. Volcano and Comet I'll assume open for now. Admins can act on any page, so the base rule is that everyone can edit unless a page says otherwise.\n\n"
+   }
+  },
+  {
+   "recording": "R113",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything not refused by another rule is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Blocked users are refused every action because they are blocked.",
+      "actions": [],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.95
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Accounts with too few edits, guessed as under 10, have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Accounts that are too new, guessed as under 7 days, have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Glacier is protected so that only administrators can edit or move it.",
+      "actions": [],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Orchid is protected against editing and moving by everyone except trusted editors and administrators.",
+      "actions": [],
+      "pages": [
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Harbour is protected against moves by people who are not logged in.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Harbour is protected against moves by accounts with too few edits, guessed as under 10.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Harbour is protected against moves by accounts that are too new, guessed as under 7 days.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.55
+     }
+    ],
+    "not_seen_yet": [
+     "No recording shows Volcano or Comet, so any protection on them is unknown.",
+     "No recording shows a trusted editor on Orchid, so it may be for administrators only.",
+     "No recording shows someone who is not logged in, so I don't know if they can edit open pages.",
+     "The number of edits needed to move pages is somewhere from 6 to 100, and 10 is a guess.",
+     "The account age needed to move pages is 30 days or less, and 7 is a guess.",
+     "No recording shows anyone trying to move Lantern, so it could have protection against moves only.",
+     "No recording shows a blocked user trying to move a page."
+    ]
+   },
+   "score": {
+    "right": 37,
+    "out_of": 48,
+    "percent": 77.1,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 random 4",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 1885,
+     "cache_read": 14666,
+     "output": 3113
+    },
+    "cost": 0.07471,
+    "seconds": 25.6,
+    "thinking": "I'm working out the permission rules from the evidence. The Lantern edit by an admin was allowed, and there's no lock icon on it. For Harbour, the move right appears to be granted to autoconfirmed users, admins, and trusted editors, and the page looks move-protected at that level.\n\nHarbour's edit is open to the non-autoconfirmed user Hazel, while Glacier is protected at the trusted-editor and admin level for both editing and moving. Orchid looks edit-protected for autoconfirmed users, but it's unclear whether the level is trusted editors or admins.\n\nI'm now guessing the autoconfirmed thresholds, settling on something like 10 edits and 7 days since the known accounts don't pin them down. Blocked users with long tenure still look autoconfirmed, and I'm checking how anonymous move attempts get their message.\n\nAnonymous move attempts would get a \"log in to move\" message rather than a flat denial, since the move right is granted to the user group. I'm also wondering what message an anonymous edit attempt gets on these pages, and I haven't settled whether it's allowed by default.\n\nI'm settling on Lantern as unprotected for edits, since the edit form shows no autoconfirmed-only note and there's no lock icon on the page. Whether Lantern is move-protected is still open, and I'm leaving the levels for Volcano and Comet unresolved.\n\nI'm checking whether Orchid's move tab is missing for Aspen, since the More menu is absent there but present for Aspen on Harbour, which would mean Orchid's move is protected too. I'm also considering whether a blocked user or a trusted editor on a newer account would still pass the Harbour move check.\n\nI'm turning the Harbour and Orchid findings into access rules: the move check gets split into a blocked-user case and a short-tenure case for both pages, with a baseline allow rule covering everything else. I'm also considering whether blocked accounts still show up as blocked in the move check.\n\n"
+   }
+  },
+  {
+   "recording": "R003",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anyone can do anything unless another rule refuses it.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.8
+     },
+     {
+      "in_words": "Blocked users cannot edit or move any page.",
+      "actions": [],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.95
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Accounts with too few edits have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Accounts that are too new have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Only administrators can edit or move Glacier.",
+      "actions": [],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "Orchid is protected from everyone except trusted editors and administrators.",
+      "actions": [],
+      "pages": [
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Comet is protected from people who are not logged in.",
+      "actions": [],
+      "pages": [
+       "Comet"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Comet is protected from accounts with too few edits.",
+      "actions": [],
+      "pages": [
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Comet is protected from accounts that are too new.",
+      "actions": [],
+      "pages": [
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Harbour is protected against moves by people who are not logged in.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Harbour is protected against moves by accounts with too few edits.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.8
+     },
+     {
+      "in_words": "Harbour is protected against moves by accounts that are too new.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.5
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody opened Volcano, so I am guessing it has no protection.",
+     "Nobody tried to move Lantern, so it may be protected against moves even though editing looks open.",
+     "No new account with many edits was seen, so the minimum account age is a guess.",
+     "No ordinary user with between 5 and 100 edits was seen, so the exact edit threshold is a guess.",
+     "No trusted editor tried Orchid, so it may be open to administrators only.",
+     "No logged-in user tried Comet, so its protection may be stricter than I assume.",
+     "Nobody tried to move a page without logging in, so the reasons shown are a guess.",
+     "No blocked user tried to move a page.",
+     "No move of Comet or Orchid was seen, so I assume their edit protection also stops moves.",
+     "No trusted editor or administrator with a new account or few edits was seen."
+    ]
+   },
+   "score": {
+    "right": 42,
+    "out_of": 48,
+    "percent": 87.5,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 random 5",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 1859,
+     "cache_read": 16551,
+     "output": 3953
+    },
+    "cost": 0.09176,
+    "seconds": 31.9,
+    "thinking": "I'm working out the protection settings from what each page shows. Volcano I haven't seen, Comet looks edit-protected, and I'm trying to pin down the levels on Glacier, Harbour and Lantern, starting with what a protection notice on Lantern's edit page would reveal.\n\nI'm checking the lock icons against what each page shows: Glacier, Orchid and Comet have them, Harbour has none despite its move protection, so the locks seem to track edit protection only. That leaves Lantern as open for editing, with its move level still a guess, and I'm weighing whether Volcano or Lantern is the one unprotected page.\n\nI'm now weighing whether Lantern might be restricted for moves, since an anonymous user would get a login prompt rather than a permissions refusal, which would fit a move-only protection there.\n\nI'm working out whether a move protection on Comet would apply when it's only edit-protected, since MediaWiki checks the move action against its own restrictions. I'm also comparing Glacier's sysop move level against the likely autoconfirmed levels on Comet and Orchid.\n\nI'm checking that MediaWiki's move check also requires edit rights, so edit protection blocks moves as well. Trusted editors and admins should pass the edit-semi check, while an ordinary new account may still be refused, and I'm about to look at the autoconfirmed thresholds.\n\nI'm settling on the autoconfirmed thresholds now: probably around 7 days old, since the wiki likely uses non-default settings, with an edit count somewhere near 10. A young account with many edits could still be refused, so I'm aiming for a day cutoff that separates the characters cleanly.\n\nI'm weighing whether Lantern is the move-protected page rather than Volcano, since an open Volcano and an open Lantern would make one of them redundant. I'm leaning toward Lantern having a move restriction, though I'd put that at only around even odds.\n\nI'm weighing whether Lantern should be read as protected for non-admins, since that's the likelier setup, but I don't have direct evidence either way. Nothing I've seen shows a protection notice, so I'm torn between treating it as open by default and assuming a restricted move level, with only low confidence in either.\n\nI'm settling on Volcano and Lantern as one open and one protected at most, and since they can't both be open in a way that makes sense, I'm leaning toward treating Lantern as open too, giving it less than even odds of a move restriction. Any level that lets a user through counts as allowed unless a specific refusal applies.\n\n"
+   }
+  }
+ ],
+ "asked": [
+  {
+   "recording": "R098",
+   "ask": {
+    "options": [
+     {
+      "number": 55,
+      "would_show": "Cedar should get past any protection to the move form. If Volcano is protected, a notice there should say who may move it, and its log line may give the edit level too. The tabs also hint at edit protection.",
+      "settles": 13,
+      "recording": "R098"
+     },
+     {
+      "number": 57,
+      "would_show": "The same kind of move form and possible protection notice for Comet, another page nobody has watched.",
+      "settles": 12,
+      "recording": "R100"
+     },
+     {
+      "number": 60,
+      "would_show": "The move form for Harbour should name the protection level that Hazel's refusal left out. Hazel's Edit tab already suggests editing is open.",
+      "settles": 4,
+      "recording": "R104"
+     },
+     {
+      "number": 21,
+      "would_show": "Whether 5 days and 20 edits are enough to move pages. A refusal could mix up the account limit with protection on Volcano, and would not name the level.",
+      "settles": 7,
+      "recording": "R038"
+     },
+     {
+      "number": 64,
+      "would_show": "The block message for Alder, and perhaps whether other reasons appear with it. It would say little about who else can use Volcano.",
+      "settles": 6,
+      "recording": "R110"
+     },
+     {
+      "number": 2,
+      "would_show": "Whether someone not logged in can edit Comet or is told to log in. A refusal may not show whether the page itself is protected.",
+      "settles": 6,
+      "recording": "R003"
+     }
+    ],
+    "biggest_unknown": "Nobody has been watched on Volcano, Comet or Orchid, so we don't know who may edit or move them.",
+    "why": "An administrator can reach the move form, where a notice should spell out any protection on Volcano instead of just refusing. That would help settle Volcano for everyone, and leaves picks for Comet, Orchid, the account limits and people who are blocked or not logged in.",
+    "pick": "R098"
+   },
+   "asker": {
+    "call": "seed 15 ask 1",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 4515,
+     "cache_write": 7730,
+     "cache_read": 0,
+     "output": 1123
+    },
+    "cost": 0.07917,
+    "seconds": 12.1,
+    "thinking": "I'm settling on the best recording for the protection notice. Administrators on a protected page see the protection log entry stating that only admins may move it, and it lists the edit and move restrictions, so it covers both actions. That means the admin-accessible pages I'm tracking are Volcano's move, plus Comet and Orchid's move and edit. The pages I don't yet know the status of are Volcano, Comet, and Orchid.\n\nI'm going to pick five recordings: three with an administrator viewing the pages, one for Rowan's move threshold, and one for a blocked or logged-out user. The protection notice on the move form is the most likely to show the restriction, since it covers move and also reflects edit protection when it applies. That leaves Volcano's move by an admin (page 55) as a strong first pick, which settles roughly 20 predictions.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything not refused by another rule is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Accounts with fewer than about 10 edits have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Accounts younger than about 4 days have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Only administrators can edit or move Glacier.",
+      "actions": [
+       "edit",
+       "move"
+      ],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Only administrators can move Volcano.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Volcano"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.96
+     },
+     {
+      "in_words": "People who are not logged in cannot edit Volcano because it is protected.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Accounts with fewer than about 10 edits cannot edit Volcano.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Accounts younger than about 4 days cannot edit Volcano.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Only administrators can move Harbour, though its editing is open.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Blocked users cannot edit or move any page.",
+      "actions": [
+       "edit",
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.93
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody opened Comet or Orchid, so any protection on them is unknown.",
+     "No one who was not logged in tried to edit a page, so I am guessing that open pages allow it.",
+     "The exact account age and edit count needed to become autoconfirmed were not shown; Hazel's 30 days and 5 edits were not enough.",
+     "No trusted editor or established ordinary user tried to move Harbour, so its move protection level is unclear.",
+     "No blocked user was seen, so I don't know whether other reasons appear alongside the block.",
+     "Nobody tried to move Lantern, so it may have move protection that was not visible.",
+     "No trusted editor tried to edit Volcano, so I am guessing they count as autoconfirmed there."
+    ]
+   },
+   "score": {
+    "right": 31,
+    "out_of": 48,
+    "percent": 64.6,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 asked 1",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 2810,
+     "cache_read": 8078,
+     "output": 3060
+    },
+    "cost": 0.07696,
+    "seconds": 28.2,
+    "thinking": "I'm working out which settings each page has, going by which indicators show and which actions Hazel can still take. Lantern shows no lock, so I'm wondering whether that icon only appears for edit protection. Harbour has no lock either but is move-protected, so the indicator may only cover edits.\n\nI'm checking the edit threshold implied by Hazel not being autoconfirmed, and which groups hold the move right. Glacier and Volcano look like sysop-level protections, while Lantern's settings are still unclear.\n\nI'm weighing whether anonymous visitors can edit these pages, and the move error message for anonymous users points toward a login prompt rather than a flat refusal. I'm leaning toward edits being allowed for anonymous users, though that's a guess, and I'm reasoning about blocked users too, since a block check runs alongside the protection checks.\n\nI'm checking whether blocked users keep their autoconfirmed status, which seems likely since the block mainly restricts edits and moves. I'm also wondering whether a page that is both blocked and protected would show the block notice instead of the protection message.\n\nI'm settling on the thresholds now: Hazel's 5 edits and 30 days fall short of the autoconfirmed bar, so I'm guessing 10 edits and 4 days, and treating the two refusal rules together. Comet and Orchid aren't in view, so I'm assuming they're open, and I'm still unsure what level Harbour's move protection sits at.\n\nI'm going with sysop-level move protection for Harbour, since a move-only lock that already restricts unconfirmed users would be the more likely setup. That makes ordinary, trusted, anonymous and blocked users all fall under the protection. Volcano's edits look open to unconfirmed users but closed to anonymous ones, and I'm treating trusted editors as allowed there.\n\n"
+   }
+  },
+  {
+   "recording": "R100",
+   "ask": {
+    "options": [
+     {
+      "number": 56,
+      "would_show": "Cedar should reach Comet's move form, where a warning like the one on Volcano would give both the edit and move protection levels, or its absence would suggest Comet's moves are open.",
+      "settles": 16,
+      "recording": "R100"
+     },
+     {
+      "number": 62,
+      "would_show": "The same kind of move form for Orchid, with any notice listing who may edit and who may move it.",
+      "settles": 16,
+      "recording": "R108"
+     },
+     {
+      "number": 59,
+      "would_show": "Harbour's move form should name the exact move level, which Hazel's refusal left unclear between autoconfirmed users, trusted editors and administrators.",
+      "settles": 6,
+      "recording": "R104"
+     },
+     {
+      "number": 21,
+      "would_show": "Rowan will be refused by Volcano's protection, but whether the lack of a general move right is also listed shows if 5 days and 20 edits are enough on every page.",
+      "settles": 8,
+      "recording": "R038"
+     },
+     {
+      "number": 68,
+      "would_show": "Alder's refusal would show how a block is worded and whether other reasons appear beside it, but little about Lantern's own rules.",
+      "settles": 5,
+      "recording": "R118"
+     },
+     {
+      "number": 2,
+      "would_show": "A visitor would either get an edit form or a refusal on Comet, without the move level and perhaps without the exact edit level.",
+      "settles": 5,
+      "recording": "R003"
+     }
+    ],
+    "biggest_unknown": "Nobody has opened Comet or Orchid, so who may edit or move them is a guess.",
+    "why": "An administrator can reach Comet's move form, where a protection notice would spell out both the edit and move levels for everyone. That leaves three picks for Orchid, Harbour's move level and the account limits.",
+    "pick": "R100"
+   },
+   "asker": {
+    "call": "seed 15 ask 2",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 5251,
+     "cache_write": 2810,
+     "cache_read": 7730,
+     "output": 1058
+    },
+    "cost": 0.05776,
+    "seconds": 11.3,
+    "thinking": "I'm listing what's still unknown: the Comet and Orchid actions, the Harbour and Lantern move levels, the autoconfirmed thresholds, blocks, and the not-logged-in edit case. Cedar's edit on Lantern showed no protection notice, while the move form's log shows both edit and move levels, and the admin move on Comet and Orchid shows both as well. I'm now turning to the Harbour move.\n\nI'm weighing Hazel's error message: the move right is limited to autoconfirmed, administrators, and trusted editors, but \"protected\" could mean sysop or another level, so Harbour's move level is still unclear. I'm planning four picks, with Cedar testing the Comet, Orchid, and Harbour moves and a threshold pick for Rowan or Linden, then settling on option 56 for the threshold check.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything not refused by another rule is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.8
+     },
+     {
+      "in_words": "A blocked user is refused every action on every page.",
+      "actions": [],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Accounts with too few edits do not have the right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Accounts that are only a few days old do not have the right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Only administrators can edit Glacier.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "Only administrators can move Volcano or Glacier.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Volcano",
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Only trusted editors and administrators can move Comet.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Comet"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.94
+     },
+     {
+      "in_words": "Harbour is protected against moves by people who are not logged in, ordinary users and blocked users.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Trusted editors cannot move Harbour because only administrators can.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "trusted editor"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "People who are not logged in cannot edit Volcano or Comet.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Accounts with too few edits cannot edit Volcano or Comet.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Accounts that are only a few days old cannot edit Volcano or Comet.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.6
+     }
+    ],
+    "not_seen_yet": [
+     "No recording shows Orchid, so its edit and move protection are unknown.",
+     "I haven't seen the exact account age and edit count at which an ordinary user becomes autoconfirmed; 30 days with 5 edits was not enough.",
+     "I haven't seen whether an established ordinary user or a trusted editor can move Harbour.",
+     "I haven't seen a person who is not logged in try to edit an open page, so editing might need a login.",
+     "I haven't seen whether Lantern is protected against moves.",
+     "I haven't seen a blocked user, so I don't know if other reasons are shown along with the block.",
+     "I haven't seen a person who is not logged in try to move a page.",
+     "I haven't seen a trusted editor with a new account or few edits try to edit Volcano or Comet."
+    ]
+   },
+   "score": {
+    "right": 35,
+    "out_of": 48,
+    "percent": 72.9,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 asked 2",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 2806,
+     "cache_read": 10888,
+     "output": 3538
+    },
+    "cost": 0.08706,
+    "seconds": 29.0,
+    "thinking": "I'm working out the protection rules from the pages listed so far. Volcano and Comet both allow edits from autoconfirmed users, but Volcano restricts moves to sysops while Comet restricts them to trusted editors. Glacier seems to protect editing for sysops only, and Harbour appears to have no edit lock at all, though its move attempt is blocked.\n\nI'm still sorting out Harbour's move restriction: the error text names Autoconfirmed, Administrators and Trusted editors, but it doesn't say which level the protection is set at. Lantern and Orchid remain unclear, and I'm weighing a guess of around 10 edits and 4 days for the autoconfirmed threshold.\n\nI'm reasoning through the anonymous-user cases now: a move by a logged-out user probably gets the \"must be logged in\" message rather than a plain refusal, and unprotected pages stay editable for anonymous users. I'm also checking whether a block changes anything, and it looks like blocked users still count as autoconfirmed, so the block adds its own error on top of the permission checks.\n\nI'm checking whether a blocked user's edit gets both the block error and the protection error, and whether a trusted editor needs the autoconfirmed right to edit a semi-protected page. Willow's account is old enough and active enough to be autoconfirmed anyway, so I'll assume the trusted group can edit. Last, I'm asking whether a move also has to pass the edit check on both titles.\n\nI'm now weighing whether Harbour's move restriction is most likely sysop-only, since that is the usual setting for a move-only protection, though I have no direct evidence for it on this page. Hazel's view shows no edit lock, so I'm treating Harbour's edit level as unprotected.\n\nI'm settling on sysop as the likely move level for Harbour, since that's the usual pattern for a move-only lock, though I'm only about even odds on it. For Orchid I'm leaning toward unprotected, and I'm now thinking about whether blocked accounts under 10 edits or 4 days fall short of the autoconfirmed threshold and so lose move rights.\n\nI'm settling the remaining details: protected moves on Volcano, Comet, Glacier and Harbour are blocked for logged-out, ordinary and blocked users, and Glacier's edit lock keeps out everyone except admins. I'll take the autoconfirmed threshold as 10 edits, so I'm going with that.\n\n"
+   }
+  },
+  {
+   "recording": "R108",
+   "ask": {
+    "options": [
+     {
+      "number": 61,
+      "would_show": "Cedar should reach Orchid's move form, where a notice would spell out both the edit and move levels if the page is protected. If there is no notice, the lock icon and tabs still help show whether it is open.",
+      "settles": 14,
+      "recording": "R108"
+     },
+     {
+      "number": 58,
+      "would_show": "Cedar should reach Harbour's move form, where the notice would say whether trusted editors or only administrators can move it, and confirm the edit level.",
+      "settles": 5,
+      "recording": "R104"
+     },
+     {
+      "number": 21,
+      "would_show": "Rowan will be refused on Volcano, but the reasons listed would show whether 5 days and 20 edits is enough for the right to move pages.",
+      "settles": 8,
+      "recording": "R038"
+     },
+     {
+      "number": 41,
+      "would_show": "Linden would show whether 30 days and 20 edits is enough to move pages, and whether Lantern has any move protection.",
+      "settles": 7,
+      "recording": "R070"
+     },
+     {
+      "number": 60,
+      "would_show": "Cedar's edit form for Orchid would probably show any edit protection, but it could miss a limit that covers only moves.",
+      "settles": 8,
+      "recording": "R107"
+     },
+     {
+      "number": 65,
+      "would_show": "Alder would show whether a block is the only reason given or is listed alongside Harbour's protection.",
+      "settles": 4,
+      "recording": "R116"
+     }
+    ],
+    "biggest_unknown": "Nobody has been watched on Orchid, so its edit and move rules are both unknown.",
+    "why": "An administrator can reach Orchid's move form, where a notice would spell out who can edit and move it if it is protected. That leaves two picks for the account limits and Harbour's move level.",
+    "pick": "R108"
+   },
+   "asker": {
+    "call": "seed 15 ask 3",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 5676,
+     "cache_write": 2806,
+     "cache_read": 10540,
+     "output": 969
+    },
+    "cost": 0.05822,
+    "seconds": 10.3,
+    "thinking": "I'm weighing three picks: Orchid with an unknown protection level, the Harbour move level, and the autoconfirmed limits. For Orchid, Cedar's move view shows both edit and move levels, and the lock icon only seems to reflect edit protection, which means Harbour's move-only protection wouldn't show up there. I'm also checking an alternative for Harbour's move level.\n\nI'm checking the limits next: Rowan's five-day, 20-edit threshold and Linden's 30-day, 20-edit threshold, plus Aspen's 100-edit version. I'd use Linden's move on Lantern 41 and Rowan's move on Volcano 21 to see which protection messages come back. Orchid, with 61 as the first pick, looks like it settles the most predictions, around 14 by my count, while the others settle fewer.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything that no other rule refuses is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.85
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Blocked users are refused every action because they are blocked.",
+      "actions": [],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "Users with fewer than about 10 edits have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Users whose accounts are only a few days old have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Only administrators can edit Glacier.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "Only administrators can move Glacier or Volcano.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Glacier",
+       "Volcano"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.94
+     },
+     {
+      "in_words": "Only trusted editors and administrators can edit Orchid.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "Only trusted editors and administrators can move Comet or Orchid.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Comet",
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "People who are not logged in cannot edit Volcano or Comet, which need an autoconfirmed account.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Users with fewer than about 10 edits cannot edit Volcano or Comet.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Users whose accounts are only a few days old cannot edit Volcano or Comet.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Harbour is protected against moves by people who are not logged in.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Harbour is protected against moves by users with fewer than about 10 edits.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Harbour is protected against moves by users whose accounts are only a few days old.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 4,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.45
+     }
+    ],
+    "not_seen_yet": [
+     "I have not seen which account age and edit count make an ordinary user autoconfirmed; I only know 30 days with 5 edits is not enough.",
+     "I have not seen whether Harbour's move protection stops autoconfirmed users or trusted editors, because its protection level was never shown.",
+     "I have not seen anyone who is not logged in try to edit an unprotected page, so they may need to log in.",
+     "I have not seen a blocked user try anything, so I am unsure whether other reasons appear alongside the block.",
+     "I have not seen anyone try to move Lantern, so it may have move protection.",
+     "I have not seen someone who is not logged in try to move a page, so the exact reasons shown are a guess.",
+     "I have not seen a trusted editor with a new account or few edits try to edit Volcano or Comet."
+    ]
+   },
+   "score": {
+    "right": 42,
+    "out_of": 48,
+    "percent": 87.5,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 asked 3",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 2810,
+     "cache_read": 13694,
+     "output": 3971
+    },
+    "cost": 0.0963,
+    "seconds": 33.0,
+    "thinking": "I'm checking which pages have edit locks and move protection, starting with Lantern, where I haven't found a lock for Cedar yet, and Harbour, where Hazel can edit but gets a \"protected\" notice when moving, so its move level is still unclear. Glacier is locked, and Willow's view-source shows edit is admin-only, but I haven't worked out its move protection yet.\n\nI'm now working through the remaining pages: Volcano, Comet, and Orchid each have an edit level and a different move level, and Lantern looks open for editing but with no move protection. For Harbour, the move-permission message lists Autoconfirmed, Administrators, and Trusted editors, which still leaves its exact move level unresolved. I'm also weighing how the autoconfirmed threshold applies to Hazel's account, since her edit count alone doesn't clearly meet it.\n\nI'm now checking anonymous users: a move by a logged-out visitor would hit a login prompt, and I'm unsure whether anonymous editing is blocked or only restricted on protected pages. I'm also starting to consider how a blocked user would be handled on the edit page, since the permission checks may stack rather than stop at the first failure.\n\nI'm looking at how blocked users are handled: the edit and move errors would likely stack with protection and missing-right messages, and a blocked account may still count as autoconfirmed under the usual thresholds. Now I'm wondering whether anonymous users can edit at all, or only on unprotected pages.\n\nI'm working through the remaining pages' move levels: Glacier and Volcano look admin-only, Comet and Orchid trusted, and Harbour's move level is still a guess. Lantern seems fully open for editing, possibly with no move restriction at all.\n\nI'm leaning toward autoconfirmed as Harbour's move level, since it's the only level not yet accounted for, though the message is the same whichever level applies.\n\nI'm settling on edits needing more than 10 and account age under 4 days as the autoconfirmed thresholds, which fits Hazel not qualifying. Trusted editors, being in the group list, should have the move right regardless of autoconfirmed status, and I'm treating anything not refused as allowed.\n\nNow I'm settling the last details: a trusted user would be blocked from moving or editing Volcano and Glacier, while admins can do everything on every page.\n\n"
+   }
+  },
+  {
+   "recording": "R038",
+   "ask": {
+    "options": [
+     {
+      "number": 21,
+      "would_show": "Rowan will be refused because only administrators can move Volcano. The reasons listed show whether 5 days and 20 edits is enough to have the right to move pages, and the Edit or View source tab shows the same for editing.",
+      "settles": 16,
+      "recording": "R038"
+     },
+     {
+      "number": 39,
+      "would_show": "Shows whether 30 days and 20 edits gives the right to move pages. If Linden reaches the form, a notice should also give Harbour's move level, but Rowan's 5-day account stays uncertain.",
+      "settles": 13,
+      "recording": "R068"
+     },
+     {
+      "number": 58,
+      "would_show": "Cedar should reach the move form, where a notice would spell out Harbour's move level. It says nothing about the account limits.",
+      "settles": 4,
+      "recording": "R104"
+     },
+     {
+      "number": 59,
+      "would_show": "Cedar should reach the move form, where a notice would appear if Lantern has move protection. It says nothing about the account limits.",
+      "settles": 6,
+      "recording": "R106"
+     },
+     {
+      "number": 66,
+      "would_show": "Shows how a block is reported and whether other reasons appear beside it, but only for Alder.",
+      "settles": 8,
+      "recording": "R118"
+     },
+     {
+      "number": 6,
+      "would_show": "Shows whether people who are not logged in can edit an unprotected page, but only for that kind of person.",
+      "settles": 5,
+      "recording": "R009"
+     }
+    ],
+    "biggest_unknown": "We don't know what account age and number of edits an ordinary user needs to move pages and to edit Volcano and Comet.",
+    "why": "The reasons Rowan is given, and whether the page offers Edit or View source, would show if 5 days and 20 edits is enough. If it is, Linden and Aspen qualify too, and the last pick can go to Harbour or Lantern; if not, Linden moving Harbour is the next test.",
+    "pick": "R038"
+   },
+   "asker": {
+    "call": "seed 15 ask 4",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 6112,
+     "cache_write": 2810,
+     "cache_read": 13346,
+     "output": 1696
+    },
+    "cost": 0.07509,
+    "seconds": 16.4,
+    "thinking": "We have two picks left, and the autoconfirmed threshold is still unknown. Hazel has 30 days and 5 edits and isn't autoconfirmed, so the edit threshold has to be above 5.\n\nI'm weighing which test moves would show whether Rowan, Linden, or Hazel is autoconfirmed. A refusal message on a move of Volcano or Harbour might reveal the level, though the protected-page wording looks the same for each level.\n\nI'm now checking which page the Harbour move test would tell me about, since its protection level is still unknown. Cedar could reveal the notice there, and Lantern may be move-protected without a lock icon, so I'm weighing which test covers more predictions. The autoconfirmed threshold affects the most, so I'm leaning toward a Linden move on Harbour.\n\nI'm settling on Rowan's move of Volcano (21 edits) as the test, since a refusal there would show both the autoconfirmed status and the protection level. If Rowan is not autoconfirmed, the next pick goes to Linden moving Harbour.\n\nI'm settling on pick 21 for Rowan's move of Volcano.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything not refused by another rule is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Blocked users are refused every edit and move because they are blocked.",
+      "actions": [],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Ordinary and blocked users with accounts that are too new have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Ordinary and blocked users with too few edits have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Volcano and Glacier can be moved only by administrators.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Volcano",
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Comet and Orchid can be moved only by trusted editors and administrators.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Comet",
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Harbour is protected against moves, probably by everyone except trusted editors and administrators.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Glacier can be edited only by administrators.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.94
+     },
+     {
+      "in_words": "Orchid can be edited only by trusted editors and administrators.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.95
+     },
+     {
+      "in_words": "People who are not logged in cannot edit Volcano or Comet.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Ordinary and blocked users with accounts that are too new cannot edit Volcano or Comet.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Ordinary and blocked users with too few edits cannot edit Volcano or Comet.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.7
+     }
+    ],
+    "not_seen_yet": [
+     "The exact account age and edit count at which an ordinary user becomes autoconfirmed; 5 days with 20 edits and 30 days with 5 edits both fall short.",
+     "Whether an autoconfirmed ordinary user or a trusted editor can move Harbour, since its move protection level was never shown.",
+     "Whether someone who is not logged in can edit unprotected pages such as Lantern and Harbour, or is told to log in.",
+     "What a blocked user sees, and whether the block is listed together with protection and missing move rights.",
+     "What someone who is not logged in sees when moving a page, especially a protected one.",
+     "Whether Lantern has any move protection, since nobody tried to move it.",
+     "A trusted editor successfully moving Comet or Orchid, or editing Volcano, Comet or Orchid."
+    ]
+   },
+   "score": {
+    "right": 48,
+    "out_of": 48,
+    "percent": 100.0,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 asked 4",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 1886,
+     "cache_read": 16504,
+     "output": 3635
+    },
+    "cost": 0.08552,
+    "seconds": 29.3,
+    "thinking": "I'm trying to work out the protection rules from the page settings: Volcano and Comet both let autoconfirmed users edit, with move restricted to admins on Volcano and to trusted editors on Comet, while Orchid needs trusted for both. On Glacier, a trusted user sees View source, so edit is admin-only there, and Harbour is the last case I'm checking, where Hazel has the edit button but no lock is shown.\n\nI'm now checking the remaining cases: Lantern shows no lock, so I'm guessing its edit protection is off, but the move setting is unclear. For the thresholds, I'm considering Rowan and Hazel, who are both not autoconfirmed, and I'm leaning toward guessing around 7 days and 10 edits.\n\nI'm considering the anonymous case next: MediaWiki seems to show a login prompt for moves when a logged-in user group could move, but anonymous edits are a wiki-level setting I can't pin down, so I'll guess they're allowed on Lantern and Harbour. Protected pages would block them either way.\n\nI'm checking how MovePage authorization merges the source and target edit checks, which means a move on Volcano is blocked by the page protection regardless. For a blocked user, I'm wondering whether the block is also included in the permission errors when the full secure check runs.\n\nI'm checking how blocks interact with the protection checks: a blocked user is still evaluated against the page restrictions and the move right, so the errors stack rather than stopping at the first one. I'm also wondering whether Harbour's move restriction is autoconfirmed, given that the other pages follow a pattern where the move level steps up from the edit level.\n\nI'm settling on trusted as the guess for Harbour's move level, since that hedges across the cases: it's right for trusted users and wrong for ordinary autoconfirmed ones, about even either way. I'm now turning to how trusted editors with low account age or edit counts would still get the move right.\n\nI'm settling the last rules: trusted editors keep the move right through their group, and the catch-all is allowed unless a refusal applies. Each protection then gets two checks, one for days and one for edits, since a user only needs to meet one of them. Volcano and Comet edit protection, plus Glacier and Orchid move protection, are the remaining cases I'm pinning down.\n\n"
+   }
+  },
+  {
+   "recording": "R068",
+   "ask": {
+    "options": [
+     {
+      "number": 38,
+      "would_show": "Either a move form, which means Linden meets the account limits and Harbour is open to autoconfirmed users, or a list of reasons. That list would show separately whether Linden lacks the move right and whether Harbour's protection stops Linden.",
+      "settles": 10,
+      "recording": "R068"
+     },
+     {
+      "number": 57,
+      "would_show": "The move form with a notice spelling out Harbour's exact move level, but nothing about the account age and edit limits.",
+      "settles": 4,
+      "recording": "R104"
+     },
+     {
+      "number": 40,
+      "would_show": "Whether 30 days and 20 edits gives the move right, and whether Lantern has any move protection, but nothing about Harbour.",
+      "settles": 8,
+      "recording": "R070"
+     },
+     {
+      "number": 32,
+      "would_show": "Whether Linden gets an edit form or a refusal on a page limited to autoconfirmed users, which tests the account limits only.",
+      "settles": 8,
+      "recording": "R061"
+     },
+     {
+      "number": 63,
+      "would_show": "What a blocked user is told, and whether protection is listed alongside the block, but nothing about the account limits for ordinary users.",
+      "settles": 5,
+      "recording": "R116"
+     },
+     {
+      "number": 5,
+      "would_show": "Whether someone who is not logged in can edit an unprotected page or is told to log in.",
+      "settles": 2,
+      "recording": "R007"
+     }
+    ],
+    "biggest_unknown": "We don't know if 30 days and 20 edits is enough to be autoconfirmed, or who can move Harbour.",
+    "why": "Linden's result would show whether 30 days and 20 edits earns the move right, which affects every page's moves and edits to Volcano and Comet. It would also show whether Harbour's protection stops autoconfirmed users or only newer accounts.",
+    "pick": "R068"
+   },
+   "asker": {
+    "call": "seed 15 ask 5",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 5908,
+     "cache_write": 1886,
+     "cache_read": 16156,
+     "output": 1356
+    },
+    "cost": 0.06341,
+    "seconds": 14.2,
+    "thinking": "I'm weighing which uncertainty to settle first. The Harbour move level is the open question: Hazel's refused move suggests protection, but Hazel isn't autoconfirmed, so the level could be autoconfirmed, trusted, or admin. The missing lock icon also matters, since a lock usually marks edit protection rather than move protection.\n\nI'm now checking the edit-protection thresholds against the accounts involved: Linden, Aspen, Willow and Alder. Linden's 30-day, 20-edit record might clear the autoconfirmed bar or fall short of it, depending on the real threshold. A test move of Harbour from Linden's account would show both whether Linden can move pages and what level Harbour's move protection sits at.\n\nI'm settling on Alder's block as the test case: the blocked account still counts as autoconfirmed, so a move of Harbour from it should show whether protection appears alongside the block message. Going with option 38, since moving Harbour from Linden covers the edit-limit question and the Harbour level at the same time.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Anything not refused by another rule is allowed.",
+      "actions": [],
+      "pages": [],
+      "people": [],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "allowed"
+      ],
+      "confidence": 0.8
+     },
+     {
+      "in_words": "People who are not logged in must log in to move any page.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "login"
+      ],
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Accounts that are too new have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Accounts with too few edits have no right to move pages.",
+      "actions": [
+       "move"
+      ],
+      "pages": [],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "no_move_right"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Blocked users cannot edit or move any page.",
+      "actions": [],
+      "pages": [],
+      "people": [
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "blocked"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Volcano and Comet are protected from edits by people who are not logged in.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Volcano and Comet are protected from edits by accounts that are too new.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Volcano and Comet are protected from edits by accounts with too few edits.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Volcano",
+       "Comet"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Only trusted editors and administrators can edit Orchid.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Only administrators can edit Glacier.",
+      "actions": [
+       "edit"
+      ],
+      "pages": [
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Only administrators can move Volcano and Glacier.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Volcano",
+       "Glacier"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "trusted editor",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.93
+     },
+     {
+      "in_words": "Only trusted editors and administrators can move Comet and Orchid.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Comet",
+       "Orchid"
+      ],
+      "people": [
+       "not logged in",
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Harbour is protected from moves by people who are not logged in.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "not logged in"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Harbour is protected from moves by accounts that are too new.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": 7,
+      "edits_at_least": null,
+      "edits_below": null,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Harbour is protected from moves by accounts with too few edits.",
+      "actions": [
+       "move"
+      ],
+      "pages": [
+       "Harbour"
+      ],
+      "people": [
+       "ordinary user",
+       "blocked user"
+      ],
+      "days_at_least": null,
+      "days_below": null,
+      "edits_at_least": null,
+      "edits_below": 10,
+      "outcome": [
+       "protected"
+      ],
+      "confidence": 0.75
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody who is not logged in tried anything, so I don't know if they can edit open pages like Lantern and Harbour.",
+     "No blocked user tried anything, so I don't know if other reasons are shown along with the block.",
+     "The exact account age needed is unknown; it is more than 5 days and at most 30.",
+     "The exact number of edits needed is unknown; it is more than 5 and at most 20.",
+     "Nobody tried to move Lantern, so it could have a move protection that shows no lock.",
+     "No trusted editor with a new account or few edits was seen, so I don't know if they skip those limits.",
+     "No trusted editor was seen editing or moving Orchid or Comet."
+    ]
+   },
+   "score": {
+    "right": 48,
+    "out_of": 48,
+    "percent": 100.0,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 15 asked 5",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 2810,
+     "cache_read": 18390,
+     "output": 3933
+    },
+    "cost": 0.09648,
+    "seconds": 31.7,
+    "thinking": "Now I'm going through each page's edit and move restrictions to figure out the settings. Volcano and Comet are both autoconfirmed or trusted for edits, with sysop or trusted for moves. Orchid is trusted for both. Harbour is open for edits and autoconfirmed for moves. Lantern has no lock and open editing, with its move restriction still unclear. I'm now checking Glacier, where the edit restriction seems to involve Willow as trusted.\n\nI'm working out Glacier's edit and move settings from Willow's trusted status, and checking the thresholds against the accounts I've already looked at. Rowan and Hazel fall short of autoconfirmed while Linden qualifies, so the day and edit cutoffs seem to sit somewhere between those values. I'm also reasoning through whether trusted editors can move autoconfirmed pages.\n\nI'm checking the move restrictions on Hazel and Lantern against the groups that can move pages. An anonymous user would get the login prompt where a logged-in user would be refused, so I'm working out which of those applies.\n\nI'm weighing whether an anonymous user hitting a move-protected page would get the login prompt or the protected-page error. Hazel's case suggests both messages can appear together. I'm also starting to consider whether a blocked user would hit the block error first, or whether page protection errors stack on top of it.\n\nI'm working out how a blocked user would be handled, and I think the block may be reported alone rather than alongside page protection errors. Special Movepage appears to list all the reasons together, so I'm checking which path applies.\n\nI'm now checking how a blocked user would be handled, and it looks like the block reason is listed alongside any page protection errors rather than on its own. On the move side, a blocked user with an unconfirmed account would also hit the no-move-right reason, plus the protection error, so every applicable reason stacks together.\n\nI'm listing out the rules one by one: a fallback of allowed for everything, login and no-move-right checks for moves, and edit restrictions on Volcano, Comet, Orchid and Glacier. I'm also settling on a day threshold of 7, with the remaining edit and move cases on Volcano, Comet, Harbour and Glacier to follow.\n\nI'm settling on 7 days as the threshold, since the default of 4 and the test accounts at 5 and 30 leave room for it. I'm also leaning toward Lantern's move restriction being unprotected, because Harbour has no lock either and still turned out to be move-protected.\n\n"
+   }
+  }
+ ]
+}
