@@ -1,7 +1,9 @@
 # Heist kill test: plan
 
+**Finished on 2026-12-30. Heist failed the pass rule below. See [RESULT.md](RESULT.md).**
+
 **Status: approved on 2026-12-30 with 6 pages, judged after 5 extra
-recordings. No results exist yet.** The scorer, learner, asker, runner and replay page are
+recordings.** The scorer, learner, asker, runner and replay page are
 built. The practice seed ran on 2026-12-30 and does not count.
 
 Question: with the same number of recordings, do the ones Heist asks for give a
@@ -236,8 +238,8 @@ Wikipedia". Not "it cracked Wikipedia".
 5. Learner and asker: ~~built, dry run passed, practice seed run and its cost reported.~~ Done.
 6. Commit the final prompts, run 5 seeds, plot accuracy against number of recordings.
    **Interrupted on 2026-12-30** after 32 of 100 steps: the API account reached its spending limit.
-   Finished steps are saved. The rest will carry on from there with the same model, settings and
-   prompts, and nothing is rerun. No verdict is given until all 5 seeds are finished.
+   It was resumed the same day with the same model, settings and prompts, stopped once more on a
+   dropped connection, and finished. No finished step was rerun.
    Also seen: the asker can tell from gaps in the scenario numbers which ones aren't on offer.
    It never sees those scenarios or what happened in them.
 7. Write up the result. If it fails, the first line says so.

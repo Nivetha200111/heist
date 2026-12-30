@@ -22,6 +22,7 @@ h1{font:800 84px/.82 "Big Shoulders Stencil",Impact,sans-serif;margin:0;letter-s
 .verdict{margin:6px 0 0;color:var(--soft);max-width:80ch}
 .by{margin:6px 0 0;color:var(--soft)}a{color:var(--ink);text-underline-offset:3px}a:hover{color:var(--mark)}
 .wallhead{margin:0 0 14px;max-width:78ch}.wallhead b{font-weight:600}
+#averages,#lesson{order:-1}#lesson p{max-width:62ch;margin:8px 0 12px}
 .verdict b{color:var(--ink);font-weight:600}
 .test{background:var(--mark);color:#1b1600;font-weight:600;padding:10px 16px;margin:0 0 20px}
 #score{display:flex;gap:30px;margin:0}#score div{border-top:4px solid var(--c);padding-top:6px;min-width:104px}
@@ -164,6 +165,13 @@ input[type=range]{flex:1;min-width:60px;accent-color:var(--mark)}
    <p class="sub">The pass or fail decision was fixed at 5 extra recordings before any run.</p>
    <svg id="mean" viewBox="0 0 640 300" role="img" aria-label="Average accuracy after each extra recording"></svg>
    <details><summary>Show the numbers</summary><table id="meanNumbers"></table></details>
+  </section>
+  <section id="lesson" hidden>
+   <h2>Why asking didn't beat luck</h2>
+   <p>One rule fooled the AI every time. Anyone can edit the page Volcano, but only trusted editors can move it.</p>
+   <p>After 5 requests, it got the same 4 Volcano questions wrong in all 5 runs. That's 20 of its 37 mistakes. It had never asked to see anyone move that page. It assumed Volcano was an ordinary page and was 70% to 90% sure.</p>
+   <p>It chased the doubts it had picked out and trusted its guesses about the rest. The next thing to test is making it look at every page once before it digs into a doubt.</p>
+   <p class="sub">We worked this out after seeing the results, so it's a lead to test, not a proven cause.</p>
   </section>
   </div>
  </main>
@@ -441,7 +449,7 @@ function verdict() {
   if (!r.finished) { v.replaceChildren(h("b", "No result yet. "), document.createTextNode(D.seeds.some((s) => s.counted) ? `${r.seeds_done.length} of the 5 runs that count are done.` : "This is a practice run, so it doesn't count.")); return; }
   const a = Math.round(r.curve.asked[5]), b = Math.round(r.curve.random[5]), wins = r.gaps.filter((g) => g > 0).length;
   v.replaceChildren(h("b", r.passed ? "It worked. " : "It failed. "), document.createTextNode(`After 5 extra recordings, Heist averaged ${a}% and random averaged ${b}%. Heist was ahead in ${wins} of 5 runs. The bar, set beforehand, was 10 points and 4 of 5 runs.`));
-  $("averages").hidden = false; drawLines($("mean"), r.curve.asked, r.curve.random); table($("meanNumbers"), r.curve.asked, r.curve.random);
+  $("averages").hidden = false; $("lesson").hidden = r.passed; drawLines($("mean"), r.curve.asked, r.curve.random); table($("meanNumbers"), r.curve.asked, r.curve.random);
 }
 
 fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {

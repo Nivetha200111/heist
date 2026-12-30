@@ -1,5 +1,8 @@
 # Heist
 
+**Result: it failed.** The recordings Heist asked for gave a lead of 0.8 points over random ones. It needed 10.
+See [RESULT.md](RESULT.md).
+
 Heist watches recordings of an app, works out the app's hidden rules, and asks
 for the exact recording that would clear up what it is least sure about.
 
