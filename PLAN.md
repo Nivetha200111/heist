@@ -1,6 +1,6 @@
 # Heist kill test: plan
 
-**Finished on 2026-12-30. Heist failed the pass rule below. See [RESULT.md](RESULT.md).** A second round with a changed asker is in [ROUND2.md](ROUND2.md).
+**Finished on 2026-12-30. Heist failed the pass rule below. See [RESULT.md](RESULT.md).** A second round with a changed asker is in [ROUND2.md](ROUND2.md). It passed: [RESULT2.md](RESULT2.md).
 
 **Status: approved on 2026-12-30 with 6 pages, judged after 5 extra
 recordings.** The scorer, learner, asker, runner and replay page are

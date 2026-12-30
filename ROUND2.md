@@ -1,5 +1,7 @@
 # Round 2: a better asker, on new hidden rules
 
+**Finished on 2026-12-30. It passed the rule below. See [RESULT2.md](RESULT2.md).** Everything below was written before the result.
+
 Round 1 failed and stays failed ([RESULT.md](RESULT.md)). This is a separate, second test of a
 changed asker. You approved up to $15 more for it on 2026-12-30.
 

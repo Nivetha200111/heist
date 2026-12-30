@@ -3,477 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heist: watch an AI work out an app's secret rules</title>
-<meta name="description" content="Heist watches recordings of an app, works out its hidden rules, and asks for the recording that would settle its biggest doubt.">
+<title>Heist: the AI asked to watch the administrator</title>
+<meta name="description" content="An AI saw 3 screen recordings of a wiki with secret rules, then chose 5 more. See what it asked for, and try to out-guess it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Stencil:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
-@property --tx{syntax:'<length>';inherits:true;initial-value:300px}
-@property --ty{syntax:'<length>';inherits:true;initial-value:200px}
-:root{color-scheme:light;--you:#7a2fc4;--asked:#d42a17;--random:#0e7fa8;--paper:#fff3df;--deep:#ffe3b8;--line:#e3c391;--ink:#24090f;--soft:#6d4340;--mark:#d42a17;--gold:#ffc61a;--red:#d42a17;--night:#1d0a1c}
-/* the vault wall and the bottom bar are dark, whatever surrounds them */
-.wall,.bar{color-scheme:dark;--paper:#1d0a1c;--deep:#120511;--line:#5a2f50;--ink:#fff3df;--soft:#e0b9c0;--mark:#ffc61a;color:var(--ink)}
-header{--ink:#fff8ec;--soft:#ffe1cf;--line:#ff8d78;--mark:#ffc61a;color:var(--ink)}
+:root{--ink:#130a12;--bg:#ff5230}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#ff5230}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;background:var(--paper)}
-.wrap{max-width:1480px;margin:0 auto;padding:0 28px 116px}
-header{display:grid;grid-template-columns:auto 1fr auto;gap:6px 32px;align-items:center;margin-bottom:30px;padding:26px 0 28px;position:relative;isolation:isolate}
-header::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--red)}
-h1{color:var(--gold);font:800 112px/.8 "Big Shoulders Stencil",Impact,sans-serif;margin:0;letter-spacing:.01em}
-.lede{margin:0;font-size:19px;max-width:62ch}
-.verdict{margin:6px 0 0;color:var(--soft);max-width:80ch}
-.by{margin:6px 0 0;color:var(--soft)}a{color:var(--ink);text-underline-offset:3px}a:hover{color:var(--mark)}
-.wallhead{margin:0 0 14px;max-width:78ch}.wallhead b{font-weight:600}
-#averages,#lesson{order:-1}#lesson p{max-width:62ch;margin:8px 0 12px}
-.verdict b{color:var(--ink);font-weight:600}
-.test{background:var(--gold);color:#24090f;font-weight:600;padding:10px 16px;margin:0 0 20px}
-#score{display:flex;gap:12px;margin:0;--ink:#24090f;--soft:#6d4340;color:var(--ink)}#score div{background:#fff8ec;padding:10px 16px 12px;min-width:118px}#score div::after{content:"";display:block;height:7px;margin-top:8px;background:var(--c)}
-#score dt{color:var(--soft);font-size:15px}#score dd{margin:0;font-size:44px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
-h2{font-size:17px;font-weight:600;margin:0 0 2px}
-.sub{margin:0 0 12px;color:var(--soft);font-size:15px}
-main{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:36px 40px}
-.half{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 40px}
-.mind{min-height:172px;padding-bottom:16px}
-.now{margin:0 0 4px;color:var(--mark);font-weight:600;font-size:15px}
-.big{margin:0;font-size:27px;line-height:1.22;font-weight:500;text-wrap:balance;overflow-wrap:anywhere}
-.why{margin:8px 0 0;color:var(--soft);max-width:64ch}
-.screen{background:#fff;border:3px solid var(--ink);position:relative;aspect-ratio:10/7;overflow:hidden}
-.screen img{width:100%;height:100%;display:block}.screen img[hidden],.screen p[hidden]{display:none}
-.screen p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--soft)}
-.screen.idle{background:var(--deep);border-style:dashed;border-color:var(--line)}
-.did{margin:10px 0 0;min-height:3em}
-.did span{color:var(--soft)}
-svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
-svg text{fill:var(--ink)}svg .dim{fill:var(--soft)}
-.modes{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
-.modes button{font-weight:600;font-size:17px;padding:9px 20px}
-.modes button[aria-pressed=true]{background:var(--gold);color:#24090f;border-color:var(--gold)}
-.stage{perspective:1500px;perspective-origin:50% 40%}
-.wall{--lab:158px;--rh:clamp(38px,5.3vh,50px);position:relative;display:grid;grid-template-columns:var(--lab) repeat(12,minmax(0,1fr));grid-template-rows:22px 20px repeat(10,var(--rh));
- padding:12px 12px 14px 14px;background:var(--night);border:0;
- transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out,--tx .8s cubic-bezier(.3,.8,.3,1),--ty .8s cubic-bezier(.3,.8,.3,1);box-shadow:0 34px 50px -26px #5a1410b0}
-.wall.live{transition:transform .25s ease-out,--tx .12s linear,--ty .12s linear}
-.wall::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 230px at var(--tx) var(--ty),#fff0b83d 0,#ffd98a14 45%,#0a02094d 100%)}
-.wall .pg,.wall .ac,.who{position:relative;z-index:1}
-.wall .pg{grid-row:1;text-align:center;color:var(--pc);font-weight:600;font-size:15px;line-height:20px}
-.wall .ac{grid-row:2;text-align:center;font-size:13px;color:var(--soft);line-height:18px}
-.who{grid-column:1;align-self:center;line-height:1.15;font-weight:600;font-size:15px;padding-right:6px}
-.who small{display:block;font-weight:400;font-size:12px;color:var(--soft);margin-top:2px}
-.door{all:unset;box-sizing:border-box;position:relative;cursor:default;min-width:0}
-.door.first{border-left:1px solid var(--line)}
-#wall .door:not([aria-disabled]){cursor:pointer}
-.door:focus-visible{outline:2px solid var(--mark);outline-offset:-1px;z-index:2}
-.hole{position:absolute;inset:5px 21% 4px;background:#0d030c;border:1px solid color-mix(in srgb,var(--pc) 70%,#1d0a1c);border-bottom-width:2px}
-.hole::before{content:"";position:absolute;inset:0;background:linear-gradient(#fffbe8,#ffe27a);opacity:var(--g,0);box-shadow:0 0 18px 2px color-mix(in srgb,var(--pc) 75%,transparent);transition:opacity .5s}
-.leaf{position:absolute;inset:0;background:linear-gradient(90deg,var(--pc),color-mix(in srgb,var(--pc) 74%,#1d0a1c));border:1px solid color-mix(in srgb,var(--pc) 60%,#fff);transform-origin:0 50%;transform:perspective(170px) rotateY(calc(var(--a,0)*-1deg));transition:transform .65s cubic-bezier(.3,1.35,.5,1)}
-.leaf::after{content:"";position:absolute;right:14%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff8ec}
-.bolt{position:absolute;left:-5px;right:-5px;top:calc(50% - 3px);height:7px;background:#fff8ec;box-shadow:0 1px 0 #0009;opacity:var(--bo,1);transform:scaleX(var(--b,0));transition:transform .28s cubic-bezier(.6,0,.2,1.5),opacity .3s}
-.door{--pc:#ffc61a}.door.none .leaf{background:color-mix(in srgb,var(--pc) 34%,#1d0a1c);border-color:color-mix(in srgb,var(--pc) 55%,#1d0a1c)}
-.door.seen::before{content:"";position:absolute;top:2px;right:7%;width:7px;height:7px;border-radius:50%;background:#fff8ec;box-shadow:0 0 0 2px #1d0a1c;z-index:2}
-.door.changed .hole{border-color:#ffc61a;box-shadow:0 0 0 2px #ffc61a}
-.door.target,.door.hit,.door.miss{z-index:1}.door.target .hole{outline:3px solid var(--mark);outline-offset:3px;box-shadow:0 0 26px 4px #ffc61a8c;animation:beat 1.1s ease-in-out infinite alternate}
-.door.sealed .leaf{background:repeating-linear-gradient(135deg,#2a1228 0 4px,#3a1c37 4px 8px);border-color:#5a2f50}.door.sealed .leaf::after{display:none}
-.door.hit .hole{outline:3px solid #fff8ec;outline-offset:2px}.door.miss .hole{outline:3px dashed #ff5a3c;outline-offset:2px}
-@media(hover:hover){#wall .door:not([aria-disabled]):hover .hole{border-color:var(--mark)}.play .door:not([aria-disabled]):hover .leaf{border-color:var(--mark);transform:perspective(170px) rotateY(calc((var(--a,0) + 12)*-1deg))}.play .door.done:hover .leaf{transform:perspective(170px) rotateY(calc(var(--a,0)*-1deg))}}
-@keyframes beat{to{outline-offset:6px;box-shadow:0 0 34px 10px #ffc61a59}}
-.mind:has(+#results:not([hidden])){min-height:0}.go.plain{background:transparent;color:var(--ink);border-color:var(--line)}
-.enter .wall{animation:rise 1.5s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{transform:rotateX(64deg) translateY(120px) scale(.82);opacity:0}40%{opacity:1}}
-.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
-.key .door .hole{background:#3a1c37}.key .door{display:inline-block;width:32px;height:28px;vertical-align:-9px;margin-right:5px}
-.play .watching,body:not(.play) .playing{display:none!important}
-.results{list-style:none;margin:16px 0 0;padding:0}.results li{display:grid;grid-template-columns:76px 1fr 34px;gap:12px;align-items:center;margin:7px 0;font-weight:600}
-.results i{height:18px;background:var(--deep);display:block}.results b{display:block;height:100%;width:0;background:var(--c);transition:width .5s}
-.spent{color:var(--soft);font-size:15px;margin:14px 0 0}.spent b{color:var(--ink);font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
-.steps li{background:var(--sc);padding:16px 18px 18px;color:#24090f}.steps li:nth-child(1){--sc:#ffc61a}.steps li:nth-child(2){--sc:#7fd6e8}.steps li:nth-child(3){--sc:#ff9d86}.steps li:nth-child(4){--sc:#d9b5f2}.steps b{display:block;color:#24090f;font-size:18px;font-weight:600}
-.legend{display:flex;gap:22px;margin:0 0 6px;font-size:15px}
-.legend i{display:inline-block;width:18px;height:5px;vertical-align:4px;margin-right:7px}
-.rules{list-style:none;margin:0;padding:0;max-height:336px;overflow:auto;scrollbar-color:var(--line) transparent}
-.rules li{display:grid;grid-template-columns:1fr 92px;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;overflow-wrap:anywhere}
-.sure{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
-.sure i{display:block;height:5px;background:var(--line);margin-top:3px}.sure b{display:block;height:5px;background:var(--red)}
-details{margin-top:12px}summary{cursor:pointer;color:var(--soft)}
-.thought{white-space:pre-wrap;max-height:260px;overflow:auto;color:var(--soft);overflow-wrap:anywhere;max-width:70ch}
-table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}th,td{text-align:left;padding:4px 22px 4px 0;border-bottom:1px solid var(--line);font-weight:400}
-.about{margin-top:48px}.about p{margin:6px 0 12px;color:var(--soft);max-width:72ch}
-.bar{position:fixed;z-index:4;inset:auto 0 0;background:var(--deep);border-top:1px solid var(--line)}
-.bar>div{max-width:1480px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:12px}
-button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:3px;padding:7px 14px;cursor:pointer;min-height:42px;white-space:nowrap}
-select{background:var(--deep)}button:hover,select:hover{border-color:var(--ink)}
-#say{flex:1;margin:0;font-size:18px;font-weight:500;line-height:1.3}#say span{color:var(--soft);font-weight:400}.go{min-width:108px}
-#play,.go{background:var(--mark);color:#24090f;border-color:var(--mark);font-weight:600;min-width:86px}
-:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
-input[type=range]{flex:1;min-width:60px;accent-color:var(--mark)}
-.count{white-space:nowrap;color:var(--soft);font-variant-numeric:tabular-nums;min-width:128px}
-#tip{position:fixed;pointer-events:none;background:#24090f;color:#fff3df;box-shadow:0 0 0 2px #ffc61a;padding:7px 11px;font-size:14px;line-height:1.35;max-width:270px;border-radius:3px;z-index:5}
-#tip[hidden]{display:none}
-@media(max-width:1080px){main,.half{grid-template-columns:minmax(0,1fr)}header{grid-template-columns:1fr}h1{font-size:88px}.big{font-size:23px}.mind{min-height:0}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.wrap{padding:0 14px 170px}header{padding:16px 0 20px;margin-bottom:20px}h1{font-size:74px}.lede{font-size:17px}.play .lede,.play .verdict{display:none}.modes{gap:7px;flex-wrap:nowrap}.modes button{font-size:14.5px;padding:7px 11px}#score{gap:8px;margin-top:8px}#score div{min-width:0;flex:1}#score dd{font-size:34px}.wall{--lab:62px;--rh:38px;padding:10px 6px 12px 8px}.who{font-size:12.5px}.who small{display:none}.wall .pg{font-size:12px}.wall .ac{font-size:10.5px}.hole{inset:5px 13% 4px}
- .bar>div{padding:10px 14px;flex-wrap:wrap}input[type=range]{order:9;flex-basis:100%}.count{min-width:0;margin-left:auto}#speed{display:none}#race text,#mean text{font-size:19px}#say{flex-basis:100%;font-size:16px}.go{flex:1}.steps{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.42 Archivo,"Segoe UI",sans-serif;transition:--bg .6s;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}
+nav{display:flex;justify-content:space-between;align-items:baseline;padding:18px 40px 0;font-weight:600}
+nav .by{margin:0 auto 0 14px}nav button{background:none;border:0;padding:0;font-weight:800;font-stretch:125%;font-size:22px}
+main{display:grid;grid-template-columns:minmax(330px,29fr) 71fr;gap:44px;padding:26px 40px 32px;align-items:start}
+h1{font-size:clamp(38px,4.1vw,66px);line-height:1;font-weight:800;font-stretch:88%;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1.quote{font-size:clamp(25px,2.25vw,35px);line-height:1.14;font-stretch:100%;letter-spacing:0;font-weight:700}
+.step{margin:0 0 14px;font-weight:600}
+.copy p{margin:18px 0 0;max-width:46ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;min-height:58px}
+.acts button{background:var(--ink);color:#fff;border:0;font-weight:700;font-size:20px;padding:15px 26px}.acts button.alt{background:#fff;color:var(--ink)}
+@media(hover:hover){.acts button:hover{background:#fff;color:var(--ink)}.acts button.alt:hover{background:var(--ink);color:#fff}}
+/* the real recording */
+.film{margin:0}.frame{position:relative;overflow:hidden;aspect-ratio:10/7;max-height:calc(100dvh - 150px);background:#f6f6f6;display:block;width:100%;border:0;padding:0;cursor:zoom-in;container-type:size}
+.pic{position:absolute;left:0;top:0;width:100%;aspect-ratio:10/7}.pic img{width:100%;height:100%;display:block}
+.mark{position:absolute;box-shadow:0 0 0 200vmax #130a12b8;outline:4px solid #ffd400;animation:mark .5s both}
+@keyframes mark{from{box-shadow:0 0 0 200vmax #130a1200;outline-color:#ffd40000}}
+.film figcaption{display:flex;gap:14px;align-items:baseline;margin-top:10px;font-weight:600;font-size:17px;min-height:50px}
+.ticks{display:flex;gap:5px;flex:none}.ticks button{border:0;background:#0003;width:30px;height:28px;padding:0;font-size:15px;font-weight:700}.ticks button.on{background:var(--ink);color:#fff}
+/* what you both saw */
+.seen{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.seen button{background:none;border:0;padding:0;text-align:left;font-weight:600;font-size:17px;line-height:1.25}
+.crop{display:block;overflow:hidden;aspect-ratio:1.45;margin-bottom:9px;background:#fff;position:relative}.crop img{position:absolute;width:190%;left:-35%;top:-13%}.crop.low img{top:-69%;width:131%;left:-25%}.seen button:hover .crop{outline:4px solid var(--ink)}
+/* guesses and scores */
+.calls{display:grid;grid-template-columns:auto auto 1fr;gap:4px 18px;margin:22px 0 0;font-size:21px}.calls dt{font-weight:500}.calls dd{margin:0;font-weight:800}
+.race{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:baseline}.race b{font-size:58px;line-height:1.02;font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums}.race b.low{opacity:.62}
+/* result */
+.end{grid-template-columns:1fr;max-width:1180px;margin:0 auto}.end h1{max-width:17ch}
+.runs{width:100%;height:auto;display:block;margin:30px 0 6px;font:600 17px Archivo,sans-serif}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pick button{background:none;border:0;border-bottom:3px solid var(--ink);padding:4px 2px;margin-right:12px;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 56px;margin-top:18px}.cols h2{font-size:23px;margin:18px 0 0;font-weight:800}.cols p{margin:6px 0 0;max-width:58ch}
+table{border-collapse:collapse;margin-top:10px}td,th{text-align:left;padding:4px 22px 4px 0}summary{cursor:pointer;font-weight:600;margin-top:12px}
+dialog{border:0;padding:0;max-width:min(1100px,96vw);max-height:94dvh;overflow:auto}dialog::backdrop{background:#130a12d9}dialog img{display:block;width:100%;min-width:760px}dialog button{position:sticky;left:0;top:0;border:0;background:var(--ink);color:#fff;font-weight:700;padding:10px 18px;z-index:1}
+@media(max-width:860px){body{font-size:17px}nav{padding:12px 16px 0;font-size:15px}main{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px 16px 100px}.copy p{margin-top:10px}h1{font-size:36px}h1.quote{font-size:22px}.step{margin-bottom:8px;font-size:15px}
+ .acts{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 16px;background:var(--bg);z-index:5;flex-wrap:nowrap;min-height:78px}.acts button{flex:1;padding:14px 8px;font-size:18px}
+ .frame{max-height:none;aspect-ratio:1.13}.pic{width:122%;left:-21.5%}.film figcaption{font-size:15px;min-height:44px}.seen{gap:8px}.seen button{font-size:14px}.crop{aspect-ratio:1.1}.crop img{width:230%;left:-42%;top:-12%}.crop.low img{width:180%;left:-35%;top:-72%}
+ .race{margin-top:12px}.race b{font-size:38px}.calls{margin-top:12px;font-size:18px}.cols{grid-template-columns:1fr}.end{padding-bottom:100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body class="enter">
-<div class="wrap">
- <p class="test" id="test" hidden>Test data. A stand-in played the agent, so none of these results are real.</p>
- <header>
-  <h1>HEIST</h1>
-  <div><p class="lede">An AI watches people use an app and works out its secret rules. When it isn't sure, it asks to see the one thing that would settle it.</p>
-  <p class="verdict" id="verdict"></p>
-  <p class="by">Built by Nivetha. <a href="https://github.com/Nivetha200111" rel="me noopener" target="_blank">GitHub</a></p>
-  <div class="modes"><button id="mWatch" aria-pressed="true">Watch the AI</button><button id="mPlay" aria-pressed="false">Play against it</button><button id="sound" aria-pressed="false">Sound off</button></div></div>
-  <dl id="score"><div class="playing" style="--c:var(--you)"><dt>You</dt><dd id="sYou">–</dd></div><div style="--c:var(--asked)"><dt id="lAsked">Heist right</dt><dd id="sAsked">–</dd></div><div style="--c:var(--random)"><dt id="lRandom">Random right</dt><dd id="sRandom">–</dd></div></dl>
- </header>
- <main>
-  <section aria-label="The wall of doors">
-   <p class="wallhead"><b>Each door is one thing a person tried in the app,</b> like Maple editing the page Comet. An open door means the app lets them. A bolted door means it refuses. <span class="watching">The wall shows what the AI believes so far. Click a door to watch what really happened.</span></p>
-   <div class="stage"><div class="wall" id="wall" role="group" aria-label="120 doors: 10 people, 6 pages, editing or moving. Use the arrow keys to move between doors."></div></div>
-   <ul class="key watching">
-    <li><i class="door" style="--a:80;--g:1"><i class="hole"><i class="leaf"></i></i></i>It thinks they get in</li>
-    <li><i class="door" style="--b:1"><i class="hole"><i class="leaf"></i><i class="bolt"></i></i></i>It thinks they're refused</li>
-    <li><i class="door seen none"><i class="hole"><i class="leaf"></i></i></i>It has watched this one</li>
-    <li>Wider open, or a brighter bolt, means surer</li>
-   </ul>
-   <ul class="key playing">
-    <li><i class="door" style="--a:80;--g:1"><i class="hole"><i class="leaf"></i></i></i>They got in</li>
-    <li><i class="door" style="--b:1"><i class="hole"><i class="leaf"></i><i class="bolt"></i></i></i>They were refused</li>
-    <li><i class="door sealed"><i class="hole"><i class="leaf"></i></i></i>Kept back for the AI's exam</li>
-   </ul>
-  </section>
-  <section aria-label="What is happening">
-   <div class="mind" aria-live="polite"><p class="now" id="now"></p><p class="big" id="big"></p><p class="why" id="why"></p></div>
-   <div id="results" class="playing" hidden><ul class="results"><li style="--c:var(--you)">You<i><b></b></i><span></span></li><li style="--c:var(--asked)">Heist<i><b></b></i><span></span></li><li style="--c:var(--random)">Random<i><b></b></i><span></span></li></ul><p class="spent" id="spent"></p></div>
-   <div id="tape"><div class="screen idle" id="screen"><img id="img" alt="" hidden><p id="wait">Waiting for this recording</p></div>
-   <p class="did" id="did"></p></div>
-  </section>
-  <div class="half watching">
-  <section>
-   <h2>Choosing against luck</h2>
-   <p class="sub">How many of 48 unseen situations each one predicts exactly, with the reason.</p>
-   <div class="legend"><span><i style="background:var(--asked)"></i>Heist chooses</span><span><i style="background:var(--random)"></i>Random picks</span></div>
-   <svg id="race" viewBox="0 0 640 300" role="img" aria-label="Accuracy after each extra recording. The table below has the numbers."></svg>
-   <p class="did" id="luck"></p>
-   <details><summary>Show the numbers</summary><table id="numbers"></table></details>
-  </section>
-  <section>
-   <h2>The rules it has written so far</h2>
-   <p class="sub" id="unseen"></p>
-   <ul class="rules" id="rules" tabindex="0" aria-label="Rules so far"></ul>
-   <details><summary>Read its thinking for this step</summary><p class="thought" id="thought"></p></details>
-  </section>
-  <section id="averages" hidden>
-   <h2>Round 2: average of the 5 runs</h2>
-   <p class="sub">Pass or fail is decided at 5 extra recordings. That was fixed before any run.</p>
-   <svg id="mean" viewBox="0 0 640 300" role="img" aria-label="Average accuracy after each extra recording"></svg>
-   <details><summary>Show the numbers</summary><table id="meanNumbers"></table></details>
-  </section>
-  <section id="lesson" hidden>
-   <h2>Round 1 failed, and here's what changed</h2>
-   <p class="sub" id="oldline"></p>
-   <svg id="old" viewBox="0 0 640 300" role="img" aria-label="Round 1: average accuracy after each extra recording"></svg>
-   <p>The first version chose its next recording without seeing any screenshots. So it never noticed that the app spells out a page's locks to people who are let in, and it never once asked to watch the administrator.</p>
-   <p>In round 2 it sees the recordings, compares several options, and plans the picks it has left. Everything else stayed the same, and the hidden rules were drawn again from scratch.</p>
-   <details><summary>Show the numbers</summary><table id="oldNumbers"></table></details>
-  </section>
-  </div>
- </main>
- <section class="about"><h2>How it works</h2>
-  <ol class="steps">
-   <li><b>Record</b>A script tries 120 situations in the real app and saves a screenshot of every step.</li>
-   <li><b>Learn</b>Claude sees only recordings. It writes the rules it can work out, and how sure it is of each.</li>
-   <li><b>Ask</b>It names its biggest doubt and picks the recording that would settle it.</li>
-   <li><b>Score</b>Plain code checks its rules on 48 situations it never saw, against what the app really did.</li>
-  </ol></section>
- <section class="about"><h2>What you're looking at</h2>
-  <p>The app is our own private copy of MediaWiki, the software behind Wikipedia, with settings we drew at random. It isn't Wikipedia itself. Every screenshot is from a real run in that copy.</p>
-  <p>Both sides start from the same 3 recordings and get 5 more, one at a time. One side gets random ones and the other gets the ones the AI asks for. This page plays back saved runs. It doesn't run the AI while you watch.</p>
-  <p>The game is for fun and isn't part of the test. It checks only whether someone gets in, not why. It uses the rules Heist had really written after 5 extra recordings, and leaves out the administrator and the blocked user because they're too easy.</p></section>
-</div>
-<div class="bar"><div class="watching">
- <button id="play">Play</button><button id="prev" aria-label="Previous recording">Back</button><button id="next" aria-label="Next recording">Next</button>
- <input type="range" id="seek" min="0" value="0" aria-label="Position in the run"><span class="count" id="count"></span>
- <select id="speed" aria-label="Speed"><option value="1">1x speed</option><option value="2">2x speed</option><option value="4">4x speed</option></select>
- <select id="run" aria-label="Which run"></select>
-</div><div class="playing"><p id="say" aria-live="polite"></p><button class="go" id="yes" hidden></button><button class="go" id="no" hidden></button></div></div>
-<div id="tip" hidden></div>
+<body>
+<nav><button id="home">Heist</button><a class="by" href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">by Nivetha</a><a href="#result" id="skip">Skip to the result</a></nav>
+<main id="main">
+ <div class="copy" aria-live="polite"><p class="step" id="step"></p><h1 id="head">Loading…</h1><div id="body"></div><div class="acts" id="acts"></div></div>
+ <div id="stage"></div>
+</main>
+<dialog id="dlg" aria-label="Screenshot"><button id="dlgX">Close</button><img id="dlgI" alt=""></dialog>
 <script>
-const HUES = ["#ff5a2b", "#b56bff", "#3fc8ee", "#16b89a", "#ffb400", "#ff5fa8"];  // Volcano, Comet, Glacier, Harbour, Lantern, Orchid
-const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
-const h = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
-const WHY = { login: "they must log in", no_move_right: "they aren't allowed to move pages", protected: "the page is protected", blocked: "they are blocked" };
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches, canHover = matchMedia("(hover:hover)").matches;
-let D, run, frames, at = 0, timer = null, doors = [], byDoor = {}, G = null, tok = 0, now = null;
-
-const says = ([why, sure]) => why === null ? "No idea yet." : (why.length ? `Refused: ${why.map((w) => WHY[w]).join(", and ")}.` : "Allowed.") + ` ${Math.round(sure * 100)}% sure.`;
-const stateAt = (k) => k < 0 ? null : k === 0 ? run.first : run.asked[k - 1];
-
-function makeFrames() {
-  const f = [];
-  run.start.forEach((rec, n) => D.recordings[rec].shots.forEach((_, shot) => f.push({ k: 0, phase: "watch", rec, shot, n, ms: 1100 })));
-  f.push({ k: 0, phase: "learn", rec: run.start[2], shot: -1, ms: 4200 });
-  run.asked.forEach((s, i) => {
-    const shots = D.recordings[s.recording].shots;
-    f.push({ k: i + 1, phase: "ask", rec: s.recording, shot: 0, ms: 5200 });
-    shots.forEach((_, shot) => f.push({ k: i + 1, phase: "watch", rec: s.recording, shot, ms: shot === shots.length - 1 ? 2600 : 1700 }));
-    f.push({ k: i + 1, phase: "learn", rec: s.recording, shot: -1, ms: 3400 });
-  });
-  return f;
+const $ = (id) => document.getElementById(id), stage = $("stage");
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter((x) => x != null)); return e; };
+const p = (t) => el("p", {}, t);
+const COLOUR = ["#ff5230", "#a98bff", "#7fd0ff", "#1fcf9a", "#ffbf1a", "#ff86c3"];  // one per page of the wiki: volcano, comet, glacier, harbour, lantern, orchid
+const WHY = { login: "you have to be logged in", no_move_right: "this account can't rename pages", protected: "the page is locked", blocked: "this account is blocked" };
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches, GUESSES = 3;
+let D, run, turn = 0, quiz = [], score = [0, 0];
+const wait = (ms) => new Promise((r) => setTimeout(r, still ? 50 : ms));
+const rec = (id) => D.recordings[id], page = (r) => D.pages[r.col >> 1], verb = (r) => r.col % 2 ? "rename" : "edit";
+const who = (r) => r.row ? D.people[r.row].name : "someone not logged in", detail = (r) => D.people[r.row].detail;
+const Cap = (s) => s[0].toUpperCase() + s.slice(1), task = (r) => `${verb(r)} ${page(r)}`, reasons = (r) => r.result.map((w) => WHY[w]).join(", and ");
+function about(r) {
+  if (!r.row) return "Nobody is logged in.";
+  const m = detail(r).match(/^(new today|(\d+) days old), (\d+) edits$/);
+  return m ? `${who(r)}'s account is ${m[2] ? m[2] + " days old" : "brand new"} and has made ${m[3]} edits.` : `${who(r)} is ${{ administrator: "an administrator", "trusted editor": "a trusted editor", "blocked user": "a blocked user" }[detail(r)]}.`;
 }
+function scene(colour, step, head, body = [], quote = false) {
+  turn++; document.body.style.setProperty("--bg", colour); $("main").className = ""; stage.replaceChildren(); $("step").textContent = step; $("step").hidden = !step;
+  $("head").textContent = head; $("head").className = quote ? "quote" : ""; $("body").replaceChildren(...body); $("acts").replaceChildren(); scrollTo(0, 0); return turn;
+}
+const text = (head, ...body) => { $("head").textContent = head; $("head").className = ""; $("body").replaceChildren(...body.filter(Boolean)); };
+const acts = (...list) => $("acts").replaceChildren(...list.map(([t, f, alt]) => el("button", { textContent: t, onclick: f, className: alt ? "alt" : "" })));
+function zoom(s) { $("dlgI").src = s.src; $("dlgI").alt = "Screenshot: " + s.did; $("dlg").showModal(); }
 
-function tip(node, text) {
-  const show = (x, y) => { const t = $("tip"); t.textContent = text(); t.hidden = false; const b = t.getBoundingClientRect();
-    t.style.left = Math.max(8, Math.min(x + 14, innerWidth - b.width - 8)) + "px"; t.style.top = (y + b.height + 24 > innerHeight ? y - b.height - 12 : y + 16) + "px"; };
-  node.addEventListener("pointermove", (e) => show(e.clientX, e.clientY));
-  node.addEventListener("focus", () => { const b = node.getBoundingClientRect(); show(b.right, b.top); });
-  for (const e of ["pointerleave", "blur"]) node.addEventListener(e, () => { $("tip").hidden = true; });
-}
-
-// ---- the wall ----
-function buildWall() {
-  const w = $("wall"); w.replaceChildren();
-  D.pages.forEach((p, i) => { const e = h("span", p, "pg"); e.style.gridColumn = `${i * 2 + 2}/span 2`; e.style.setProperty("--pc", HUES[i]); w.append(e);
-    D.actions.forEach((a, j) => { const s = h("span", a, "ac"); s.style.gridColumn = i * 2 + j + 2; w.append(s); }); });
-  doors = D.people.map((p, r) => {
-    const who = h("span", p.name, "who"); if (p.detail) who.append(h("small", p.detail)); who.style.gridRow = r + 3; w.append(who);
-    return Array.from({ length: 12 }, (_, c) => {
-      const b = h("button", null, "door"), hole = h("i", null, "hole"); hole.append(h("i", null, "leaf"), h("i", null, "bolt")); b.append(hole);
-      b.style.gridRow = r + 3; b.style.gridColumn = c + 2; b.style.setProperty("--pc", HUES[c >> 1]); b.tabIndex = r || c ? -1 : 0; b.type = "button";
-      b.onclick = () => clickDoor(r, c); tip(b, () => b.getAttribute("aria-label"));
-      b.addEventListener("focus", () => { doors.flat().forEach((x) => { x.tabIndex = -1; }); b.tabIndex = 0; if (G) torch(b); });
-      b.addEventListener("keydown", (e) => { const m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]; if (!m) return; e.preventDefault(); doors[r + m[0]]?.[c + m[1]]?.focus(); });
-      w.append(b); return b;
-    });
-  });
-}
-// d: [reasons or null, how sure]
-function setDoor(r, c, d, cls = "", label = says(d)) {
-  const b = doors[r][c], open = d[0] && !d[0].length, shut = d[0] && d[0].length > 0;
-  b.className = `door${c % 2 ? "" : " first"}${d[0] === null ? " none" : ""} ${cls}`;
-  b.style.setProperty("--a", open ? 18 + 64 * d[1] : 0); b.style.setProperty("--g", open ? .35 + .65 * d[1] : 0);
-  b.style.setProperty("--b", shut ? 1 : 0); b.style.setProperty("--bo", shut ? .3 + .7 * d[1] : 1);
-  b.setAttribute("aria-label", `${D.people[r].name}, ${D.actions[c % 2]} ${D.pages[c >> 1]}. ${label}`);
-}
-function lean(x, y) {
-  const w = $("wall"), W = w.offsetWidth, H = w.offsetHeight;
-  w.style.setProperty("--tx", x + "px"); w.style.setProperty("--ty", y + "px");
-  if (!still) { w.style.setProperty("--ry", ((x / W - .5) * 13).toFixed(2) + "deg"); w.style.setProperty("--rx", ((.5 - y / H) * 9).toFixed(2) + "deg"); }
-}
-const torch = (b) => { $("wall").classList.remove("live");
-  if (G && G.phase !== "pick") { const y = b.getBoundingClientRect(); if (y.top < 60 || y.bottom > innerHeight - 130) b.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); }  // keep the door in view on a phone
-  lean(b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2); };
-$("wall").addEventListener("pointermove", (e) => {
-  if (!G || G.phase !== "pick" || e.pointerType === "touch") return;
-  const s = $("wall").parentElement.getBoundingClientRect(); $("wall").classList.add("live"); lean(e.clientX - s.left, e.clientY - s.top);
-});
-
-function drawPlan(state, before, watched, target) {
-  for (let r = 0; r < 10; r++) for (let c = 0; c < 12; c++) {
-    const d = state ? state.doors[r][c] : [null, 0], was = before && before.doors[r][c];
-    setDoor(r, c, d, [was && JSON.stringify(was[0]) !== JSON.stringify(d[0]) && "changed", watched.has(r + "," + c) && "seen", target && target.row === r && target.col === c && "target"].filter(Boolean).join(" "));
-  }
-  for (let r = 0; r < 10; r++) for (let c = 0; c < 12; c++) byDoor[r + "," + c] ? doors[r][c].removeAttribute("aria-disabled") : doors[r][c].setAttribute("aria-disabled", "true");
-  if (target) torch(doors[target.row][target.col]);
+// ---- a real recording, one screenshot per step ----
+function film(id) {
+  const r = rec(id), pic = el("div", { className: "pic" }), frame = el("button", { className: "frame", title: "Enlarge" }, pic), ticks = el("div", { className: "ticks" }), cap = el("span"), box = el("figure", { className: "film" }, frame, el("figcaption", {}, ticks, cap));
+  let now = 0;
+  const show = (i, mark) => {
+    now = i; const s = r.shots[i], m = mark && s.mark; pic.replaceChildren(el("img", { src: s.src, alt: "Screenshot: " + s.did }), ...(m ? [el("i", { className: "mark", style: `left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%` })] : []));
+    cap.textContent = s.did; [...ticks.children].forEach((b, n) => b.classList.toggle("on", n === i));
+  };
+  r.shots.forEach((s, i) => ticks.append(el("button", { textContent: i + 1, ariaLabel: `Step ${i + 1}`, onclick: () => show(i, true) })));
+  frame.onclick = () => zoom(r.shots[now]); stage.replaceChildren(box);
+  return { show, async play(my) {
+    for (let i = 0; i < r.shots.length; i++) { show(i); await wait(i < r.shots.length - 1 ? 1500 : 700); if (my !== turn) return false; }
+    const m = r.shots.findIndex((s) => s.mark); if (m >= 0) { show(m, true); await wait(500); }  // end on the screen that names the locks
+    return my === turn;
+  } };
 }
 
-// ---- sound, off until asked for ----
-let audio = null;
-function thud(open) {
-  if (!audio) return;
-  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
-  o.type = open ? "triangle" : "square"; o.frequency.setValueAtTime(open ? 240 : 130, t); o.frequency.exponentialRampToValueAtTime(open ? 520 : 45, t + .16);
-  g.gain.setValueAtTime(open ? .12 : .16, t); g.gain.exponentialRampToValueAtTime(.001, t + (open ? .32 : .2)); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .35);
+// ---- the story ----
+function intro() {
+  run = D.seeds.find((s) => s.counted) || D.seeds[0];
+  const id = run.asked[0].recording, r = D.result, five = D.seeds.filter((s) => s.counted), boss = five.filter((s) => detail(rec(s.asked[0].recording)) === "administrator").length;
+  if (!r.finished) { scene(COLOUR[0], "", "Can an AI work out an app's secret rules by watching?", [p("The runs that count aren't finished yet.")]); acts(["Start", () => clue(0)]); return; }
+  scene(COLOUR[0], "", "The AI asked to watch the administrator.", [
+    p("We gave a wiki secret rules about who can edit or rename each page. An AI saw 3 screen recordings, then chose 5 more to watch."),
+    p(`In ${boss === 5 ? "all" : boss + " of"} 5 runs, its first choice was the administrator, whose screen spells the locks out. It ended up right about ${Math.round(r.curve.asked[5])}% of situations it had never seen. With random recordings it got ${Math.round(r.curve.random[5])}%.`)]);
+  const f = film(id), m = rec(id).shots.findIndex((s) => s.mark); f.show(Math.max(m, 0), true);
+  acts(["Try to beat it", () => clue(0)], ["See the result", result, true]);
 }
-
-// ---- the game: same 3 recordings, 5 picks, then call 10 doors nobody has watched ----
-const PICKS = 5, CALLS = 10, wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const told = (why) => why.length ? `Refused: ${why.map((w) => WHY[w]).join(", and ")}.` : "They got in.";
-const at_ = (id) => D.recordings[id];
-function panel(now, big, why = "") { $("now").textContent = now; $("big").textContent = big; $("why").textContent = why; }
-function bar(text, soft, yes, no) {
-  $("no").classList.remove("plain");
-  $("say").replaceChildren(document.createTextNode(text + " "), h("span", soft || ""));
-  for (const [id, b] of [["yes", yes], ["no", no]]) { $(id).hidden = !b; if (b) { $(id).textContent = b[0]; $(id).onclick = b[1]; } }
+async function clue(n) {
+  const r = rec(run.start[n]), my = scene(COLOUR[r.col >> 1], `Recording ${n + 1} of 3`, `${Cap(who(r))} tries to ${task(r)}.`, [p(about(r)), r.col % 2 ? p("This wiki calls renaming a page “moving” it.") : null].filter(Boolean));
+  if (!await film(run.start[n]).play(my)) return;
+  text(r.result.length ? "Refused." : "It worked.", p(r.result.length ? `The app says ${reasons(r)}. ${about(r)}` : `${about(r)} The app let them ${task(r)}.`));
+  acts(n < 2 ? ["Next recording", () => clue(n + 1)] : ["Now guess", () => { score = [0, 0]; draw(); guess(0); }]);
 }
-function showShot(shot) {
-  $("screen").classList.toggle("idle", !shot); $("img").hidden = !shot; $("wait").hidden = !!shot;
-  if (shot) { if ($("img").getAttribute("src") !== shot.src) $("img").src = shot.src; $("img").alt = "Screenshot: " + shot.did; }
-}
-function gameDoors() {
-  for (let r = 0; r < 10; r++) for (let c = 0; c < 12; c++) {
-    const id = byDoor[r + "," + c], seen = id && G.seen.includes(id), quiz = id && G.quiz.indexOf(id), b = doors[r][c], out = quiz >= 0 && quiz < G.shown;
-    if (seen || out) setDoor(r, c, [at_(id).result, 1], "done " + (seen ? "seen" : G.calls[quiz] === !at_(id).result.length ? "hit" : "miss"), told(at_(id).result));
-    else setDoor(r, c, [null, 0], !id ? "sealed" : G.phase === "call" && quiz === G.calls.length ? "target" : G.held === id ? "target" : "", id ? "Not opened yet." : "Kept back for the AI's exam.");
-    if (G.phase === "pick" && !G.busy && id && !seen && G.picks.length < PICKS) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true");
-  }
-}
-function startGame() {
-  const my = ++tok; clearTimeout(timer); timer = null;
-  G = { phase: "pick", seen: [...run.start], picks: [], quiz: [], calls: [], shown: 0, busy: false, held: null };
-  $("results").hidden = true; $("tape").hidden = false; for (const s of ["sYou", "sAsked", "sRandom"]) $(s).textContent = "–";
-  panel("Your turn", "Can you work out the rules faster than the AI?", "You've both seen the same 3 recordings. Choose 5 more to watch, then predict what happens behind 10 doors that neither of you has opened.");
-  showShot(null); $("wait").textContent = "Open a door to watch its recording"; $("did").textContent = ""; gameDoors(); askPick(); return my;
-}
-function askPick() {
-  const n = PICKS - G.picks.length;
-  if (n) bar(`${n} ${n === 1 ? "door" : "doors"} left to open.`, "Pick the one you're least sure about.");
-  else bar("That's all 5.", "Now predict 10 doors neither of you has watched.", ["Start predicting", startCalls]);
-}
-// While watching: open any door's recording, and set what happened beside what the AI expects.
-async function peek(r, c) {
-  const id = byDoor[r + "," + c]; if (timer) toggle();
-  $("tip").hidden = true; torch(doors[r][c]);
-  if (!id) { tok++; panel("Kept back", "This one is in the AI's exam.", "The AI never sees this recording, so the page doesn't show it either."); showShot(null); $("wait").textContent = "No recording to show"; $("did").textContent = ""; return; }
-  const my = ++tok, rec = at_(id), d = now ? now.doors[r][c] : [null, 0];
-  document.querySelectorAll("#wall .target").forEach((x) => x.classList.remove("target")); doors[r][c].classList.add("target");
-  panel("The recording behind this door", rec.sentence);
-  for (const [i, s] of rec.shots.entries()) { showShot(s); $("did").replaceChildren(h("span", `Step ${i + 1} of ${rec.shots.length}: `), document.createTextNode(s.did)); await wait(i === rec.shots.length - 1 ? 300 : 1100); if (my !== tok) return; }
-  $("why").textContent = `What really happened: ${told(rec.result)} What the AI expects at this point: ${d[0] === null ? "no idea yet." : `${d[0].length ? "refused" : "they get in"}, ${Math.round(d[1] * 100)}% sure.`}`;
-}
-function clickDoor(r, c) {
-  if (!G) return peek(r, c);
-  const id = byDoor[r + "," + c]; if (!G || G.phase !== "pick" || G.busy || !id || G.seen.includes(id) || G.picks.length >= PICKS) return;
-  if (canHover) return openDoor(id);
-  G.held = id; gameDoors(); torch(doors[r][c]); bar(at_(id).sentence, "", ["Open this door", () => openDoor(id)]);  // on a phone, confirm first
-}
-async function openDoor(id) {
-  if (G.busy) return; const my = tok, rec = at_(id), b = doors[rec.row][rec.col];
-  $("tip").hidden = true; G.busy = true; G.held = id; G.picks.push(id); gameDoors(); torch(b); bar("Watching the recording.", "");
-  panel(`Door ${G.picks.length} of ${PICKS}`, rec.sentence);
-  for (const [i, s] of rec.shots.entries()) { showShot(s); $("did").replaceChildren(h("span", `Step ${i + 1} of ${rec.shots.length}: `), document.createTextNode(s.did)); await wait(i === rec.shots.length - 1 ? 500 : 950); if (my !== tok) return; }
-  G.seen.push(id); G.busy = false; G.held = null; gameDoors(); thud(!rec.result.length); $("why").textContent = told(rec.result); askPick();
-}
-function startCalls() {
-  const known = new Set([...G.seen, ...run.asked.slice(0, 5).map((s) => s.recording), ...run.random.slice(0, 5).map((s) => s.recording)]);
-  const left = Object.keys(D.recordings).filter((id) => !known.has(id) && !/administrator|blocked/.test(D.people[at_(id).row].detail));
+function draw() {  // random every time, each on a different page. The administrator and the blocked account are too easy.
+  const left = Object.keys(D.recordings).filter((id) => !run.start.includes(id) && !/administrator|blocked/.test(detail(rec(id)))), used = new Set();
   for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [left[i], left[j]] = [left[j], left[i]]; }
-  G.quiz = left.slice(0, CALLS); G.phase = "call"; $("tape").hidden = true; nextCall();
+  quiz = left.filter((id) => { const c = rec(id).col >> 1; return !used.has(c) && used.add(c); }).slice(0, GUESSES);
 }
-function nextCall() {
-  const n = G.calls.length; if (n === CALLS) return reveal();
-  const rec = at_(G.quiz[n]); gameDoors(); torch(doors[rec.row][rec.col]);
-  panel(`Prediction ${n + 1} of ${CALLS}`, rec.sentence, "Do they get in? You'll see all the answers at the end.");
-  const call = (v) => () => { G.calls.push(v); nextCall(); };
-  bar(`${D.people[rec.row].name}: ${D.actions[rec.col % 2]} ${D.pages[rec.col >> 1]}?`, "", ["Gets in", call(true)], ["Refused", call(false)]);
+const strip = (ids = run.start) => el("div", { className: "seen" }, ...ids.map((id) => { const r = rec(id), m = r.shots.find((x) => x.mark), s = m || r.shots.at(-1); return el("button", { onclick: () => zoom(s), title: "Enlarge" }, el("span", { className: m && m.mark[1] > 40 ? "crop low" : "crop" }, el("img", { src: s.src, alt: "" })), `${Cap(who(r))}, ${task(r)}: ${r.result.length ? "refused" : "worked"}`); }));
+function guess(n) {
+  const r = rec(quiz[n]), my = scene(COLOUR[r.col >> 1], `Guess ${n + 1} of ${GUESSES}`, `Can ${who(r)} ${task(r)}?`, [p(about(r)), p("All you both have to go on are these three recordings.")]);
+  stage.append(strip());
+  const call = (yes) => async () => {
+    $("acts").replaceChildren(); const [why, sure] = run.first.doors[r.row][r.col], ai = why === null ? null : !why.length, really = !r.result.length;
+    const say = (g) => g === null ? "no idea" : g ? "yes" : "no";
+    const calls = el("dl", { className: "calls" }, el("dt", {}, "You"), el("dd", {}, say(yes)), el("dd", {}, ""), el("dt", {}, "AI"), el("dd", {}, say(ai)), el("dt", {}, ai === null ? "" : `${Math.round(sure * 100)}% sure`));
+    $("body").replaceChildren(p(about(r)), calls);
+    if (!await film(quiz[n]).play(my)) return;
+    score[0] += yes === really; score[1] += ai === really;
+    text(really ? "Yes, it worked." : "No, refused.", p(really ? `${Cap(who(r))} can ${task(r)}.` : `The app says ${reasons(r)}.`), calls);
+    calls.children[2].textContent = yes === really ? "Right" : "Wrong"; calls.children[5].textContent = `${ai === really ? "Right" : "Wrong"}${ai === null ? "" : `, ${Math.round(sure * 100)}% sure`}`;
+    acts(n < GUESSES - 1 ? ["Next guess", () => guess(n + 1)] : ["Let the AI choose", half]);
+  };
+  acts(["Yes", call(true)], ["No", call(false), true]);
 }
-async function reveal() {
-  const my = tok, score = [0, 0, 0], maps = [run.asked[4].doors, run.random[4].doors], rows = [...$("results").querySelectorAll("li")];
-  G.phase = "reveal"; $("results").hidden = false; $("spent").textContent = ""; panel("Opening the doors", "Let's see who was right."); bar("Opening the doors.", "");
-  const paint = () => { rows.forEach((li, i) => { li.querySelector("b").style.width = score[i] * 100 / CALLS + "%"; li.querySelector("span").textContent = score[i]; }); ["sYou", "sAsked", "sRandom"].forEach((s, i) => { $(s).textContent = score[i]; }); };
-  paint();
-  for (let n = 0; n < CALLS; n++) {
-    await wait(still ? 60 : 620); if (my !== tok) return;
-    const rec = at_(G.quiz[n]), open = !rec.result.length; G.shown = n + 1; gameDoors(); torch(doors[rec.row][rec.col]); thud(open);
-    if (G.calls[n] === open) score[0]++;
-    maps.forEach((m, i) => { const d = m[rec.row][rec.col][0]; if (d !== null && !d.length === open) score[i + 1]++; }); paint();
-  }
-  const [you, ai] = score; G.phase = "done";
-  panel("Result", you > ai ? `You beat the AI, ${you} to ${ai}.` : you === ai ? `A draw. You both got ${you} of ${CALLS}.` : `The AI beat you, ${ai} to ${you}.`, "Solid white outlines are the ones you got right. Dashed red ones you missed.");
-  const list = (ids) => ids.map((id) => { const r = at_(id); return `${D.people[r.row].name} ${D.actions[r.col % 2]} ${D.pages[r.col >> 1]}`; }).join(", ");
-  $("spent").replaceChildren(h("b", "You opened: "), document.createTextNode(list(G.picks) + "."), h("br"), h("b", "Heist asked for: "), document.createTextNode(list(run.asked.slice(0, 5).map((s) => s.recording)) + "."));
-  bar("Play again?", "You'll get 10 different predictions.", ["Play again", startGame], ["Watch the AI", () => mode(false)]); $("no").classList.add("plain");
+function half() {
+  const [y, a] = score;
+  scene(COLOUR[1], `You ${y}, AI ${a}`, y > a ? "You won. Now it gets to choose." : y === a ? "A draw. Now it gets to choose." : "It won, and now it gets to choose.", [
+    p(`After those three recordings the AI is right about ${run.first.right} of 48 situations it hasn't seen. It guessed all of yours from the same three.`),
+    p("Now it can ask for five more, one at a time. To see if choosing helps, the same AI also gets five random ones.")]);
+  stage.append(strip()); acts(["Show me what it asks for", () => ask(1)], ["Guess again", () => { score = [0, 0]; draw(); guess(0); }, true]);
 }
-function mode(play) {
-  document.body.classList.toggle("play", play); $("mPlay").setAttribute("aria-pressed", play); $("mWatch").setAttribute("aria-pressed", !play);
-  $("lAsked").textContent = play ? "Heist" : "Heist right"; $("lRandom").textContent = play ? "Random" : "Random right"; history.replaceState(null, "", play ? "#play" : location.pathname);
-  if (play) return startGame();
-  tok++; G = null; $("tape").hidden = false; $("wait").textContent = "Waiting for this recording"; render();
+function race(k) {
+  const at = (arm) => k ? run[arm][k - 1].right : run.first.right;
+  return el("div", { className: "race" }, el("b", {}, at("asked")), "of 48 right, with recordings it chose", el("b", { className: "low" }, at("random")), "of 48 right, with random recordings");
 }
-
-function drawLines(svg, asked, random, n) {
-  svg.replaceChildren();
-  const L = 44, R = 500, T = 12, B = 262, x = (k) => L + (R - L) * k / n, y = (v) => B - (B - T) * v / 100;
-  for (const v of [0, 25, 50, 75, 100]) svg.append(el("path", { d: `M${L} ${y(v)}H${R}`, stroke: "var(--line)" }), el("text", { x: L - 8, y: y(v) + 5, "text-anchor": "end", "font-size": 13, class: "dim" }, v + "%"));
-  for (let k = 0; k <= n; k++) svg.append(el("text", { x: x(k), y: B + 19, "text-anchor": "middle", "font-size": 13, class: "dim" }, k));
-  svg.append(el("text", { x: (L + R) / 2, y: B + 37, "text-anchor": "middle", "font-size": 13, class: "dim" }, "Extra recordings watched"));
-  svg.append(el("path", { d: `M${x(5)} ${T}V${B}`, stroke: "var(--soft)", "stroke-dasharray": "3 4" }), el("text", { x: x(5) - 7, y: B - 8, "text-anchor": "end", "font-size": 13, class: "dim" }, "judged here"));
-  const ends = [];
-  for (const [vals, color, name] of [[random, "var(--random)", "Random"], [asked, "var(--asked)", "Heist"]]) {
-    if (!vals.length) continue;
-    svg.append(el("path", { d: vals.map((v, k) => `${k ? "L" : "M"}${x(k)} ${y(v)}`).join(""), fill: "none", stroke: color, "stroke-width": 3, "stroke-linejoin": "round" }));
-    const k = vals.length - 1; svg.append(el("circle", { cx: x(k), cy: y(vals[k]), r: 5, fill: color, stroke: "var(--paper)", "stroke-width": 2 }));
-    ends.push({ y: y(vals[k]), text: `${name} ${Math.round(vals[k])}%` });
-  }
-  // Keep the two end labels apart, in their true order.
-  if (ends.length === 2) { const [a, b] = ends[0].y <= ends[1].y ? ends : [ends[1], ends[0]]; const gap = 18 - (b.y - a.y); if (gap > 0) { a.y -= gap / 2; b.y += gap / 2; } }
-  ends.forEach((e) => svg.append(el("text", { x: R + 12, y: e.y + 5, "font-size": 15, "font-weight": 600 }, e.text)));
-  for (let k = 0; k < asked.length; k++) {
-    const hit = el("rect", { x: x(k) - (R - L) / n / 2, y: T, width: (R - L) / n, height: B - T, fill: "transparent" });
-    tip(hit, () => `After ${k} extra: Heist ${asked[k].toFixed(1)}%, random ${random[k].toFixed(1)}%`); svg.append(hit);
-  }
+async function ask(k) {
+  const s = run.asked[k - 1], r = rec(s.recording), my = scene(COLOUR[r.col >> 1], `Run ${D.seeds.filter((x) => x.counted).indexOf(run) + 1}: the AI's choice ${k} of ${run.asked.length}`, `“${s.ask.biggest_unknown}”`, [p(`So it asks to see ${who(r)} ${task(r)}. ${about(r)}`), race(k - 1)], true);
+  stage.append(strip([...run.start, ...run.asked.slice(0, k - 1).map((x) => x.recording)]));
+  acts(["Show the recording", async () => {
+    $("acts").replaceChildren(); if (!await film(s.recording).play(my)) return;
+    const was = k > 1 ? run.asked[k - 2].right : run.first.right, named = r.shots.some((x) => x.mark);
+    text(named ? "The screen names the locks." : r.result.length ? "Refused." : "It worked.",
+      p(named ? "The box shows who may edit this page and who may rename it. People who get refused only see that it's locked." : r.result.length ? `The app says ${reasons(r)}.` : `${Cap(who(r))} can ${task(r)}.`), race(k),
+      s.right < was ? p(`Its own score fell from ${was}: it read too much into this one.`) : null);
+    acts(k < run.asked.length ? ["Next choice", () => ask(k + 1)] : ["See all 5 runs", result]);
+  }]);
 }
-
-function table(node, asked, random) {
-  const head = h("tr"); ["Extra recordings", "Heist chooses", "Random picks"].forEach((t) => head.append(h("th", t))); node.replaceChildren(head);
-  asked.forEach((v, k) => { const tr = h("tr"); [k, v.toFixed(1) + "%", random[k].toFixed(1) + "%"].forEach((t) => tr.append(h("td", t))); node.append(tr); });
+const S = (tag, a, ...kids) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e; };
+function chart(rows, phone) {  // each run: random picks to its own picks
+  const W = phone ? 360 : 1100, L = phone ? 48 : 70, R = phone ? 14 : 30, x = (v) => L + (v - 50) / 50 * (W - L - R), g = phone ? 46 : 52, H = rows.length * g + 62, f = phone ? 13 : 17;
+  const s = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "runs", role: "img", "aria-label": "Score in each run, random recordings against recordings the AI chose" });
+  s.style.fontSize = f + "px"; [50, 60, 70, 80, 90, 100].forEach((v) => s.append(S("line", { x1: x(v), x2: x(v), y1: 34, y2: H - 26, stroke: "#130a12", "stroke-opacity": .18 }), S("text", { x: x(v), y: H - 6, "text-anchor": v === 100 ? "end" : "middle" }, v + "%")));
+  rows.forEach(([a, b], i) => { const y = 58 + i * g;
+    s.append(S("text", { x: 0, y: y + 6 }, `Run ${i + 1}`), S("line", { x1: x(a), x2: x(b), y1: y, y2: y, stroke: "#130a12", "stroke-width": 4 }), S("circle", { cx: x(a), cy: y, r: phone ? 8 : 11, fill: "#ffbf1a", stroke: "#130a12", "stroke-width": 3 }), S("circle", { cx: x(b), cy: y, r: phone ? 8 : 11, fill: "#130a12" }));
+    if (!i) s.append(S("text", { x: x(a), y: 20, "text-anchor": "middle" }, "Random"), S("text", { x: x(b), y: 20, "text-anchor": "end" }, "AI chose")); });
+  return s;
 }
-
-function render() {
-  tok++; $("wait").textContent = "Waiting for this recording";
-  const f = frames[at], learned = f.phase === "learn", k = learned ? f.k : f.k - 1, state = stateAt(k), rec = D.recordings[f.rec];
-  const past = run.start.slice(0, f.k ? 3 : f.phase === "learn" ? 3 : f.n + 1).concat(run.asked.slice(0, f.phase === "ask" ? Math.max(0, f.k - 1) : f.k).map((s) => s.recording));
-  now = state; drawPlan(state, learned && f.k ? stateAt(f.k - 1) : null, new Set(past.map((r) => D.recordings[r].row + "," + D.recordings[r].col)), learned ? null : rec);
-
-  const step = f.k ? run.asked[f.k - 1] : null;
-  const says3 = {
-    ask: ["Its biggest doubt", step?.ask.biggest_unknown, step?.ask.why],
-    watch: f.k ? ["The recording it asked for", rec.sentence, step.ask.why] : [`Starting recording ${f.n + 1} of 3`, rec.sentence, "Both sides start by watching the same three."],
-    learn: ["It rewrites its rules", f.k ? `Now right on ${state.right} of 48 unseen situations` : `First guess: right on ${state?.right} of 48 unseen situations`,
-      f.k ? `It was ${stateAt(f.k - 1).right} before this recording. Doors that changed are outlined in yellow.` : "Now it starts choosing for itself."],
-  }[f.phase];
-  $("now").textContent = says3[0]; $("big").textContent = says3[1]; $("why").textContent = says3[2] || "";
-
-  const shot = f.phase === "watch" ? rec.shots[f.shot] : learned ? rec.shots.at(-1) : null;
-  showShot(shot);
-  $("did").replaceChildren(...(f.phase === "ask" ? [h("span", "Next up: "), document.createTextNode(rec.sentence)] : [h("span", `Step ${(learned ? rec.shots.length : f.shot + 1)} of ${rec.shots.length}: `), document.createTextNode(shot.did)]));
-
-  const shown = Math.max(k, -1), asked = [run.first, ...run.asked].slice(0, shown + 1).map((s) => s.percent), random = [run.first, ...run.random].slice(0, shown + 1).map((s) => s.percent);
-  drawLines($("race"), asked, random, run.asked.length); table($("numbers"), asked, random);
-  $("sAsked").textContent = asked.length ? Math.round(asked.at(-1)) + "%" : "–"; $("sRandom").textContent = random.length ? Math.round(random.at(-1)) + "%" : "–";
-  $("luck").replaceChildren(...(k > 0 ? [h("span", "Random drew: "), document.createTextNode(D.recordings[run.random[k - 1].recording].sentence)] : []));
-
-  $("rules").replaceChildren(...(state ? [...state.rules].sort((a, b) => b.sure - a.sure).map((r) => {
-    const li = h("li", null), s = h("span", Math.round(r.sure * 100) + "% sure", "sure"), i = h("i"), b = h("b"); b.style.width = r.sure * 100 + "%"; i.append(b); s.append(i); li.append(h("span", r.words), s); return li; }) : [h("li", "None yet. It's still watching.")]));
-  $("unseen").textContent = state?.unseen.length ? `Still hasn't seen: ${state.unseen[0]}` : "Surest first.";
-  $("thought").textContent = (f.phase === "learn" ? state.thinking : step?.ask.thinking) || "No thinking was saved for this step.";
-  $("seek").value = at; $("count").textContent = f.k ? `Recording ${f.k} of ${run.asked.length}` : "Starting out";
-  const next = frames.slice(at + 1).find((n) => n.phase === "watch"); if (next) new Image().src = D.recordings[next.rec].shots[next.shot].src;
+function result() {
+  const r = D.result, o = D.round_1; scene(COLOUR[4], "", ""); $("main").className = "end"; history.replaceState(null, "", "#result");
+  if (!r.finished) { $("head").textContent = "No result yet. The runs that count aren't finished."; acts(["Back to the start", intro]); return; }
+  const five = D.seeds.filter((s) => s.counted), rows = five.map((s) => [s.random[4].percent, s.asked[4].percent]), wins = r.gaps.filter((g) => g > 0).length, gap = r.gaps.reduce((a, b) => a + b) / 5;
+  const boss = five.flatMap((s) => s.asked).filter((s) => detail(rec(s.recording)) === "administrator").length, a = Math.round(r.curve.asked[5]), b = Math.round(r.curve.random[5]);
+  $("head").textContent = r.passed ? "On this app, letting the AI choose worked." : "Letting the AI choose didn't help enough.";
+  const col = (t, ...x) => el("div", {}, el("h2", {}, t), ...x.map((y) => typeof y === "string" ? p(y) : y));
+  const table = el("details", {}, el("summary", {}, "Show the numbers"), el("table", {}, el("tr", {}, el("th", {}, "Run"), el("th", {}, "Random"), el("th", {}, "AI chose")), ...rows.map(([x, y], i) => el("tr", {}, el("td", {}, i + 1), el("td", {}, x + "%"), el("td", {}, y + "%")))));
+  $("body").replaceChildren(p(`Average score on 48 situations it had never seen: ${a}% when it chose its 5 extra recordings, ${b}% when they were random.`), chart(rows, innerWidth < 700), table, p("See what it asked for, step by step:"), el("div", { className: "pick" }, ...five.map((s, i) => el("button", { textContent: `Run ${i + 1}`, onclick: () => { history.replaceState(null, "", "/"); run = s; ask(1); } }))), el("div", { className: "cols" },
+    col("The bar was set first", `Before any run, we said it had to win by 10 points on average and in at least 4 of 5 runs. It won by ${gap.toFixed(0)} points and in ${wins} of 5.`),
+    col("How it won", `${boss} of its 25 choices were the administrator, whose screens name each page's locks. We had told it that some people see more than others, but not who. We worked this out after seeing the results.`),
+    col("It failed the first time", `Version one scored ${Math.round(o.curve.asked[5])}% against ${Math.round(o.curve.random[5])}% for random, and never asked for the administrator. It was choosing without seeing any screenshots. We fixed that, drew new secret rules and ran a fresh test.`),
+    col("What it doesn't show", "This is one app and five runs, and we improved the instructions using this same app's old rules. It might not work elsewhere."),
+    col("What the app is", "Our own copy of MediaWiki, the software behind Wikipedia, with the rules drawn at random by code. Every screenshot here is from it. The page replays saved runs of Claude Opus 5.6."),
+    col("Who made it", el("p", {}, "Built by Nivetha, ", el("a", { href: "https://github.com/Nivetha200111", target: "_blank", rel: "me noopener" }, "GitHub")))));
+  acts(["Play it", () => { history.replaceState(null, "", "/"); run = five[0]; clue(0); }], ["Back to the start", () => { history.replaceState(null, "", "/"); intro(); }, true]);
 }
-
-const go = (n) => { at = Math.max(0, Math.min(frames.length - 1, n)); render(); if (timer) schedule(); };
-function schedule() { clearTimeout(timer); timer = at < frames.length - 1 ? setTimeout(() => go(at + 1), frames[at].ms / $("speed").value) : null; $("play").textContent = timer ? "Pause" : at === frames.length - 1 ? "Replay" : "Play"; }
-function toggle() { if (G) return; if (timer) { clearTimeout(timer); timer = null; $("play").textContent = "Play"; } else { if (at === frames.length - 1) at = 0; render(); schedule(); } }
-function jump(by) { const k = frames[at].k + by; const i = frames.findIndex((f) => f.k === k); go(i < 0 ? (by > 0 ? frames.length - 1 : 0) : i); }
-function pick(i) { run = D.seeds[i]; frames = makeFrames(); $("seek").max = frames.length - 1; go(0); }
-
-function verdict() {
-  const r = D.result, v = $("verdict");
-  if (D.test_data) { v.replaceChildren(h("b", "No result yet. "), document.createTextNode("The real runs haven't happened.")); return; }
-  if (!r.finished) { v.replaceChildren(h("b", "No result yet. "), document.createTextNode(D.seeds.some((s) => s.counted) ? `${r.seeds_done.length} of the 5 runs that count are done.` : "This is a practice run, so it doesn't count.")); return; }
-  const a = Math.round(r.curve.asked[5]), b = Math.round(r.curve.random[5]), wins = r.gaps.filter((g) => g > 0).length;
-  v.replaceChildren(h("b", r.passed ? "Round 2 passed. " : "Round 2 failed too. "), document.createTextNode(`After 5 extra recordings, Heist averaged ${a}% and random averaged ${b}%. Heist was ahead in ${wins} of 5 runs. The bar, set beforehand, was 10 points and 4 of 5 runs.${r.passed ? " Round 1, with an earlier version, failed." : ""}`));
-  $("averages").hidden = false; drawLines($("mean"), r.curve.asked, r.curve.random, r.curve.asked.length - 1); table($("meanNumbers"), r.curve.asked, r.curve.random);
-  const o = D.round_1, w = o.gaps.filter((g) => g > 0).length; $("lesson").hidden = false;
-  $("oldline").textContent = `At 5 extra recordings, Heist averaged ${Math.round(o.curve.asked[5])}% and random averaged ${Math.round(o.curve.random[5])}%. Heist was ahead in ${w} of 5 runs.`;
-  drawLines($("old"), o.curve.asked, o.curve.random, 10); table($("oldNumbers"), o.curve.asked, o.curve.random);
-}
-
 fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
-  D = d; for (const id in d.recordings) byDoor[d.recordings[id].row + "," + d.recordings[id].col] = id;
-  buildWall(); $("test").hidden = !d.test_data;
-  d.seeds.forEach((s, i) => { const o = h("option", s.counted ? `Run ${i + 1}` : "Practice run"); o.value = i; $("run").append(o); });
-  const first = Math.max(0, d.seeds.findIndex((s) => s.counted)); $("run").value = first;
-  verdict(); pick(first);
-  if (location.hash === "#play") mode(true); else { mode(false); if (!still) setTimeout(() => { if (!G && !timer) schedule(); }, 1500); }
-  setTimeout(() => document.body.classList.remove("enter"), 1700);
-}).catch(() => { $("now").textContent = "The runs didn't load"; $("big").textContent = "Refresh the page to try again."; });
-$("play").onclick = toggle; $("prev").onclick = () => jump(-1); $("next").onclick = () => jump(1);
-$("seek").oninput = (e) => go(+e.target.value); $("run").onchange = (e) => pick(+e.target.value); $("speed").onchange = () => { if (timer) schedule(); };
-$("mWatch").onclick = () => { if (G) mode(false); }; $("mPlay").onclick = () => { if (!G) mode(true); };
-$("sound").onclick = () => { if (audio) { audio.close(); audio = null; } else audio = new AudioContext(); $("sound").textContent = audio ? "Sound on" : "Sound off"; $("sound").setAttribute("aria-pressed", !!audio); thud(true); };
-addEventListener("keydown", (e) => { if (G || /INPUT|SELECT|BUTTON|SUMMARY/.test(e.target.tagName)) return; if (e.key === " ") { e.preventDefault(); toggle(); } if (e.key === "ArrowRight") jump(1); if (e.key === "ArrowLeft") jump(-1); });
+  D = d; run = d.seeds.find((s) => s.counted) || d.seeds[0]; $("home").onclick = () => { history.replaceState(null, "", "/"); intro(); }; $("dlgX").onclick = () => $("dlg").close();
+  $("skip").onclick = (e) => { e.preventDefault(); result(); }; $("dlg").onclick = (e) => { if (e.target === $("dlg")) $("dlg").close(); };
+  location.hash === "#result" ? result() : intro();
+}).catch(() => { $("head").textContent = "The page didn't load. Refresh to try again."; });
 </script>
 </body>
 </html>

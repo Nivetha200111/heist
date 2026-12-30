@@ -1,7 +1,9 @@
 # Heist
 
-**Result: it failed.** The recordings Heist asked for gave a lead of 0.8 points over random ones. It needed 10.
-See [RESULT.md](RESULT.md).
+**Round 2 passed, on one app.** After 5 extra recordings, the ones Heist asked for gave a rule map that
+was 98% right, against 83% for random ones, and it was ahead in all 5 runs. See [RESULT2.md](RESULT2.md).
+
+**Round 1 failed.** The first version led by 0.8 points. It needed 10. See [RESULT.md](RESULT.md).
 
 Heist watches recordings of an app, works out the app's hidden rules, and asks
 for the exact recording that would clear up what it is least sure about.
@@ -13,7 +15,8 @@ Right now this repo exists to answer one question:
 > With the same number of recordings, do the ones Heist asks for give a more
 > accurate rule map than random ones?
 
-If the answer is no, the idea stops here.
+The first answer was no. Round 2 tested a better asker once, on new hidden rules ([ROUND2.md](ROUND2.md)).
+Both rounds used the same app, so it is still open whether this works on others.
 
 The plan and the pass rule, both written before any results, are in PLAN.md.
 
@@ -30,6 +33,7 @@ python sealed/dry_run.py <folder>    # check everything without paying for a mod
 python scripts/run.py practice       # needs Claude API access: ant auth login, or ANTHROPIC_API_KEY
 python scripts/run.py counted        # (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
 python scripts/run.py report
+# These run round 2. Set HEIST_ROUND=1 for round 1. The practice seed is round 1 only.
 python scripts/build_site.py         # pack the replay page into dist/
 node dist/server.js                  # http://localhost:4100
 ```

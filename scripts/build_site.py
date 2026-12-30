@@ -16,6 +16,8 @@ import sys
 from pathlib import Path
 
 import agent
+from PIL import Image, ImageChops
+
 from rounds import POOL_FILE, POOL_RECORDINGS, ROOT, ROUND, RUNS, SEALED_DIR
 from rule_map import ACTIONS, PAGES, applies, facts
 from run import EXTRA, JUDGE_AT, report
@@ -34,7 +36,9 @@ def people(pool):
     for lead in leads:
         f = facts({"description": f"{lead} tries to edit the page Volcano."})
         name = "Not logged in" if f["days"] is None else lead.split(",")[0]
-        detail = "" if f["days"] is None else f"{f['person'].replace(' user', '')}, {f['days']}d, {f['edits']} edits"
+        # What matters about this person: their role, or for ordinary people how new and busy they are.
+        age = f"{f['days']} days old" if f["days"] else "new today"
+        detail = "" if f["days"] is None else f"{age}, {f['edits']} edits" if f["person"] == "ordinary user" else f["person"]
         rows.append({"lead": lead, "name": name, "detail": detail})
     return rows
 
@@ -49,6 +53,21 @@ def door(rule_map, sentence):
     if refusals:
         return [sorted({x for r in refusals for x in r["outcome"]}), round(min(r["confidence"] for r in refusals), 2)]
     return [[], round(max(r["confidence"] for r in hits), 2)]
+
+
+def lock_notice(path):
+    """Where a screenshot shows the app's pale yellow notice naming a page's locks: [left, top,
+    width, height] in percent, or None. Looks for whole rows of that yellow, so text can't fool it."""
+    image = Image.open(path).convert("RGB")
+    w, h = image.size
+    r, g, b = ImageChops.difference(image, Image.new("RGB", (w, h), (253, 242, 213))).split()
+    yellow = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v < 4 else 0)
+    rows = [y for y, v in enumerate(yellow.resize((1, h), Image.BOX).tobytes()) if v > 100]
+    if len(rows) < 20:
+        return None
+    top, end = rows[0], rows[-1] + 1
+    cols = [x for x, v in enumerate(yellow.crop((0, top, w, end)).resize((w, 1), Image.BOX).tobytes()) if v > 100]
+    return [round(v, 2) for v in (100 * cols[0] / w, 100 * top / h, 100 * (cols[-1] + 1 - cols[0]) / w, 100 * (end - top) / h)]
 
 
 def step(raw, rows):
@@ -107,7 +126,9 @@ def main():
         for s in rec["steps"]:
             name = f"{rid}-{s['screenshot']}"
             shutil.copyfile(folder / s["screenshot"], out / "shots" / name)
-            shots.append({"did": s["did"], "src": f"shots/{name}"})
+            # The same yellow warns people who aren't logged in, which isn't about locks.
+            mark = None if "not logged in" in by_id[rid]["description"] else lock_notice(folder / s["screenshot"])
+            shots.append({"did": s["did"], "src": f"shots/{name}"} | ({"mark": mark} if mark else {}))
         s = by_id[rid]
         recordings[rid] = {"sentence": s["description"], "row": next(i for i, p in enumerate(rows) if s["description"].startswith(p["lead"] + " tries")),
                            "col": PAGES.index(s["page"]) * 2 + ACTIONS.index(s["action"]), "result": observed[rid], "shots": shots}
