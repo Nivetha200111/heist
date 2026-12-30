@@ -1,6 +1,6 @@
 # WordPress test: plan
 
-**Status: pass rule B chosen and locked on 30 December 2026, before any rules were drawn or anything was paid for. The free part is finished (steps 1 and 2 below). Next is the paid practice test, which needs a yes.**
+**Status: pass rule B chosen and locked on 30 December 2026, before any rules were drawn or anything was paid for. The free part and the practice test are finished (steps 1 to 3 below). Next are the 10 paid tests that count, which need a yes.**
 
 **The question:** Heist beat random recordings on the software behind Wikipedia. Does it also do so on a second app that never explains its rules?
 
@@ -99,3 +99,5 @@ To rerun the simulation: `python scripts/size_wordpress.py 8 .03 120 7`
 - **Then drawn, once:** commit `cd99a7e` holds the rules, answer key and split.
 - **One change after the draw, a crash fix:** Windows briefly locked a finished recording's folder, so the recorder stopped partway. It now tries the rename again. I deleted that partial set and recorded all 80 again. What gets recorded didn't change.
 - **Recorded and checked:** all 80 situations. What the app really did matches the answer key in 80 of 80. No model has seen any of it, and nothing has been spent.
+- **31 December 2026, practice test done. It doesn't count.** It used its own made-up rules. 16 calls, no retries, no badly formed answers, $1.32 in all, or $0.083 a call. After 5 extra recordings, Heist's picks gave 30 of 32 right and random ones 26 of 32. That is one test, so it says little about the real result. Nothing was changed because of it.
+- **Expected cost of the 10 tests that count:** about $13, or $16 if every call costs as much as the dearest one here. $17.68 of the $19 is left, and the code won't start a call with less than $0.80 left, so both fit.
