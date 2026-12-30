@@ -3,198 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heist: the AI asked to watch the administrator</title>
-<meta name="description" content="An AI saw 3 screen recordings of a wiki with secret rules, then chose 5 more. See what it asked for, and try to out-guess it.">
+<title>Heist: an AI that works out the rules nobody wrote down</title>
+<meta name="description" content="Most workplace software has rules nobody wrote down. Heist is an AI that learns them by watching, then asking the right question, and writes the rulebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
-:root{--ink:#130a12;--bg:#ff5230}
-@property --bg{syntax:'<color>';inherits:true;initial-value:#ff5230}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.42 Archivo,"Segoe UI",sans-serif;transition:--bg .6s;min-height:100dvh}
-button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
-:focus-visible{outline:4px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}
-nav{display:flex;justify-content:space-between;align-items:baseline;padding:18px 40px 0;font-weight:600}
-nav .by{margin:0 auto 0 14px}nav button{background:none;border:0;padding:0;font-weight:800;font-stretch:125%;font-size:22px}
-main{display:grid;grid-template-columns:minmax(330px,29fr) 71fr;gap:44px;padding:26px 40px 32px;align-items:start}
-h1{font-size:clamp(38px,4.1vw,66px);line-height:1;font-weight:800;font-stretch:88%;letter-spacing:-.015em;margin:0;text-wrap:balance}
-h1.quote{font-size:clamp(25px,2.25vw,35px);line-height:1.14;font-stretch:100%;letter-spacing:0;font-weight:700}
-.step{margin:0 0 14px;font-weight:600}
-.copy p{margin:18px 0 0;max-width:46ch}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;min-height:58px}
-.acts button{background:var(--ink);color:#fff;border:0;font-weight:700;font-size:20px;padding:15px 26px}.acts button.alt{background:#fff;color:var(--ink)}
-@media(hover:hover){.acts button:hover{background:#fff;color:var(--ink)}.acts button.alt:hover{background:var(--ink);color:#fff}}
-/* the real recording */
-.film{margin:0}.frame{position:relative;overflow:hidden;aspect-ratio:10/7;max-height:calc(100dvh - 150px);background:#f6f6f6;display:block;width:100%;border:0;padding:0;cursor:zoom-in;container-type:size}
-.pic{position:absolute;left:0;top:0;width:100%;aspect-ratio:10/7}.pic img{width:100%;height:100%;display:block}
-.mark{position:absolute;box-shadow:0 0 0 200vmax #130a12b8;outline:4px solid #ffd400;animation:mark .5s both}
-@keyframes mark{from{box-shadow:0 0 0 200vmax #130a1200;outline-color:#ffd40000}}
-.film figcaption{display:flex;gap:14px;align-items:baseline;margin-top:10px;font-weight:600;font-size:17px;min-height:50px}
-.ticks{display:flex;gap:5px;flex:none}.ticks button{border:0;background:#0003;width:30px;height:28px;padding:0;font-size:15px;font-weight:700}.ticks button.on{background:var(--ink);color:#fff}
-/* what you both saw */
-.seen{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.seen button{background:none;border:0;padding:0;text-align:left;font-weight:600;font-size:17px;line-height:1.25}
-.crop{display:block;overflow:hidden;aspect-ratio:1.45;margin-bottom:9px;background:#fff;position:relative}.crop img{position:absolute;width:190%;left:-35%;top:-13%}.crop.low img{top:-69%;width:131%;left:-25%}.seen button:hover .crop{outline:4px solid var(--ink)}
-/* guesses and scores */
-.calls{display:grid;grid-template-columns:auto auto 1fr;gap:4px 18px;margin:22px 0 0;font-size:21px}.calls dt{font-weight:500}.calls dd{margin:0;font-weight:800}
-.race{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:baseline}.race b{font-size:58px;line-height:1.02;font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums}.race b.low{opacity:.62}
-/* result */
-.end{grid-template-columns:1fr;max-width:1180px;margin:0 auto}.end h1{max-width:17ch}
-.runs{width:100%;height:auto;display:block;margin:30px 0 6px;font:600 17px Archivo,sans-serif}
-.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pick button{background:none;border:0;border-bottom:3px solid var(--ink);padding:4px 2px;margin-right:12px;font-weight:700}
-.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 56px;margin-top:18px}.cols h2{font-size:23px;margin:18px 0 0;font-weight:800}.cols p{margin:6px 0 0;max-width:58ch}
-table{border-collapse:collapse;margin-top:10px}td,th{text-align:left;padding:4px 22px 4px 0}summary{cursor:pointer;font-weight:600;margin-top:12px}
-dialog{border:0;padding:0;max-width:min(1100px,96vw);max-height:94dvh;overflow:auto}dialog::backdrop{background:#130a12d9}dialog img{display:block;width:100%;min-width:760px}dialog button{position:sticky;left:0;top:0;border:0;background:var(--ink);color:#fff;font-weight:700;padding:10px 18px;z-index:1}
-@media(max-width:860px){body{font-size:17px}nav{padding:12px 16px 0;font-size:15px}main{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px 16px 100px}.copy p{margin-top:10px}h1{font-size:36px}h1.quote{font-size:22px}.step{margin-bottom:8px;font-size:15px}
- .acts{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 16px;background:var(--bg);z-index:5;flex-wrap:nowrap;min-height:78px}.acts button{flex:1;padding:14px 8px;font-size:18px}
- .frame{max-height:none;aspect-ratio:1.13}.pic{width:122%;left:-21.5%}.film figcaption{font-size:15px;min-height:44px}.seen{gap:8px}.seen button{font-size:14px}.crop{aspect-ratio:1.1}.crop img{width:230%;left:-42%;top:-12%}.crop.low img{width:180%;left:-35%;top:-72%}
- .race{margin-top:12px}.race b{font-size:38px}.calls{margin-top:12px;font-size:18px}.cols{grid-template-columns:1fr}.end{padding-bottom:100px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--ink:#130a12;--red:#ff5230;--yellow:#ffd400}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--red);font:20px/1.45 Archivo,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:4px solid currentColor;outline-offset:4px}
+h1,h2{font-weight:800;font-stretch:86%;letter-spacing:-.018em;line-height:.98;margin:0;text-wrap:balance}
+section{padding:0 clamp(18px,5vw,80px)}
+/* opening */
+.hero{min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.name{display:flex;justify-content:space-between;padding:22px 0;font-weight:600}.name b{font-weight:800;font-stretch:125%;font-size:23px}
+.hero h1{font-size:clamp(46px,min(7.3vw,13.5dvh),134px);max-width:16.5ch;position:relative;z-index:1;margin-top:min(4vh,40px)}
+.hero p{font-size:clamp(21px,2.05vw,31px);line-height:1.28;max-width:33ch;margin:min(28px,3dvh) 0 0;font-weight:500}
+.go{align-self:flex-start;margin:32px 0 48px;background:var(--ink);color:#fff;font-weight:700;font-size:22px;padding:18px 30px;text-decoration:none;position:relative;z-index:2}.go:hover{background:#fff;color:var(--ink)}
+.peek{position:absolute;right:0;bottom:0;width:min(46vw,860px);aspect-ratio:1.62;max-height:47dvh;overflow:hidden;background:#fff}.peek img{position:absolute;width:142%;left:-27%;top:-9%}
+/* the demonstration: scrolling moves it on */
+#demo{padding:0;background:var(--ink);color:#fff;position:relative}
+.stick{position:sticky;top:0;height:100dvh;display:grid;grid-template-columns:min(61%,calc((100dvh - 235px)*1.36)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:22px 34px;padding:26px clamp(18px,3.4vw,56px) 24px}
+.cap{grid-column:1/-1;font-size:clamp(28px,min(3.3vw,6dvh),54px)}.cap h2{font-size:1em;line-height:1.02;max-width:34ch}.cap p{font-size:clamp(18px,1.5vw,23px);margin:12px 0 0;color:#ffcfc4;line-height:1.3}
+.screen{position:relative;overflow:hidden;background:#f6f6f6;align-self:start;width:100%;aspect-ratio:1.36}
+.pic{position:absolute;left:-21.5%;top:0;width:122%;aspect-ratio:10/7}.pic img{display:block;width:100%;height:100%}
+.mark{position:absolute;outline:5px solid var(--yellow);box-shadow:0 0 0 200vmax #130a1280}
+.book{background:#fff;color:var(--ink);padding:22px 24px;align-self:start;max-height:100%;overflow:auto}
+.book h3{margin:0 0 10px;font-size:17px;font-weight:600;display:flex;justify-content:space-between}
+.book ol{list-style:none;margin:0;padding:0}.book li{font-size:clamp(16px,min(1.5vw,2.6dvh),24px);line-height:1.2;font-weight:700;padding:min(10px,1.1dvh) 0;border-top:2px solid var(--ink);min-height:44px}
+.book li.blank{color:#8b7f89;font-weight:500}.book li.guess{font-weight:500}.book li.off{visibility:hidden}
+.book li span{background:linear-gradient(var(--yellow),var(--yellow)) no-repeat 0 0/0 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px 0}
+.book li.new span{background-size:100% 100%;transition:background-size .7s .1s}
+.steps{grid-column:1/-1;display:flex;gap:6px;align-items:center;font-size:16px;font-weight:600}.steps i{height:7px;flex:1;background:#ffffff38}.steps i.on{background:var(--red)}.steps a{margin-left:16px;white-space:nowrap}
+.fly{position:fixed;background:var(--yellow);z-index:9;pointer-events:none}
+/* what happened */
+.result{background:var(--yellow);padding-top:clamp(60px,9vw,130px);padding-bottom:clamp(60px,9vw,130px)}.result h2,.next h2{font-size:clamp(38px,5.6vw,92px);max-width:16ch}
+.nums{display:grid;grid-template-columns:1.32fr 1fr;gap:20px 60px;margin:clamp(34px,5vw,70px) 0 26px;align-items:end}.nums b{display:block;font-weight:800;font-stretch:80%;letter-spacing:-.05em;line-height:.8;font-size:clamp(120px,23vw,390px)}.nums div+div b{font-size:clamp(84px,14vw,236px);opacity:.55}.nums p{margin:22px 0 0;font-size:clamp(20px,1.9vw,29px);line-height:1.22;font-weight:600;max-width:21ch}
+.plain{max-width:62ch;font-size:clamp(19px,1.5vw,23px)}
+.next{background:#1d5cff;color:#fff;padding-top:clamp(60px,9vw,120px);padding-bottom:clamp(60px,9vw,120px)}.next dl{margin:clamp(30px,4vw,56px) 0 34px}.next dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 50px;border-top:3px solid #fff;padding:22px 0}.next dt{font-size:clamp(25px,2.7vw,42px);font-weight:800;font-stretch:88%;line-height:1.05}.next dd{margin:0;font-size:clamp(19px,1.6vw,25px);line-height:1.35}
+.eng{background:#fff;padding-top:54px;padding-bottom:54px}.eng summary{font-size:clamp(25px,2.7vw,42px);font-weight:800;font-stretch:88%;cursor:pointer;line-height:1.1}.eng dl{display:grid;grid-template-columns:210px minmax(0,74ch);gap:14px 34px;margin:30px 0 0;font-size:18px}.eng dt{font-weight:700}.eng dd{margin:0}.eng ul{margin:0;padding-left:19px}.eng table{border-collapse:collapse}.eng td,.eng th{text-align:left;padding:3px 26px 3px 0;font-variant-numeric:tabular-nums}
+footer{background:var(--ink);color:#fff;padding:34px clamp(18px,5vw,80px);font-weight:600;font-size:21px}
+@media(max-width:900px){body{font-size:18px}.hero h1{margin-top:8px}.peek{position:relative;width:calc(100% + 36px);margin:auto -18px 0;aspect-ratio:1.75}.peek img{width:172%;left:-33%;top:-13%}.go{margin:26px 0 34px}
+ .stick{display:flex;flex-direction:column;gap:12px;padding:16px 0 14px}.cap,.steps{padding:0 18px}.cap{min-height:142px;font-size:27px}.cap p{margin-top:7px;font-size:17px}.screen{aspect-ratio:1.5;flex:none}.pic{top:-6%}
+ .book{margin:0 18px;padding:11px 14px;flex:0 1 auto}.book h3{font-size:14px;margin-bottom:5px}.book li{font-size:15px;padding:5px 0;min-height:0;border-top-width:1px;line-height:1.15}.steps{margin-top:auto;font-size:14px}
+ .nums,.next dl div{grid-template-columns:1fr}.nums{gap:34px}.nums b{font-size:47vw}.nums div+div b{font-size:31vw}.eng dl{grid-template-columns:1fr;gap:4px}.eng dd{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><button id="home">Heist</button><a class="by" href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">by Nivetha</a><a href="#result" id="skip">Skip to the result</a></nav>
-<main id="main">
- <div class="copy" aria-live="polite"><p class="step" id="step"></p><h1 id="head">Loading…</h1><div id="body"></div><div class="acts" id="acts"></div></div>
- <div id="stage"></div>
-</main>
-<dialog id="dlg" aria-label="Screenshot"><button id="dlgX">Close</button><img id="dlgI" alt=""></dialog>
+<section class="hero">
+ <div class="name"><b>Heist</b><span>by <a href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">Nivetha</a></span></div>
+ <h1>Most workplace software has rules nobody wrote down.</h1>
+ <p>New people learn them by watching, then asking the right question. Heist is an AI that learns the same way, and writes the rulebook.</p>
+ <a class="go" href="#demo">Watch it learn</a>
+ <div class="peek" id="peek"></div>
+</section>
+<section id="demo" aria-label="How it learns">
+ <div class="stick">
+  <div class="cap" aria-live="polite"><h2 id="head">Loading the recordings…</h2><p id="sub"></p></div>
+  <div class="screen" id="screen"><div class="pic" id="pic"></div></div>
+  <div class="book" id="book"><h3>The rulebook it's writing</h3><ol id="rules"></ol></div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+<section class="result" id="result">
+ <h2>Then we tested it on situations it had never seen.</h2>
+ <div class="nums"><div><b id="a">–</b><p>of answers right when it chose what to watch</p></div><div><b id="b">–</b><p>right when it was shown random recordings instead</p></div></div>
+ <p class="plain">Each question was like: “Can this person rename this page? If not, why not?” It saw the same number of recordings both times. The only difference was that one time it got to ask. Scores are averages of five tests.</p>
+</section>
+<section class="next">
+ <h2>Where this could go</h2>
+ <dl>
+  <div><dt>Old software nobody understands any more</dt><dd>Record people using it, and get the rules back before the last person who knows them leaves.</dd></div>
+  <div><dt>Training new staff</dt><dd>Give them the rules the software really follows, not a manual that went out of date.</dd></div>
+  <div><dt>Catching mistakes</dt><dd>Compare what the software actually lets people do with what the company says they can do.</dd></div>
+ </dl>
+ <p class="plain">These are ideas, not results. So far Heist has worked on one app: a private copy of the software that runs Wikipedia.</p>
+</section>
+<section class="eng"><details id="eng"><summary>For engineers: how it was tested</summary><dl id="spec"></dl></details></section>
+<footer>Heist, built by <a href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">Nivetha</a></footer>
 <script>
-const $ = (id) => document.getElementById(id), stage = $("stage");
-const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter((x) => x != null)); return e; };
-const p = (t) => el("p", {}, t);
-const COLOUR = ["#ff5230", "#a98bff", "#7fd0ff", "#1fcf9a", "#ffbf1a", "#ff86c3"];  // one per page of the wiki: volcano, comet, glacier, harbour, lantern, orchid
-const WHY = { login: "you have to be logged in", no_move_right: "this account can't rename pages", protected: "the page is locked", blocked: "this account is blocked" };
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches, GUESSES = 3;
-let D, run, turn = 0, quiz = [], score = [0, 0];
-const wait = (ms) => new Promise((r) => setTimeout(r, still ? 50 : ms));
-const rec = (id) => D.recordings[id], page = (r) => D.pages[r.col >> 1], verb = (r) => r.col % 2 ? "rename" : "edit";
-const who = (r) => r.row ? D.people[r.row].name : "someone not logged in", detail = (r) => D.people[r.row].detail;
-const Cap = (s) => s[0].toUpperCase() + s.slice(1), task = (r) => `${verb(r)} ${page(r)}`, reasons = (r) => r.result.map((w) => WHY[w]).join(", and ");
-function about(r) {
-  if (!r.row) return "Nobody is logged in.";
-  const m = detail(r).match(/^(new today|(\d+) days old), (\d+) edits$/);
-  return m ? `${who(r)}'s account is ${m[2] ? m[2] + " days old" : "brand new"} and has made ${m[3]} edits.` : `${who(r)} is ${{ administrator: "an administrator", "trusted editor": "a trusted editor", "blocked user": "a blocked user" }[detail(r)]}.`;
+const $ = (id) => document.getElementById(id), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const h = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+// What the page says at each step of run 1. The rules are the AI's own, put in plainer words; sealed/check_page.py checks them against its saved maps.
+const STEPS = [
+  { rec: 0, head: "It starts by watching.", sub: "Hazel edits a page on a small wiki. It works." },
+  { rec: 1, head: "Willow tries to rename a page.", sub: "Refused. The page is locked, but the app doesn't say who has the key." },
+  { rec: 2, head: "Aspen tries. Refused too.", sub: "That's all we give it: three recordings." },
+  { rec: 2, head: "It writes down what it knows, and what it doesn't.", sub: "Four pages are still a mystery. It can ask to see five more recordings." },
+  { rec: 3, head: "So it asks to watch the boss.", sub: "Like a new hire saying “can you show me?” The administrator's screen spells the rule out." },
+  { rec: 4, head: "That worked, so it asks again.", sub: "Same person, next mystery page: Harbour." },
+  { rec: 5, head: "And again.", sub: "Comet turns out to have a different rule." },
+  { rec: 6, head: "One mystery page left.", sub: "Ordinary users can't touch Orchid at all." },
+  { rec: 7, head: "Last question: how new is too new?", sub: "It asks to watch someone who joined 5 days ago. Refused. So 5 days is still too new." },
+];
+const RULES = [
+  { at: 3, text: "Blocked people can't change anything." },
+  { at: 3, text: "You have to log in to rename a page." },
+  { at: 3, text: "Only administrators can change Glacier." },
+  { at: 4, page: "Volcano", text: "Only administrators can rename Volcano." },
+  { at: 5, page: "Harbour", text: "Anyone can edit Harbour, but new accounts can't rename it." },
+  { at: 6, page: "Comet", text: "Only trusted editors and administrators can rename Comet." },
+  { at: 7, page: "Orchid", text: "Only trusted editors and administrators can change Orchid." },
+  { at: 8, guess: "A guess: very new accounts can't rename pages.", text: "At 5 days old, an account is too new to rename pages." },
+];
+let D, films, step = -1, turn = 0;
+const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
+function screen(s, mark) {
+  const img = h("img"); img.src = s.src; img.alt = "Screenshot: " + s.did; $("pic").replaceChildren(img);
+  if (mark && s.mark) { const m = h("i", null, "mark"); [m.style.left, m.style.top, m.style.width, m.style.height] = s.mark.map((v) => v + "%"); $("pic").append(m); return m; }
 }
-function scene(colour, step, head, body = [], quote = false) {
-  turn++; document.body.style.setProperty("--bg", colour); $("main").className = ""; stage.replaceChildren(); $("step").textContent = step; $("step").hidden = !step;
-  $("head").textContent = head; $("head").className = quote ? "quote" : ""; $("body").replaceChildren(...body); $("acts").replaceChildren(); scrollTo(0, 0); return turn;
+function book(n, fresh) {
+  RULES.forEach((r, i) => {
+    const li = $("rules").children[i], done = n >= r.at, words = done ? r.text : r.page ? `${r.page}: no idea yet` : r.guess || r.text;
+    li.className = n < 3 ? "off" : done ? "" : r.page ? "blank" : "guess"; if (li.textContent !== words) li.firstChild.textContent = words;
+    if (fresh && done && r.at === n) { li.classList.add("new"); if (n > 3 && $("book").scrollHeight > $("book").clientHeight) $("book").scrollTop = li.offsetTop - $("book").offsetTop - 60; }
+  });
 }
-const text = (head, ...body) => { $("head").textContent = head; $("head").className = ""; $("body").replaceChildren(...body.filter(Boolean)); };
-const acts = (...list) => $("acts").replaceChildren(...list.map(([t, f, alt]) => el("button", { textContent: t, onclick: f, className: alt ? "alt" : "" })));
-function zoom(s) { $("dlgI").src = s.src; $("dlgI").alt = "Screenshot: " + s.did; $("dlg").showModal(); }
-
-// ---- a real recording, one screenshot per step ----
-function film(id) {
-  const r = rec(id), pic = el("div", { className: "pic" }), frame = el("button", { className: "frame", title: "Enlarge" }, pic), ticks = el("div", { className: "ticks" }), cap = el("span"), box = el("figure", { className: "film" }, frame, el("figcaption", {}, ticks, cap));
-  let now = 0;
-  const show = (i, mark) => {
-    now = i; const s = r.shots[i], m = mark && s.mark; pic.replaceChildren(el("img", { src: s.src, alt: "Screenshot: " + s.did }), ...(m ? [el("i", { className: "mark", style: `left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%` })] : []));
-    cap.textContent = s.did; [...ticks.children].forEach((b, n) => b.classList.toggle("on", n === i));
-  };
-  r.shots.forEach((s, i) => ticks.append(el("button", { textContent: i + 1, ariaLabel: `Step ${i + 1}`, onclick: () => show(i, true) })));
-  frame.onclick = () => zoom(r.shots[now]); stage.replaceChildren(box);
-  return { show, async play(my) {
-    for (let i = 0; i < r.shots.length; i++) { show(i); await wait(i < r.shots.length - 1 ? 1500 : 700); if (my !== turn) return false; }
-    const m = r.shots.findIndex((s) => s.mark); if (m >= 0) { show(m, true); await wait(500); }  // end on the screen that names the locks
-    return my === turn;
-  } };
+async function fly(from, li) {  // the notice on the screen becomes the rule in the book
+  if (still || !from) return; const a = from.getBoundingClientRect(), b = li.getBoundingClientRect(), f = h("div", null, "fly"); document.body.append(f);
+  const box = (r) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+  await f.animate([{ ...box(a), opacity: .75 }, { ...box(b), opacity: .9 }], { duration: 650, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }).finished; f.remove();
 }
-
-// ---- the story ----
-function intro() {
-  run = D.seeds.find((s) => s.counted) || D.seeds[0];
-  const id = run.asked[0].recording, r = D.result, five = D.seeds.filter((s) => s.counted), boss = five.filter((s) => detail(rec(s.asked[0].recording)) === "administrator").length;
-  if (!r.finished) { scene(COLOUR[0], "", "Can an AI work out an app's secret rules by watching?", [p("The runs that count aren't finished yet.")]); acts(["Start", () => clue(0)]); return; }
-  scene(COLOUR[0], "", "The AI asked to watch the administrator.", [
-    p("We gave a wiki secret rules about who can edit or rename each page. An AI saw 3 screen recordings, then chose 5 more to watch."),
-    p(`In ${boss === 5 ? "all" : boss + " of"} 5 runs, its first choice was the administrator, whose screen spells the locks out. It ended up right about ${Math.round(r.curve.asked[5])}% of situations it had never seen. With random recordings it got ${Math.round(r.curve.random[5])}%.`)]);
-  const f = film(id), m = rec(id).shots.findIndex((s) => s.mark); f.show(Math.max(m, 0), true);
-  acts(["Try to beat it", () => clue(0)], ["See the result", result, true]);
+async function go(n) {
+  if (n === step) return; const forward = n === step + 1; step = n; const my = ++turn, s = STEPS[n], shots = films[s.rec].shots, m = shots.findIndex((x) => x.mark), last = m >= 0 ? m : shots.length - 1;
+  document.querySelectorAll(".fly").forEach((f) => f.remove());
+  $("head").textContent = s.head; $("sub").textContent = s.sub; [...$("steps").querySelectorAll("i")].forEach((t, i) => t.classList.toggle("on", i <= n));
+  book(forward && n > 3 ? n - 1 : n, forward && n === 3);
+  if (n !== 3 && forward) for (let i = 0; i < last; i++) { screen(shots[i]); await wait(650); if (my !== turn) return; }
+  const mark = screen(shots[last], true); if (!forward || n <= 3) return;
+  await wait(mark ? 900 : 700); if (my !== turn) return;
+  await fly(mark, $("rules").children[RULES.findIndex((r) => r.at === n)]); if (my === turn) book(n, true);
 }
-async function clue(n) {
-  const r = rec(run.start[n]), my = scene(COLOUR[r.col >> 1], `Recording ${n + 1} of 3`, `${Cap(who(r))} tries to ${task(r)}.`, [p(about(r)), r.col % 2 ? p("This wiki calls renaming a page “moving” it.") : null].filter(Boolean));
-  if (!await film(run.start[n]).play(my)) return;
-  text(r.result.length ? "Refused." : "It worked.", p(r.result.length ? `The app says ${reasons(r)}. ${about(r)}` : `${about(r)} The app let them ${task(r)}.`));
-  acts(n < 2 ? ["Next recording", () => clue(n + 1)] : ["Now guess", () => { score = [0, 0]; draw(); guess(0); }]);
+function follow() {
+  const r = $("demo").getBoundingClientRect(), room = r.height - innerHeight; if (r.top > innerHeight * .6) return;
+  go(Math.max(0, Math.min(STEPS.length - 1, Math.floor(-r.top / room * STEPS.length))));
 }
-function draw() {  // random every time, each on a different page. The administrator and the blocked account are too easy.
-  const left = Object.keys(D.recordings).filter((id) => !run.start.includes(id) && !/administrator|blocked/.test(detail(rec(id)))), used = new Set();
-  for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [left[i], left[j]] = [left[j], left[i]]; }
-  quiz = left.filter((id) => { const c = rec(id).col >> 1; return !used.has(c) && used.add(c); }).slice(0, GUESSES);
-}
-const strip = (ids = run.start) => el("div", { className: "seen" }, ...ids.map((id) => { const r = rec(id), m = r.shots.find((x) => x.mark), s = m || r.shots.at(-1); return el("button", { onclick: () => zoom(s), title: "Enlarge" }, el("span", { className: m && m.mark[1] > 40 ? "crop low" : "crop" }, el("img", { src: s.src, alt: "" })), `${Cap(who(r))}, ${task(r)}: ${r.result.length ? "refused" : "worked"}`); }));
-function guess(n) {
-  const r = rec(quiz[n]), my = scene(COLOUR[r.col >> 1], `Guess ${n + 1} of ${GUESSES}`, `Can ${who(r)} ${task(r)}?`, [p(about(r)), p("All you both have to go on are these three recordings.")]);
-  stage.append(strip());
-  const call = (yes) => async () => {
-    $("acts").replaceChildren(); const [why, sure] = run.first.doors[r.row][r.col], ai = why === null ? null : !why.length, really = !r.result.length;
-    const say = (g) => g === null ? "no idea" : g ? "yes" : "no";
-    const calls = el("dl", { className: "calls" }, el("dt", {}, "You"), el("dd", {}, say(yes)), el("dd", {}, ""), el("dt", {}, "AI"), el("dd", {}, say(ai)), el("dt", {}, ai === null ? "" : `${Math.round(sure * 100)}% sure`));
-    $("body").replaceChildren(p(about(r)), calls);
-    if (!await film(quiz[n]).play(my)) return;
-    score[0] += yes === really; score[1] += ai === really;
-    text(really ? "Yes, it worked." : "No, refused.", p(really ? `${Cap(who(r))} can ${task(r)}.` : `The app says ${reasons(r)}.`), calls);
-    calls.children[2].textContent = yes === really ? "Right" : "Wrong"; calls.children[5].textContent = `${ai === really ? "Right" : "Wrong"}${ai === null ? "" : `, ${Math.round(sure * 100)}% sure`}`;
-    acts(n < GUESSES - 1 ? ["Next guess", () => guess(n + 1)] : ["Let the AI choose", half]);
-  };
-  acts(["Yes", call(true)], ["No", call(false), true]);
-}
-function half() {
-  const [y, a] = score;
-  scene(COLOUR[1], `You ${y}, AI ${a}`, y > a ? "You won. Now it gets to choose." : y === a ? "A draw. Now it gets to choose." : "It won, and now it gets to choose.", [
-    p(`After those three recordings the AI is right about ${run.first.right} of 48 situations it hasn't seen. It guessed all of yours from the same three.`),
-    p("Now it can ask for five more, one at a time. To see if choosing helps, the same AI also gets five random ones.")]);
-  stage.append(strip()); acts(["Show me what it asks for", () => ask(1)], ["Guess again", () => { score = [0, 0]; draw(); guess(0); }, true]);
-}
-function race(k) {
-  const at = (arm) => k ? run[arm][k - 1].right : run.first.right;
-  return el("div", { className: "race" }, el("b", {}, at("asked")), "of 48 right, with recordings it chose", el("b", { className: "low" }, at("random")), "of 48 right, with random recordings");
-}
-async function ask(k) {
-  const s = run.asked[k - 1], r = rec(s.recording), my = scene(COLOUR[r.col >> 1], `Run ${D.seeds.filter((x) => x.counted).indexOf(run) + 1}: the AI's choice ${k} of ${run.asked.length}`, `“${s.ask.biggest_unknown}”`, [p(`So it asks to see ${who(r)} ${task(r)}. ${about(r)}`), race(k - 1)], true);
-  stage.append(strip([...run.start, ...run.asked.slice(0, k - 1).map((x) => x.recording)]));
-  acts(["Show the recording", async () => {
-    $("acts").replaceChildren(); if (!await film(s.recording).play(my)) return;
-    const was = k > 1 ? run.asked[k - 2].right : run.first.right, named = r.shots.some((x) => x.mark);
-    text(named ? "The screen names the locks." : r.result.length ? "Refused." : "It worked.",
-      p(named ? "The box shows who may edit this page and who may rename it. People who get refused only see that it's locked." : r.result.length ? `The app says ${reasons(r)}.` : `${Cap(who(r))} can ${task(r)}.`), race(k),
-      s.right < was ? p(`Its own score fell from ${was}: it read too much into this one.`) : null);
-    acts(k < run.asked.length ? ["Next choice", () => ask(k + 1)] : ["See all 5 runs", result]);
-  }]);
-}
-const S = (tag, a, ...kids) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e; };
-function chart(rows, phone) {  // each run: random picks to its own picks
-  const W = phone ? 360 : 1100, L = phone ? 48 : 70, R = phone ? 14 : 30, x = (v) => L + (v - 50) / 50 * (W - L - R), g = phone ? 46 : 52, H = rows.length * g + 62, f = phone ? 13 : 17;
-  const s = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "runs", role: "img", "aria-label": "Score in each run, random recordings against recordings the AI chose" });
-  s.style.fontSize = f + "px"; [50, 60, 70, 80, 90, 100].forEach((v) => s.append(S("line", { x1: x(v), x2: x(v), y1: 34, y2: H - 26, stroke: "#130a12", "stroke-opacity": .18 }), S("text", { x: x(v), y: H - 6, "text-anchor": v === 100 ? "end" : "middle" }, v + "%")));
-  rows.forEach(([a, b], i) => { const y = 58 + i * g;
-    s.append(S("text", { x: 0, y: y + 6 }, `Run ${i + 1}`), S("line", { x1: x(a), x2: x(b), y1: y, y2: y, stroke: "#130a12", "stroke-width": 4 }), S("circle", { cx: x(a), cy: y, r: phone ? 8 : 11, fill: "#ffbf1a", stroke: "#130a12", "stroke-width": 3 }), S("circle", { cx: x(b), cy: y, r: phone ? 8 : 11, fill: "#130a12" }));
-    if (!i) s.append(S("text", { x: x(a), y: 20, "text-anchor": "middle" }, "Random"), S("text", { x: x(b), y: 20, "text-anchor": "end" }, "AI chose")); });
-  return s;
-}
-function result() {
-  const r = D.result, o = D.round_1; scene(COLOUR[4], "", ""); $("main").className = "end"; history.replaceState(null, "", "#result");
-  if (!r.finished) { $("head").textContent = "No result yet. The runs that count aren't finished."; acts(["Back to the start", intro]); return; }
-  const five = D.seeds.filter((s) => s.counted), rows = five.map((s) => [s.random[4].percent, s.asked[4].percent]), wins = r.gaps.filter((g) => g > 0).length, gap = r.gaps.reduce((a, b) => a + b) / 5;
-  const boss = five.flatMap((s) => s.asked).filter((s) => detail(rec(s.recording)) === "administrator").length, a = Math.round(r.curve.asked[5]), b = Math.round(r.curve.random[5]);
-  $("head").textContent = r.passed ? "On this app, letting the AI choose worked." : "Letting the AI choose didn't help enough.";
-  const col = (t, ...x) => el("div", {}, el("h2", {}, t), ...x.map((y) => typeof y === "string" ? p(y) : y));
-  const table = el("details", {}, el("summary", {}, "Show the numbers"), el("table", {}, el("tr", {}, el("th", {}, "Run"), el("th", {}, "Random"), el("th", {}, "AI chose")), ...rows.map(([x, y], i) => el("tr", {}, el("td", {}, i + 1), el("td", {}, x + "%"), el("td", {}, y + "%")))));
-  $("body").replaceChildren(p(`Average score on 48 situations it had never seen: ${a}% when it chose its 5 extra recordings, ${b}% when they were random.`), chart(rows, innerWidth < 700), table, p("See what it asked for, step by step:"), el("div", { className: "pick" }, ...five.map((s, i) => el("button", { textContent: `Run ${i + 1}`, onclick: () => { history.replaceState(null, "", "/"); run = s; ask(1); } }))), el("div", { className: "cols" },
-    col("The bar was set first", `Before any run, we said it had to win by 10 points on average and in at least 4 of 5 runs. It won by ${gap.toFixed(0)} points and in ${wins} of 5.`),
-    col("How it won", `${boss} of its 25 choices were the administrator, whose screens name each page's locks. We had told it that some people see more than others, but not who. We worked this out after seeing the results.`),
-    col("It failed the first time", `Version one scored ${Math.round(o.curve.asked[5])}% against ${Math.round(o.curve.random[5])}% for random, and never asked for the administrator. It was choosing without seeing any screenshots. We fixed that, drew new secret rules and ran a fresh test.`),
-    col("What it doesn't show", "This is one app and five runs, and we improved the instructions using this same app's old rules. It might not work elsewhere."),
-    col("What the app is", "Our own copy of MediaWiki, the software behind Wikipedia, with the rules drawn at random by code. Every screenshot here is from it. The page replays saved runs of Claude Opus 5.6."),
-    col("Who made it", el("p", {}, "Built by Nivetha, ", el("a", { href: "https://github.com/Nivetha200111", target: "_blank", rel: "me noopener" }, "GitHub")))));
-  acts(["Play it", () => { history.replaceState(null, "", "/"); run = five[0]; clue(0); }], ["Back to the start", () => { history.replaceState(null, "", "/"); intro(); }, true]);
+function spec(run, res, o) {
+  const five = D.seeds.filter((s) => s.counted), admin = five.flatMap((s) => s.asked).filter((s) => D.people[D.recordings[s.recording].row].detail === "administrator").length, wins = res.gaps.filter((g) => g > 0).length;
+  const t = h("table"), row = (tag, ...c) => { const e = h("tr"); c.forEach((x) => e.append(h(tag, x))); t.append(e); }; row("th", "Run", "Random", "Asked"); five.forEach((s, i) => row("td", i + 1, s.random[4].percent + "%", s.asked[4].percent + "%"));
+  const ul = h("ul"); run.asked[4].rules.forEach((r) => ul.append(h("li", `${r.words} (${Math.round(r.sure * 100)}% sure)`)));
+  const add = (k, v) => $("spec").append(h("dt", k), typeof v === "string" ? h("dd", v) : (() => { const d = h("dd"); d.append(v); return d; })());
+  add("Question", "With the same number of recordings, does active selection beat random selection at learning an app's permission rules?");
+  add("Environment", "MediaWiki 1.47 running locally. Page locks and account limits were drawn at random by code. 10 kinds of user, 6 pages, 2 actions: 120 scenarios, each recorded with Playwright as screenshots plus an action log.");
+  add("Split", "72 scenarios in the pool either arm can draw from. 48 held out for scoring, never shown to the model.");
+  add("Arms", "Both start from the same 3 recordings and get 5 more, one at a time. One arm gets random picks. In the other, the model sees the recordings so far and its current rules, and picks the next one. Five runs with different starting sets.");
+  add("Learner", "Claude Opus 5.6 reads the screenshots and returns rules as structured JSON, with a confidence for each. Plain code applies them.");
+  add("Scoring", "Exact match against what the app really did, including every refusal reason. No AI judge. All 55 rule sets were rescored by separate code.");
+  add("Pass rule", `Set before the run: at least 10 points ahead on average, and ahead in at least 4 of 5 runs. Result: ${(res.gaps.reduce((x, y) => x + y) / 5).toFixed(0)} points ahead, and ahead in ${wins} of 5.`);
+  add("By run", t);
+  add("First attempt", `It failed: ${Math.round(o.curve.asked[5])}% against ${Math.round(o.curve.random[5])}%. That version chose without seeing any screenshots. The selection prompt was rewritten, locked, and tested once on newly drawn rules.`);
+  add("Why it won", `${admin} of its 25 picks were the administrator, whose edit and rename forms show a notice naming each page's lock levels. The prompt says some people may reach screens that spell a rule out. It doesn't say who. This explanation came after seeing the results.`);
+  add("Limits", "One app, five runs, and the prompt was tuned on this app's earlier rules. An app that never spells its rules out could give a smaller lead. Some rules, such as “blocked users can't edit”, can come from what the model already knows about wikis. The exact account limits weren't found: run 1 guessed 7 days and 10 edits, and the real settings were 6 and 16. No test account fell in between, so the score doesn't show it.");
+  add("Rules from run 1, word for word", ul);
 }
 fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
-  D = d; run = d.seeds.find((s) => s.counted) || d.seeds[0]; $("home").onclick = () => { history.replaceState(null, "", "/"); intro(); }; $("dlgX").onclick = () => $("dlg").close();
-  $("skip").onclick = (e) => { e.preventDefault(); result(); }; $("dlg").onclick = (e) => { if (e.target === $("dlg")) $("dlg").close(); };
-  location.hash === "#result" ? result() : intro();
-}).catch(() => { $("head").textContent = "The page didn't load. Refresh to try again."; });
+  D = d; const run = d.seeds.find((s) => s.counted) || d.seeds[0], res = d.result; films = [...run.start, ...run.asked.map((s) => s.recording)].map((id) => d.recordings[id]);
+  $("demo").style.height = `${STEPS.length * 80 + 100}vh`; RULES.forEach(() => { const li = h("li"); li.append(h("span")); $("rules").append(li); });
+  STEPS.forEach(() => $("steps").append(h("i"))); const skip = h("a", "Skip to the result"); skip.href = "#result"; $("steps").append(skip);
+  const img = h("img"); img.src = films[1].shots.at(-1).src; img.alt = "A real refusal: “Permission error. You do not have permission to move this page.”"; $("peek").append(img);
+  films.forEach((f) => f.shots.forEach((s) => { new Image().src = s.src; }));
+  $("a").textContent = Math.round(res.curve.asked[5]) + "%"; $("b").textContent = Math.round(res.curve.random[5]) + "%"; spec(run, res, d.round_1);
+  go(0); addEventListener("scroll", follow, { passive: true }); addEventListener("resize", follow); follow();
+}).catch(() => { $("head").textContent = "The recordings didn't load. Refresh to try again."; });
 </script>
 </body>
 </html>
