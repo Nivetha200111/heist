@@ -29,3 +29,56 @@
 {"call": "seed 0 asked 9", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2786, "cache_read": 24994, "output": 3270}, "cost": 0.08442, "seconds": 25.0}
 {"call": "seed 0 ask 10", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 6378, "cache_write": 0, "cache_read": 0, "output": 887}, "cost": 0.04325, "seconds": 9.0}
 {"call": "seed 0 asked 10", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1860, "cache_read": 27780, "output": 3447}, "cost": 0.08389, "seconds": 27.1}
+{"call": "seed 5 start", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 9002, "cache_read": 0, "output": 2465}, "cost": 0.0944, "seconds": 21.2}
+{"call": "seed 1 start", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 7155, "cache_read": 0, "output": 2641}, "cost": 0.08869, "seconds": 21.8}
+{"call": "seed 3 start", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 9005, "cache_read": 0, "output": 2542}, "cost": 0.09596, "seconds": 22.5}
+{"call": "seed 4 start", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 8997, "cache_read": 0, "output": 2864}, "cost": 0.10236, "seconds": 23.8}
+{"call": "seed 2 start", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 8081, "cache_read": 0, "output": 2976}, "cost": 0.10002, "seconds": 24.0}
+{"call": "seed 3 ask 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5265, "cache_write": 0, "cache_read": 0, "output": 157}, "cost": 0.0242, "seconds": 2.2}
+{"call": "seed 1 ask 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5167, "cache_write": 0, "cache_read": 0, "output": 174}, "cost": 0.02415, "seconds": 2.4}
+{"call": "seed 2 ask 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5636, "cache_write": 0, "cache_read": 0, "output": 487}, "cost": 0.03228, "seconds": 5.5}
+{"call": "seed 3 random 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1860, "cache_read": 9005, "output": 2513}, "cost": 0.06145, "seconds": 19.8}
+{"call": "seed 1 random 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2812, "cache_read": 7155, "output": 2621}, "cost": 0.068, "seconds": 20.7}
+{"call": "seed 3 asked 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1876, "cache_read": 9005, "output": 2896}, "cost": 0.06919, "seconds": 22.0}
+{"call": "seed 1 asked 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1886, "cache_read": 7155, "output": 2880}, "cost": 0.06855, "seconds": 24.0}
+{"call": "seed 2 asked 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2810, "cache_read": 8081, "output": 2862}, "cost": 0.073, "seconds": 22.7}
+{"call": "seed 2 random 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2810, "cache_read": 8081, "output": 3585}, "cost": 0.08746, "seconds": 29.5}
+{"call": "seed 3 ask 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5631, "cache_write": 0, "cache_read": 0, "output": 673}, "cost": 0.03598, "seconds": 6.8}
+{"call": "seed 1 ask 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5412, "cache_write": 0, "cache_read": 0, "output": 539}, "cost": 0.03243, "seconds": 5.5}
+{"call": "seed 2 ask 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5526, "cache_write": 0, "cache_read": 0, "output": 850}, "cost": 0.0391, "seconds": 8.7}
+{"call": "seed 3 random 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2810, "cache_read": 10865, "output": 3461}, "cost": 0.08553, "seconds": 27.0}
+{"call": "seed 1 random 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1881, "cache_read": 9967, "output": 3516}, "cost": 0.08181, "seconds": 28.9}
+{"call": "seed 3 asked 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1886, "cache_read": 10881, "output": 2580}, "cost": 0.0633, "seconds": 21.0}
+{"call": "seed 1 asked 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1859, "cache_read": 9041, "output": 3078}, "cost": 0.07276, "seconds": 26.3}
+{"call": "seed 3 ask 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5376, "cache_write": 0, "cache_read": 0, "output": 619}, "cost": 0.03388, "seconds": 6.5}
+{"call": "seed 2 random 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1888, "cache_read": 10891, "output": 3842}, "cost": 0.08855, "seconds": 30.9}
+{"call": "seed 1 ask 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5634, "cache_write": 0, "cache_read": 0, "output": 575}, "cost": 0.03404, "seconds": 5.9}
+{"call": "seed 2 asked 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1886, "cache_read": 10891, "output": 3587}, "cost": 0.08344, "seconds": 28.9}
+{"call": "seed 2 ask 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 6030, "cache_write": 0, "cache_read": 0, "output": 555}, "cost": 0.03522, "seconds": 6.0}
+{"call": "seed 1 random 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1860, "cache_read": 11848, "output": 3237}, "cost": 0.0765, "seconds": 26.0}
+{"call": "seed 3 random 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1880, "cache_read": 13675, "output": 4274}, "cost": 0.09771, "seconds": 34.9}
+{"call": "seed 3 asked 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2810, "cache_read": 12767, "output": 3098}, "cost": 0.07866, "seconds": 25.5}
+{"call": "seed 3 ask 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5471, "cache_write": 0, "cache_read": 0, "output": 152}, "cost": 0.02492, "seconds": 2.3}
+{"call": "seed 1 asked 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1881, "cache_read": 10900, "output": 2968}, "cost": 0.07104, "seconds": 24.0}
+{"call": "seed 2 random 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2806, "cache_read": 12779, "output": 3723}, "cost": 0.09114, "seconds": 31.0}
+{"call": "seed 2 asked 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2786, "cache_read": 12777, "output": 3070}, "cost": 0.07798, "seconds": 24.4}
+{"call": "seed 1 ask 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5431, "cache_write": 0, "cache_read": 0, "output": 823}, "cost": 0.03818, "seconds": 8.3}
+{"call": "seed 2 ask 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5675, "cache_write": 0, "cache_read": 0, "output": 365}, "cost": 0.03, "seconds": 4.5}
+{"call": "seed 1 random 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1888, "cache_read": 13708, "output": 3252}, "cost": 0.07731, "seconds": 26.4}
+{"call": "seed 3 asked 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1888, "cache_read": 15577, "output": 2602}, "cost": 0.06469, "seconds": 20.8}
+{"call": "seed 3 ask 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5478, "cache_write": 0, "cache_read": 0, "output": 811}, "cost": 0.03813, "seconds": 7.7}
+{"call": "seed 3 random 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1888, "cache_read": 15555, "output": 4715}, "cost": 0.10694, "seconds": 37.9}
+{"call": "seed 1 asked 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1888, "cache_read": 12781, "output": 3168}, "cost": 0.07545, "seconds": 24.8}
+{"call": "seed 1 random 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1883, "cache_read": 15596, "output": 3013}, "cost": 0.07289, "seconds": 24.0}
+{"call": "seed 2 asked 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2809, "cache_read": 15563, "output": 3129}, "cost": 0.07983, "seconds": 25.7}
+{"call": "seed 1 ask 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5897, "cache_write": 0, "cache_read": 0, "output": 715}, "cost": 0.03789, "seconds": 6.9}
+{"call": "seed 2 random 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1888, "cache_read": 15585, "output": 4418}, "cost": 0.10101, "seconds": 37.0}
+{"call": "seed 2 ask 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5603, "cache_write": 0, "cache_read": 0, "output": 563}, "cost": 0.03367, "seconds": 5.9}
+{"call": "seed 3 asked 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1884, "cache_read": 17465, "output": 2695}, "cost": 0.06691, "seconds": 21.8}
+{"call": "seed 3 ask 6", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 5307, "cache_write": 0, "cache_read": 0, "output": 611}, "cost": 0.03345, "seconds": 7.1}
+{"call": "seed 1 asked 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 2786, "cache_read": 14669, "output": 2610}, "cost": 0.06916, "seconds": 21.6}
+{"call": "seed 3 random 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1881, "cache_read": 17443, "output": 4039}, "cost": 0.09377, "seconds": 32.9}
+{"call": "seed 1 random 6", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1860, "cache_read": 17479, "output": 3180}, "cost": 0.07649, "seconds": 26.4}
+{"call": "seed 2 random 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1885, "cache_read": 17473, "output": 3530}, "cost": 0.08361, "seconds": 28.5}
+{"call": "seed 2 asked 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1884, "cache_read": 18372, "output": 3228}, "cost": 0.07775, "seconds": 25.6}
+{"call": "seed 3 asked 6", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1881, "cache_read": 19349, "output": 2759}, "cost": 0.06855, "seconds": 22.9}

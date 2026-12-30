@@ -1,0 +1,231 @@
+{
+ "seed": 5,
+ "counted": true,
+ "note": "",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "start": [
+  "S068",
+  "S039",
+  "S091"
+ ],
+ "first": {
+  "map": {
+   "rules": [
+    {
+     "in_words": "Anything not refused by another rule is allowed.",
+     "actions": [],
+     "pages": [],
+     "people": [],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "allowed"
+     ],
+     "confidence": 0.7
+    },
+    {
+     "in_words": "Blocked users cannot edit or move any page.",
+     "actions": [],
+     "pages": [],
+     "people": [
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "blocked"
+     ],
+     "confidence": 0.95
+    },
+    {
+     "in_words": "People who are not logged in must log in to move a page.",
+     "actions": [
+      "move"
+     ],
+     "pages": [],
+     "people": [
+      "not logged in"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "login"
+     ],
+     "confidence": 0.9
+    },
+    {
+     "in_words": "Harbour is protected against people who are not logged in.",
+     "actions": [],
+     "pages": [
+      "Harbour"
+     ],
+     "people": [
+      "not logged in"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "protected"
+     ],
+     "confidence": 0.93
+    },
+    {
+     "in_words": "Harbour is protected against accounts that are too new to be autoconfirmed.",
+     "actions": [],
+     "pages": [
+      "Harbour"
+     ],
+     "people": [
+      "ordinary user",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": 7,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "protected"
+     ],
+     "confidence": 0.6
+    },
+    {
+     "in_words": "Harbour is protected against accounts with too few edits to be autoconfirmed.",
+     "actions": [],
+     "pages": [
+      "Harbour"
+     ],
+     "people": [
+      "ordinary user",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": 10,
+     "outcome": [
+      "protected"
+     ],
+     "confidence": 0.55
+    },
+    {
+     "in_words": "Comet is protected against ordinary users, blocked users and people who are not logged in.",
+     "actions": [],
+     "pages": [
+      "Comet"
+     ],
+     "people": [
+      "not logged in",
+      "ordinary user",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "protected"
+     ],
+     "confidence": 0.7
+    },
+    {
+     "in_words": "Comet is also protected against trusted editors, so only administrators can change it.",
+     "actions": [],
+     "pages": [
+      "Comet"
+     ],
+     "people": [
+      "trusted editor"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "protected"
+     ],
+     "confidence": 0.5
+    },
+    {
+     "in_words": "Accounts that are too new do not have the right to move pages.",
+     "actions": [
+      "move"
+     ],
+     "pages": [],
+     "people": [
+      "ordinary user",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": 7,
+     "edits_at_least": null,
+     "edits_below": null,
+     "outcome": [
+      "no_move_right"
+     ],
+     "confidence": 0.5
+    },
+    {
+     "in_words": "Accounts with too few edits do not have the right to move pages.",
+     "actions": [
+      "move"
+     ],
+     "pages": [],
+     "people": [
+      "ordinary user",
+      "blocked user"
+     ],
+     "days_at_least": null,
+     "days_below": null,
+     "edits_at_least": null,
+     "edits_below": 10,
+     "outcome": [
+      "no_move_right"
+     ],
+     "confidence": 0.5
+    }
+   ],
+   "not_seen_yet": [
+    "Volcano, Glacier, Lantern and Orchid never appear, so their protection is unknown.",
+    "No older ordinary user, trusted editor or administrator tries Comet, so its protection level is unclear.",
+    "The exact account age and edit count needed to become autoconfirmed are not shown.",
+    "No new account tries to move an unprotected page, so who lacks the move right is a guess.",
+    "No one who is not logged in tries to edit or move a page.",
+    "No blocked user tries anything, so it is unclear whether other reasons appear alongside the block.",
+    "No one tries to move Comet, so its move protection may differ from its edit protection.",
+    "No trusted editor with a new account or few edits is shown."
+   ]
+  },
+  "score": {
+   "right": 34,
+   "out_of": 48,
+   "percent": 70.8,
+   "no_answer": 0,
+   "format_problems": []
+  },
+  "learner": {
+   "call": "seed 5 start",
+   "model": "claude-opus-5-6",
+   "stop": "end_turn",
+   "tokens": {
+    "input": 23,
+    "cache_write": 9002,
+    "cache_read": 0,
+    "output": 2465
+   },
+   "cost": 0.0944,
+   "seconds": 21.2,
+   "thinking": "I'm working out the rules from the page list: Harbour is autoconfirmed for both edit and move, while Comet is protected and Rowan, with 5 days and 20 edits, still can't edit it. Since Rowan has no More menu, I'm treating move as unavailable on Comet as well, and I'm still weighing whether Rowan is autoconfirmed at all.\n\nI'm still weighing whether Rowan is autoconfirmed, since the 5-day, 20-edit case doesn't match any threshold I can pin down. I'm also guessing Comet may be admin-only, and I'm not sure whether the move restriction comes from a missing right or from the protection itself.\n\nI'm checking how the permission errors stack for an anonymous move on Harbour, where login and protection would both apply. A blocked user would pick up the block error on top of any protection, and I'm not sure whether an unprotected edit by an anonymous user goes through.\n\nI'm trying to pin down the autoconfirmed cutoff, since Rowan at 5 days and 20 edits doesn't clearly match a threshold I can recall. I'm guessing something like 7 days and 10 edits, which would make Rowan not autoconfirmed, and I'm still not sure whether trusted editors get the move right regardless. I'm leaving the unlisted pages as unprotected and treating Comet's restrictions as applying to everyone except admins, with trusted editors as a lower-confidence exception.\n\n"
+  }
+ },
+ "random": [],
+ "asked": []
+}
