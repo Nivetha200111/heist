@@ -1,6 +1,6 @@
 # WordPress test: plan
 
-**Status: pass rule B chosen and locked on 30 December 2026, before any rules were drawn or anything was paid for.**
+**Status: pass rule B chosen and locked on 30 December 2026, before any rules were drawn or anything was paid for. The free part is finished (steps 1 and 2 below). Next is the paid practice test, which needs a yes.**
 
 **The question:** Heist beat random recordings on the software behind Wikipedia. Does it also do so on a second app that never explains its rules?
 
@@ -90,3 +90,10 @@ To rerun the simulation: `python scripts/size_wordpress.py 8 .03 120 7`
 5. Free: rescore with separate code, write up pass or fail, and update the page.
 
 **Not part of this test:** having Heist build a working copy of the app from its rulebook. That could come later, and could be marked the same way: do the copy and the real app do the same thing?
+
+## 7. Log
+
+- **30 December 2026, locked:** commit `5ae3e23` holds the instructions, rule format, marking, recorder and checks. It was pushed before the real rules were drawn.
+- **Then drawn, once:** commit `cd99a7e` holds the rules, answer key and split.
+- **One change after the draw, a crash fix:** Windows briefly locked a finished recording's folder, so the recorder stopped partway. It now tries the rename again. I deleted that partial set and recorded all 80 again. What gets recorded didn't change.
+- **Recorded and checked:** all 80 situations. What the app really did matches the answer key in 80 of 80. No model has seen any of it, and nothing has been spent.

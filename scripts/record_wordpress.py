@@ -170,7 +170,14 @@ def record(app, browser, s, out, password):
         raise RuntimeError(f"{s['id']}: {result}, but the screen says {shown[-200:]!r}")
     data = {"id": s["id"], "scenario": s["description"], "steps": steps}
     (part / "actions.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
-    part.rename(out)
+    for wait in range(50):  # Windows can lock a new folder for a moment, for example while it's scanned
+        try:
+            part.rename(out)
+            break
+        except PermissionError:
+            if wait == 49:
+                raise
+            time.sleep(0.2)
     return result
 
 

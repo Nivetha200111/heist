@@ -18,6 +18,8 @@ Right now this repo exists to answer one question:
 The first answer was no. Round 2 tested a better asker once, on new hidden rules ([ROUND2.md](ROUND2.md)).
 Both rounds used the same app, so it is still open whether this works on others.
 
+**Next: a second app, WordPress.** Everything free is built and locked. No model has seen it yet. See [PLAN-WORDPRESS.md](PLAN-WORDPRESS.md).
+
 The plan and the pass rule, both written before any results, are in PLAN.md.
 
 ## Run it
@@ -36,4 +38,17 @@ python scripts/run.py report
 # These run round 2. Set HEIST_ROUND=1 for round 1. The practice seed is round 1 only.
 python scripts/build_site.py         # pack the replay page into dist/
 node dist/server.js                  # http://localhost:4100
+```
+
+The WordPress test. `HEIST_ROUND=3` is the real one and `HEIST_ROUND=30` is practice, with its own made-up rules:
+
+```
+python scripts/get_wordpress.py                          # download and check WordPress
+python scripts/setup_wordpress.py                        # install it
+HEIST_ROUND=3 python scripts/setup_wordpress.py load     # load the hidden rules, people and posts
+HEIST_ROUND=3 python scripts/record_wordpress.py         # record all 80 situations, about 4 minutes
+HEIST_ROUND=3 python sealed/check_wordpress.py           # check every recording against the answer key
+HEIST_ROUND=30 python sealed/dry_run_wordpress.py <folder>   # the whole test with a stand-in, free
+HEIST_ROUND=30 python scripts/run.py practice            # costs API credits
+HEIST_ROUND=3 python scripts/run.py counted              # costs API credits
 ```
