@@ -13,3 +13,20 @@ Right now this repo exists to answer one question:
 If the answer is no, the idea stops here.
 
 The plan and the pass rule, both written before any results, are in PLAN.md.
+
+## Run it
+
+```
+pip install -r requirements.txt
+python -m playwright install chromium
+python scripts/get_app.py            # download the test app
+python scripts/setup_app.py          # install it
+python scripts/setup_app.py load     # load the test's settings, accounts and pages
+python scripts/record.py             # record all 120 scenarios, about 3 minutes
+python sealed/dry_run.py <folder>    # check everything without paying for a model
+python scripts/run.py practice       # needs Claude API access: ant auth login, or ANTHROPIC_API_KEY
+python scripts/run.py counted        # (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
+python scripts/run.py report
+python scripts/build_site.py         # pack the replay page into dist/
+node dist/server.js                  # http://localhost:4100
+```

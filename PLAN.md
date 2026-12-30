@@ -1,7 +1,8 @@
 # Heist kill test: plan
 
 **Status: approved on 2026-12-30 with 6 pages, judged after 5 extra
-recordings. No results exist yet.**
+recordings. No results exist yet.** The scorer, learner, asker, runner and replay page are
+built and tested with a stand-in for the model. No paid call has been made.
 
 Question: with the same number of recordings, do the ones Heist asks for give a
 more accurate rule map than random ones?
@@ -83,7 +84,17 @@ shown to the learner or the asker.
    without outcomes. It picks the next scenario.
 4. **Scorer:** plain code applies the rule map to each exam scenario and compares
    the answer with what the real app did. No model is involved. If the map has no
-   answer, that counts as wrong.
+   answer, that counts as wrong. A map in the wrong format scores 0 and is flagged.
+
+**The rule map format** is in `scripts/rule_map.py`, and is the same for both arms. A rule is
+some conditions (action, page, kind of person, account age, edit count) and an outcome:
+allowed, or some of the four reasons. All matching refusals are added together, and any
+refusal beats "allowed". It has no "established account" idea and no slot for each page's
+locks, because those are what the learner has to work out. It does name the four reasons
+and the kinds of person, which is a small hint to both arms.
+
+**If the model fails to answer,** the same call is made again, up to 3 times, for either
+arm. No other model steps in, because that would spoil the comparison.
 
 **Each seed:** both arms share the same 3 starting recordings and the same first
 rule map, then get 10 more each, one at a time. Arm A's are random; arm B's are
@@ -216,7 +227,15 @@ Wikipedia". Not "it cracked Wikipedia".
 1. ~~Download script (fixed version 1.47.2), start the app, click through every step.~~ Done.
 2. ~~Settings, accounts, pages, answer key, scenario list, and the pool/exam split.~~ Done.
 3. ~~Recorder, then record every scenario once.~~ Done.
-4. Scorer, tested with the answer key (should score 100%) and an empty map (0%).
-5. Learner and asker, then the practice seed. Report its cost.
+4. ~~Scorer, tested with the true rules (48 of 48) and an empty map (0).~~ Done.
+5. Learner and asker: ~~built, dry run passed.~~ Then the practice seed. Report its cost.
 6. Commit the final prompts, run 5 seeds, plot accuracy against number of recordings.
 7. Write up the result. If it fails, the first line says so.
+8. Put the replay page on Railway.
+
+## 7. The replay page
+
+The brief said no UI and no website. On 2026-12-30 you changed that and asked for a page on
+Railway that shows the agent working. It plays back real saved runs and doesn't call the
+model, so it needs no API key and visitors can't spend money. Nothing from `sealed/` goes in
+it. It has no say in the test: it only reads what the runner saved.

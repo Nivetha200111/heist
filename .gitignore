@@ -20,3 +20,6 @@ recordings/
 
 # Test app source: downloaded by a script, never committed
 sealed/app/
+
+# The packed site, rebuilt by scripts/build_site.py
+dist/

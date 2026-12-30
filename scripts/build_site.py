@@ -1,0 +1,111 @@
+"""Pack the replay site into dist/: the page, the saved runs, and their screenshots.
+
+Nothing from sealed/ goes in. The only score shown is how many exam scenarios were right.
+
+Usage: python scripts/build_site.py                 real runs only, ready to deploy
+       python scripts/build_site.py --preview DIR   runs from a dry run, for looking at the
+                                                    page here. Marked as test data, never deploy.
+"""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import agent
+from rule_map import ACTIONS, PAGES, applies, facts
+from run import EXTRA, report
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+
+
+def people(pool):
+    """The 10 kinds of person, read from the pool's sentences."""
+    leads = dict.fromkeys(s["description"].split(" tries to ")[0] for s in pool)
+    rows = []
+    for lead in leads:
+        f = facts({"description": f"{lead} tries to edit the page Volcano."})
+        name = "Not logged in" if f["days"] is None else lead.split(",")[0]
+        detail = "" if f["days"] is None else f"{f['person'].replace(' user', '')}, {f['days']}d, {f['edits']} edits"
+        rows.append({"lead": lead, "name": name, "detail": detail})
+    return rows
+
+
+def door(rule_map, sentence):
+    """What the map predicts here, and how sure it is: [reasons or None, confidence]."""
+    f = facts({"description": sentence})
+    hits = [r for r in rule_map["rules"] if applies(r, f)]
+    if not hits:
+        return [None, 0]
+    refusals = [r for r in hits if r["outcome"] != ["allowed"]]
+    if refusals:
+        return [sorted({x for r in refusals for x in r["outcome"]}), round(min(r["confidence"] for r in refusals), 2)]
+    return [[], round(max(r["confidence"] for r in hits), 2)]
+
+
+def step(raw, rows):
+    m = raw["map"]
+    usable = not raw["score"]["format_problems"]
+    out = {"right": raw["score"]["right"], "percent": raw["score"]["percent"],
+           "thinking": raw["learner"].get("thinking", ""),
+           "rules": [{"words": r["in_words"], "sure": r["confidence"]} for r in m["rules"]] if usable else [],
+           "unseen": m["not_seen_yet"] if usable else [],
+           "doors": [[door(m, f"{p['lead']} tries to {a} the page {page}.") if usable else [None, 0]
+                      for page in PAGES for a in ACTIONS] for p in rows]}
+    if "recording" in raw:
+        out["recording"] = raw["recording"]
+    if "ask" in raw:
+        out["ask"] = {k: raw["ask"][k] for k in ("biggest_unknown", "why")}
+        out["ask"]["thinking"] = raw["asker"].get("thinking", "")
+    return out
+
+
+def main():
+    preview = Path(sys.argv[2]).resolve() if sys.argv[1:2] == ["--preview"] else None
+    runs = preview or ROOT / "runs"
+    pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
+    rows, by_id = people(pool), {s["id"]: s for s in pool}
+    assert len(rows) == 10
+    seeds, used = [], set()
+    for path in sorted(runs.glob("seed-*.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        if min(len(d["random"]), len(d["asked"])) < EXTRA:
+            print(f"left out {path.name}: not finished")
+            continue
+        if d["note"] and not preview:
+            raise SystemExit(f"{path.name} is test data ({d['note']}). Not packing it.")
+        used |= set(d["start"]) | {s["recording"] for arm in ("random", "asked") for s in d[arm]}
+        seeds.append({"seed": d["seed"], "counted": d["counted"], "start": d["start"], "first": step(d["first"], rows),
+                      "random": [{k: v for k, v in step(s, rows).items() if k in ("recording", "right", "percent")}
+                                 for s in d["random"]],
+                      "asked": [step(s, rows) for s in d["asked"]]})
+    if not seeds:
+        raise SystemExit("no finished runs to show yet")
+
+    # Rebuild from scratch, so nothing old is left behind to be deployed.
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    (DIST / "shots").mkdir(parents=True)
+    recordings = {}
+    for rid in sorted(used):
+        folder = ROOT / "recordings" / "pool" / rid
+        rec = json.loads((folder / "actions.json").read_text(encoding="utf-8"))
+        shots = []
+        for s in rec["steps"]:
+            name = f"{rid}-{s['screenshot']}"
+            shutil.copyfile(folder / s["screenshot"], DIST / "shots" / name)
+            shots.append({"did": s["did"], "src": f"shots/{name}"})
+        s = by_id[rid]
+        recordings[rid] = {"sentence": s["description"], "row": next(i for i, p in enumerate(rows) if s["description"].startswith(p["lead"] + " tries")),
+                           "col": PAGES.index(s["page"]) * 2 + ACTIONS.index(s["action"]), "shots": shots}
+    data = {"test_data": bool(preview), "model": agent.MODEL, "people": [{"name": p["name"], "detail": p["detail"]} for p in rows],
+            "pages": PAGES, "actions": ACTIONS, "recordings": recordings, "seeds": seeds, "result": report(runs)}
+    (DIST / "data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+    for name in ("index.html", "server.js", "package.json"):
+        shutil.copyfile(ROOT / "site" / name, DIST / name)
+    size = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file()) / 1e6
+    print(f"dist/: {len(seeds)} runs, {len(recordings)} recordings, {size:.1f} MB" + ("  (TEST DATA)" if preview else ""))
+
+
+if __name__ == "__main__":
+    main()
