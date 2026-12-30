@@ -1,0 +1,84 @@
+# WordPress test: plan
+
+**Status: waiting for a yes, and for a choice of pass rule (section 3). Nothing is drawn, locked or paid for yet.**
+
+**The question:** Heist beat random recordings on the software behind Wikipedia. Does it also do so on a second app that never explains its rules?
+
+## 1. The app
+
+WordPress 7.2, a private copy that only this machine can reach. It uses WordPress's official SQLite add-on, so there is no database server.
+
+**Checked on 30 December 2026:** I tried 17 edits, publishes and trashes as five made-up users. All 17 did what WordPress's code says, on screen and in the database (`python scripts/smoke/try_wordpress.py`).
+
+**The hidden rules.** Eight made-up teams, one person each. For each team, code decides seven permissions at random:
+
+| Permission | Chance a team gets it |
+|---|---|
+| Edit their own drafts | 85% |
+| Edit other people's posts | 50% |
+| Edit published posts | 55% |
+| Publish | 50% |
+| Trash their own drafts | 60% |
+| Trash other people's posts | 50% |
+| Trash published posts | 50% |
+
+The teams get neutral names, so what the model knows about WordPress's usual roles doesn't give it the answers.
+
+**Three possible results:** it worked, it was sent for review, or it was refused. One is a real surprise: if someone may edit but not publish, saving a published post takes it offline. WordPress's yes-or-no permission check doesn't say so, so the answer key records what the app really did.
+
+**Why it's harder than Wikipedia's software:** nothing on screen spells a rule out. People are told "Sorry, you are not allowed to edit this item", or the button just isn't there.
+
+## 2. How the test works
+
+- **80 situations:** 8 people x 10 cases (edit, trash or publish; their own post or someone else's; draft or published). 48 go in the pool and 32 in the exam, split by code.
+- **Every recording takes the same path:** log in, open Posts, choose All, then try the action. That is how someone would look for a particular post. The full list is saved as one tall screenshot. Posts the person can open are links; the others are plain text. So one recording says a lot about one team.
+- **Same as before:** both arms start from the same 3 recordings, then get 5 more, one at a time. Same model and effort, plain-code marking, and the learner never sees the sealed folder.
+
+**What has to change in the instructions.** The learner, the asker and the rule format were written for Wikipedia's software: edit and move, account age, number of edits, six pages. They will describe teams, whose post it is, draft or published, and the three results instead. The advice on how to choose a recording stays word for word, apart from those nouns. All of it is locked before the rules are drawn.
+
+**Practice uses a separate set of made-up rules.** After it, only crashes and badly formed answers get fixed.
+
+## 3. Pass rule: two choices
+
+I simulated the test with a near-perfect learner and asker. After 5 extra recordings it gave about 85% when asking and 76% with random recordings. **The most Heist can be expected to win by here is about 9 points.** Wikipedia's software left more room, because one screen there settled a page's rules for everyone.
+
+| | A: same bar as before | B: lower bar, twice the tests |
+|---|---|---|
+| Average lead needed | 10 points | 5 points |
+| Must be ahead in | 4 of 5 tests | 8 of 10 tests |
+| Chance a near-perfect Heist passes | about 35% | about 74% |
+| Chance of passing by luck alone | about 1% | about 1% |
+| Expected cost, with practice | $8 to $10 | $14 to $18 |
+
+**I recommend B.** With A, a fail would say little, because even a near-perfect Heist would fail about two times in three. B is a lower bar, and any write-up has to say so, but it is no easier to pass by luck. Whichever is chosen is fixed before any rules are drawn.
+
+These are simulations of an ideal Heist. The real one will do worse, so its true chance is lower than the table says.
+
+**A simple habit gets part of the way.** In the simulation, always watching the team seen least so far scored about 81%, roughly half of the possible gain. If Heist passes, that doesn't show it is cleverer than this habit. Testing that too would cost about $2.50 more and isn't in the costs above.
+
+To rerun the simulation: `python scripts/size_wordpress.py 8 .03 120 7`
+
+## 4. Cost
+
+- Round 2's counted runs averaged $0.08 per model call, and one test takes 16 calls, so about $1.30 a test.
+- The tall screenshots will push that up, to about $0.10 a call at my estimate. The practice test will show the real figure, and I'll stop there if the total would go past $20.
+- The code will stop at $19 for this app.
+- The Console's monthly spend limit has stopped two runs before. It needs about $20 of room before the start.
+
+## 5. Risks
+
+- **It may well fail.** That gets reported in the first line, next to the Wikipedia result.
+- **One screen says a lot about one team,** which also helps random recordings.
+- **Browser crashes.** The editor crashed twice when one browser opened it for a second person. A fresh browser each time fixed it.
+- **Slow first start.** The first install stalled for a minute, then took 1 second. I don't know why; it hasn't come back.
+- **Still made-up teams on a private copy.** A pass would mean "it worked on two apps", not "it works on any app".
+
+## 6. Order of work after a yes
+
+1. Free: change the instructions and rule format, test them without a model, and lock them.
+2. Free: draw the rules, write the answer key, record all 80 situations and check each one against the app.
+3. Paid: one practice test, then a check of the real cost.
+4. Paid: the tests that count.
+5. Free: rescore with separate code, write up pass or fail, and update the page.
+
+**Not part of this test:** having Heist build a working copy of the app from its rulebook. That could come later, and could be marked the same way: do the copy and the real app do the same thing?
