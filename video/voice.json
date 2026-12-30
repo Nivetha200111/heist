@@ -1,19 +1,22 @@
 {
-  "about": "Times in seconds inside voice.mp3 (ElevenLabs, eleven_v4), from its word timings. pauses: [where, extra silence]. One scene per spoken line. skip: stretches of voice.mp3 left out.",
-  "lead": 0.35, "tail": 1.8,
-  "skip": [[55.3, 58.35]],
-  "pauses": [[24.5, 0.6], [31.0, 0.4], [44.55, 0.7], [53.65, 0.5]],
+  "about": "Times in seconds inside voice.mp3 (ElevenLabs, eleven_v4), from its word timings. pauses: [where, extra silence]. One scene per spoken paragraph; c holds the moments things appear. skip: stretches of voice.mp3 left out.",
+  "lead": 0.35,
+  "tail": 2.2,
+  "skip": [],
+  "pauses": [[3.23, 0.3], [8.16, 0.4], [19.57, 0.5], [28.88, 0.5], [39.83, 0.5], [49.98, 0.4], [55.02, 0.5], [64.04, 0.4], [68.1, 0.3], [73.44, 0.4], [81.03, 0.5], [91.21, 0.5], [97.13, 0.5], [102.76, 0.4]],
   "scenes": [
-    {"start": 0}, {"start": 3.51},
-    {"start": 8.2, "show": 12.6, "chip": 13.0},
-    {"start": 13.85, "show": 16.2, "chip": 16.57},
-    {"start": 17.76, "show": 18.9, "chip": 20.0},
-    {"start": 21.6, "learn": 22.3},
-    {"start": 24.8, "show": 27.1, "shrink": 28.8, "learn": 29.7},
-    {"start": 31.27, "show": 31.7, "learn": 32.4},
-    {"start": 33.65, "show": 34.1, "learn": 34.8},
-    {"start": 36.34, "show": 36.8, "learn": 37.5},
-    {"start": 39.04, "show": 42.3, "chip": 43.58, "learn": 43.8},
-    {"start": 44.8, "a": 48.48, "b": 51.36}, {"start": 53.85}
+    {"start": 0, "c": [2.0, 3.44, 7.12]},
+    {"start": 8.32, "c": [9.44, 11.36, 12.64, 15.24, 17.5]},
+    {"start": 19.84, "c": [20.8, 23.84, 25.36]},
+    {"start": 29.2, "c": [30.44, 31.28, 33.2, 34.72, 38.0]},
+    {"start": 40.16, "c": [44.0, 46.0, 47.0, 47.88, 48.8]},
+    {"start": 50.24, "c": [52.64]},
+    {"start": 55.36, "c": [56.48, 59.44, 60.88]},
+    {"start": 64.24, "c": [65.28]},
+    {"start": 68.32, "c": [69.4, 71.28]},
+    {"start": 73.68, "c": [76.12, 79.9]},
+    {"start": 81.44, "c": [82.48, 85.3, 89.6]},
+    {"start": 91.52, "c": [92.5, 94.8]},
+    {"start": 97.56, "c": [97.6, 99.84, 103.0]}
   ]
 }

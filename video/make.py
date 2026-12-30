@@ -1,13 +1,14 @@
-"""Render the LinkedIn video from the published page's own data. Free: no model calls.
+"""Render the demo video from the published page's data and run 1's saved files. Free: no model calls.
 
 Usage: python scripts/build_site.py && python video/make.py [--stills DIR]
-Needs ffmpeg on the PATH. Writes video/heist-linkedin.mp4.
+Needs ffmpeg on the PATH. Writes video/heist-demo.mp4.
 """
 import io
 import json
 import subprocess
 import sys
 import tempfile
+import textwrap
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -28,7 +29,7 @@ def when(t):
 
 def timeline():
     # scenes start a touch before their line, so the picture is there when the voice is
-    scenes = [{k: (max(0, when(v) - .15) if k == "start" else when(v)) for k, v in s.items()} for s in VOICE["scenes"]]
+    scenes = [{"start": max(0, when(s["start"]) - .15), "c": [when(c) for c in s["c"]]} for s in VOICE["scenes"]]
     scenes[0]["start"] = 0
     return {"length": when(SPOKEN) + VOICE["tail"], "scenes": scenes}
 
@@ -42,6 +43,30 @@ def voice_filter():
     return ";".join(parts) + f";{joined}concat=n={len(parts)}:v=0:a=1,adelay={int(VOICE['lead'] * 1000)}:all=1,volume=3.3dB,alimiter=limit=0.84:level=false,aresample=48000,pan=stereo|c0=c0|c1=c0[a]"
 
 
+def run_one():
+    """What the AI really wrote in run 1. People are named by role; the wording of rules and reasons is its own."""
+    read = lambda path: json.loads((ROOT / path).read_text(encoding="utf-8"))
+    run, site = read("runs/round-2/seed-11.json"), read("dist/data.json")
+    who = lambda r: {8: "The administrator", 3: "A 5-day-old user", 0: "Someone logged out", 9: "A blocked user"}[r["row"]]
+    page = lambda r: site["pages"][r["col"] // 2]
+    does = lambda r: ("edits ", "renames ")[r["col"] % 2] + page(r)
+    first, ask = run["first"]["map"], run["asked"][0]["ask"]
+    films = [site["recordings"][o["recording"]] for o in ask["options"]]
+    options = sorted(({"what": f"{who(r)} {does(r)}", "settles": o["settles"]} for o, r in zip(ask["options"], films)), key=lambda o: -o["settles"])
+    source = (ROOT / "scripts/score.py").read_text(encoding="utf-8").splitlines()
+    keep = [i for i, line in enumerate(source) if line.startswith(("A prediction is right only", "full set of refusal")) or "guesses = {}" in line or "right = len(exam)" in line]
+    assert len(keep) == 4, "score.py changed: check the code shown in the video"
+    recordings = {"edit": "R057", "refused": "R078", "boss": run["asked"][0]["recording"]}
+    return {
+        "films": recordings, "notes": [s["did"] for s in read("recordings/round-2/pool/R057/actions.json")["steps"]] if (ROOT / "recordings/round-2/pool/R057").is_dir() else [s["did"] for s in site["recordings"]["R057"]["shots"]],
+        "rule": next(r for r in first["rules"] if r["pages"] == ["Glacier"]), "not_seen": first["not_seen_yet"][0], "blank": ["Volcano", "Comet", "Harbour", "Orchid"],
+        "options": options, "why": ask["why"].split(". ")[0] + ".", "learned": next(r for r in run["asked"][0]["map"]["rules"] if r["pages"] == ["Volcano"] and r["actions"] == ["move"]),
+        "scores": [run["first"]["score"]["right"], *(a["score"]["right"] for a in run["asked"])],
+        "requests": [f"{who(r)}, {page(r)}" for r in (site["recordings"][a["recording"]] for a in run["asked"])],
+        "code": textwrap.fill(f"{source[keep[0]]} {source[keep[1]]}", 42, initial_indent="# ", subsequent_indent="# ") + "\n\n" + "\n".join(source[i].strip() for i in keep[2:]),
+    }
+
+
 def serve(route):
     name = route.request.url.removeprefix(BASE)
     if name.startswith("big/"):  # smooth enlargement, so the zoomed screens stay readable
@@ -50,6 +75,8 @@ def serve(route):
         return route.fulfill(body=out.getvalue(), content_type="image/png")
     if name == "voice.json":
         return route.fulfill(json=timeline())
+    if name == "run.json":
+        return route.fulfill(json=run_one())
     path = ROOT / ("video/scene.html" if name == "scene.html" else f"dist/{name}")
     return route.fulfill(path=path) if path.is_file() else route.fulfill(status=404)
 
@@ -61,7 +88,7 @@ def shoot(job):
         errors = []; g.on("pageerror", lambda e: errors.append(str(e))); g.route(BASE + "**", serve); g.goto(BASE + "scene.html")
         length = g.evaluate("ready"); assert g.evaluate("document.fonts.check('800 40px Archivo')"), "font missing"
         for n, t in times or []:
-            g.evaluate("async t => { render(t); await $('pic').decode(); }", t)
+            g.evaluate("async t => { render(t); await Promise.all([...document.images].map((i) => i.decode())); }", t)
             g.screenshot(path=f"{folder}/{n:05}.jpg", type="jpeg", quality=97)
         b.close(); assert not errors, errors
     return length
@@ -77,5 +104,5 @@ if __name__ == "__main__":
             list(pool.map(shoot, [(tmp, [(n, n / FPS) for n in range(k, total, WORKERS)]) for k in range(WORKERS)]))
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", "-i", str(ROOT / "video/voice.mp3"),
                         "-filter_complex", "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];" + voice_filter(), "-map", "[v]", "-map", "[a]", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                        "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(ROOT / "video/heist-linkedin.mp4")], check=True)
+                        "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(ROOT / "video/heist-demo.mp4")], check=True)
     print(f"{length:.1f}s, {total} frames")
