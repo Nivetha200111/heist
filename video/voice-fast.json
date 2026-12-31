@@ -1,0 +1,299 @@
+{
+ "about": "Voice: Mia Moore, ElevenLabs. Written by make_walkthrough.py --time. Times in seconds inside voice-walkthrough.mp3.",
+ "lead": 0.4,
+ "tail": 2.4,
+ "gain": 9,
+ "music": -25,
+ "skip": [],
+ "pauses": [
+  [
+   8.5,
+   0.2
+  ],
+  [
+   12.89,
+   0.2
+  ],
+  [
+   20.35,
+   0.2
+  ],
+  [
+   24.67,
+   0.2
+  ],
+  [
+   30.1,
+   0.2
+  ],
+  [
+   41.43,
+   0.2
+  ],
+  [
+   46.83,
+   0.2
+  ],
+  [
+   57.92,
+   0.2
+  ],
+  [
+   65.64,
+   0.2
+  ]
+ ],
+ "scenes": [
+  {
+   "start": 0.12,
+   "c": [
+    0.12,
+    0.97,
+    2.92,
+    4.9,
+    6.61,
+    7.37
+   ]
+  },
+  {
+   "start": 8.7,
+   "c": [
+    9.7,
+    10.26,
+    11.78
+   ]
+  },
+  {
+   "start": 13.1,
+   "c": [
+    14.05,
+    15.61,
+    17.39,
+    18.57
+   ]
+  },
+  {
+   "start": 20.53,
+   "c": [
+    21.57,
+    23.37
+   ]
+  },
+  {
+   "start": 24.84,
+   "c": [
+    24.83,
+    25.67,
+    26.78,
+    29.04
+   ]
+  },
+  {
+   "start": 30.27,
+   "c": [
+    30.4,
+    32.21,
+    36.07,
+    38.3,
+    40.07
+   ]
+  },
+  {
+   "start": 41.62,
+   "c": [
+    41.74,
+    42.3,
+    42.97,
+    44.57
+   ]
+  },
+  {
+   "start": 46.98,
+   "c": [
+    47.03,
+    48.95,
+    50.64,
+    53.36,
+    55.3,
+    56.93
+   ]
+  },
+  {
+   "start": 58.09,
+   "c": [
+    58.18,
+    59.71,
+    61.08,
+    63.37
+   ]
+  },
+  {
+   "start": 65.82,
+   "c": [
+    66.13,
+    67.85,
+    69.5,
+    70.47,
+    71.44
+   ]
+  }
+ ],
+ "lines": [
+  [
+   0.12,
+   "A new hire just approved their own expense claim."
+  ],
+  [
+   2.92,
+   "I hid that gap in a test company, to see if my AI agent would find it."
+  ],
+  [
+   6.61,
+   "It did."
+  ],
+  [
+   7.37,
+   "It's called Heist."
+  ],
+  [
+   8.83,
+   "Step one."
+  ],
+  [
+   9.7,
+   "A script plays every employee in Odoo, and records the screen."
+  ],
+  [
+   13.22,
+   "Step two."
+  ],
+  [
+   14.05,
+   "Claude watches three recordings, and writes the rules as JSON."
+  ],
+  [
+   17.39,
+   "About the new hire, it's unsure."
+  ],
+  [
+   19.62,
+   "Fifty-fifty."
+  ],
+  [
+   20.66,
+   "Step three."
+  ],
+  [
+   21.57,
+   "It chooses what to watch next."
+  ],
+  [
+   23.37,
+   "It asks for the new hire."
+  ],
+  [
+   24.83,
+   "Approved."
+  ],
+  [
+   25.67,
+   "By the new hire."
+  ],
+  [
+   26.78,
+   "Its confidence jumps to ninety-three percent, and it flags the gap."
+  ],
+  [
+   30.4,
+   "But does choosing beat luck?"
+  ],
+  [
+   32.21,
+   "I tested that on the software behind Wikipedia,"
+  ],
+  [
+   34.5,
+   "with rules picked at random."
+  ],
+  [
+   36.07,
+   "Two versions predict what the app will allow."
+  ],
+  [
+   38.3,
+   "One watches random recordings."
+  ],
+  [
+   40.07,
+   "Heist chooses its own."
+  ],
+  [
+   41.74,
+   "Version one failed."
+  ],
+  [
+   42.97,
+   "It was no better than random."
+  ],
+  [
+   44.57,
+   "It was choosing blind, with no screenshots."
+  ],
+  [
+   47.03,
+   "So I rebuilt how it chooses."
+  ],
+  [
+   48.95,
+   "Fresh rules, same test."
+  ],
+  [
+   50.64,
+   "Heist got ninety-eight percent of its predictions right."
+  ],
+  [
+   53.36,
+   "Random recordings got eighty-three."
+  ],
+  [
+   55.3,
+   "On WordPress, it won again, by ten points."
+  ],
+  [
+   58.18,
+   "Where could a company use it?"
+  ],
+  [
+   59.71,
+   "Finding gaps in approvals."
+  ],
+  [
+   61.08,
+   "Mapping an old system before replacing it."
+  ],
+  [
+   63.37,
+   "Checking an account before an AI agent gets it."
+  ],
+  [
+   66.13,
+   "Python, Playwright and Claude."
+  ],
+  [
+   67.85,
+   "Three real apps."
+  ],
+  [
+   69.01,
+   "Twenty scored runs."
+  ],
+  [
+   70.47,
+   "That's Heist."
+  ],
+  [
+   71.44,
+   "I built it."
+  ]
+ ]
+}

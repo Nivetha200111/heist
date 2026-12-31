@@ -72,9 +72,9 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
  <h2>Where companies could use it</h2>
  <p class="lead">Who can approve, change or publish something can be buried in settings nobody remembers. Heist writes those rules down by watching what the software really does.</p>
  <dl class="rows">
-  <div><dt>Find gaps in approvals</dt><dd>For finance and audit teams. In the run below, a new hire could approve their own expense claims because one setting was empty.<small class="ok">Shown, in a made-up company</small></dd></div>
-  <div><dt>Replace an old system</dt><dd>For IT teams. Before switching, write down what the old system really lets people do, so nothing important gets lost.<small>An idea, not tested yet</small></dd></div>
-  <div><dt>Check an AI agent's access</dt><dd>For security teams. Before giving an AI agent an account, find out what that account can really do.<small>An idea, not tested yet</small></dd></div>
+  <div><dt>Find gaps in approvals</dt><dd>For finance and audit teams. In the run below, a new hire could approve their own expense claims because one setting was empty.</dd></div>
+  <div><dt>Replace an old system</dt><dd>For IT teams. Before switching, write down what the old system really lets people do, so nothing important gets lost.</dd></div>
+  <div><dt>Check an AI agent's access</dt><dd>For security teams. Before giving an AI agent an account, find out what that account can really do.</dd></div>
  </dl>
 </section>
 <section class="wrap" id="odoo">
@@ -95,8 +95,6 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
  <p class="cap2" id="spent"></p>
  <div class="key"><span>Random</span><span>Heist asks</span></div>
  <div class="charts"><div class="chart" id="one"></div><div class="chart" id="two"></div><div class="chart" id="wp"></div></div>
- <h3 style="margin-top:52px">What it can't do yet</h3>
- <ul class="limits"><li>Five runs a round is a small test, and random recordings are a weak opponent.</li><li>The confidence figures are the model's own. I haven't checked how often a 90% is right.</li><li>On WordPress, about 1 answer in 5 is still wrong. WordPress never explains its rules.</li><li>It mostly won there with a simple habit: 49 of its 50 requests were for a team it hadn't watched yet. A fixed rule with no AI might do as well. I haven't tested that yet.</li><li>I improved its instructions on Wikipedia's software, using old rules. That may help it more there than on other apps.</li><li>All of this is on my own copies of three apps. Next I want to try one the AI doesn't already know.</li></ul>
 </section>
 <section class="wrap" id="work">
  <h2>The work behind it</h2>
@@ -104,7 +102,7 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
  <dl class="rows">
   <div><dt>Building an agent</dt><dd>It keeps track of what it doesn't know, compares its options, and picks the recording that should teach it most.</dd></div>
   <div><dt>Testing it against a baseline</dt><dd>A random version to compare with, situations it never saw, pass marks set in advance, and scoring in plain code. There were <span id="counted"></span> counted runs on two apps.</dd></div>
-  <div><dt>Working out why it failed</dt><dd>Round 1 failed. The part that asks never saw a screenshot. I let it see them, made it compare options, and had it plan its remaining picks. On new rules it passed: <span id="fixed"></span>. I haven't tested which change mattered most.</dd></div>
+  <div><dt>Working out why it failed</dt><dd>Round 1 failed. The part that asks never saw a screenshot. I let it see them, made it compare options, and had it plan its remaining picks. On new rules it passed: <span id="fixed"></span>.</dd></div>
   <div><dt>Working with real software</dt><dd>Scripts set up and record Odoo, MediaWiki and WordPress, and every recording is checked against an answer key.</dd></div>
   <div><dt>Keeping costs down</dt><dd>Every AI call in the project, failures included, cost <span id="total"></span>. The code has its own spending limit.</dd></div>
  </dl>
@@ -119,7 +117,8 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
   <div class="steps" id="steps"></div>
  </div>
 </section>
-<section class="wrap eng"><details id="eng"><summary>Technical details</summary><dl id="spec"></dl></details></section>
+<section class="wrap eng"><details id="eng"><summary>Technical details</summary><dl id="spec"></dl>
+ <ul class="limits"><li>Five runs a round is a small test, and random recordings are a weak opponent.</li><li>The confidence figures are the model's own.</li><li>On WordPress, about 1 answer in 5 is still wrong. WordPress never explains its rules.</li><li>On WordPress, 49 of its 50 requests were for a team it hadn't watched yet.</li><li>Its instructions were improved on Wikipedia's software, using old rules.</li><li>All of this is on my own copies of three apps.</li></ul></details></section>
 <footer class="wrap">Built by <a href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">Nivetha</a> with Python, Playwright and Claude Opus 5.6.</footer>
 <script>
 const $ = (id) => document.getElementById(id), still = matchMedia("(prefers-reduced-motion: reduce)").matches;

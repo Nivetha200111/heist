@@ -4,9 +4,11 @@ Usage: python video/make_walkthrough.py --time words.json original.mp3 1.12   fi
        python video/make_walkthrough.py [--stills 1,2.5,4 DIR]
 Every number, rule, request and line of code on screen is read from the repo's saved files.
 Needs ffmpeg on the PATH. Writes video/heist-walkthrough.mp4.
+HEIST_CUT=fast builds the short animated cut instead: video/fast.html, voice-fast.*, heist-fast.mp4.
 """
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -21,7 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "video"))
 import make  # noqa: E402
 
-VOICE_FILE = ROOT / "video/voice-walkthrough.mp3"
+CUT = os.environ.get("HEIST_CUT", "walkthrough")
+VOICE_FILE = ROOT / f"video/voice-{CUT}.mp3"
 FPS, WORKERS, BASE = 30, 6, "http://heist.test/"
 # First words of each scene, then the words at which things appear.
 SCENES = [
@@ -40,6 +43,20 @@ SCENES = [
     ("That's Heist", "an agent", "three apps", "tests with", "and the failure", "Next", "Full results"),
 ]
 POSTER = 5  # the screen whose last moment is the page's still
+if CUT == "fast":
+    POSTER = 4
+    SCENES = [
+        ("A new hire", "A new hire", "approved", "I hid", "my AI agent", "It did", "It's called"),
+        ("Step one", "A script", "plays every", "and records"),
+        ("Step two", "Claude watches", "and writes", "About the new", "it's unsure"),
+        ("Step three", "It chooses", "It asks"),
+        ("Approved", "Approved", "By the new", "Its confidence", "and it flags"),
+        ("But does", "But does", "I tested", "Two versions", "One watches", "Heist chooses"),
+        ("Version one", "Version one", "failed", "It was no", "It was choosing"),
+        ("So I rebuilt", "So I rebuilt", "Fresh rules", "Heist got", "Random recordings", "On WordPress", "by ten"),
+        ("Where could", "Where could", "Finding gaps", "Mapping", "Checking"),
+        ("Python", "Python", "Three real", "scored runs", "That's Heist", "I built"),
+    ]
 # Recordings Heist was allowed to watch. Never the exam ones.
 SHOTS = {"odoo-sara-1": "recordings/odoo/E029/1.png", "odoo-sara-2": "recordings/odoo/E029/2.png", "odoo-approve": "recordings/odoo/E018/2.png", "odoo-refused": "recordings/odoo/E040/1.png",
          "odoo-new-1": "recordings/odoo/E017/1.png", "odoo-new-2": "recordings/odoo/E017/2.png", "wiki-boss": "recordings/round-2/R098/2.png", "wp": "recordings/wordpress/W019/2.png"}
@@ -85,7 +102,7 @@ def time_voice(words_file, original, speed):
         a, b = min(quiet, key=lambda q: abs(q[1] - s["start"]))
         assert abs(b - s["start"]) < 0.5, f"no silence near {s['start']}"
         s["start"] = round(b, 2)
-        pauses.append([round((a + b) / 2, 2), 0.35])
+        pauses.append([round((a + b) / 2, 2), 0.2 if CUT == "fast" else 0.35])
     # subtitles: one sentence at a time, long ones split into even parts, at a comma where there is one nearby
     lines, sentence = [], []
     size = lambda ws: len(" ".join(x["text"] for x in ws))  # noqa: E731
@@ -100,7 +117,7 @@ def time_voice(words_file, original, speed):
             lines.append([round(sentence[0]["start"], 2), " ".join(x["text"] for x in sentence[:cut])])
             sentence = sentence[cut:]
     about = "Voice: Mia Moore, ElevenLabs. Written by make_walkthrough.py --time. Times in seconds inside voice-walkthrough.mp3."
-    VOICE_FILE.with_suffix(".json").write_text(json.dumps({"about": about, "lead": 0.4, "tail": 3.5, "gain": 9, "music": -70, "skip": [], "pauses": pauses, "scenes": scenes, "lines": lines}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    VOICE_FILE.with_suffix(".json").write_text(json.dumps({"about": about, "lead": 0.4, "tail": 2.4 if CUT == "fast" else 3.5, "gain": 9, "music": -25 if CUT == "fast" else -70, "skip": [], "pauses": pauses, "scenes": scenes, "lines": lines}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(len(scenes), "scenes", [s["start"] for s in scenes], len(lines), "subtitles")
 
 
@@ -125,6 +142,12 @@ def data():
             out.append([r["random"][4]["score"]["percent"], r["asked"][4]["score"]["percent"], r["counted"]])
         return out
 
+    def curve(pattern):
+        """Average score before asking, then after each of the first 5 extra recordings."""
+        rs = [r for r in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(ROOT.glob(pattern))) if r["counted"]]
+        mean = lambda xs: round(sum(xs) / len(xs), 1)  # noqa: E731
+        return {arm: [mean([r["first"]["score"]["percent"] for r in rs])] + [mean([r[arm][i]["score"]["percent"] for r in rs]) for i in range(5)] for arm in ("random", "asked")}
+
     first, two, wp, wp0 = runs("runs/seed-*.json"), runs("runs/round-2/seed-*.json"), runs("runs/wordpress/seed-*.json"), runs("runs/wordpress-practice/seed-*.json")
     practice, one = [r for r in first if not r[2]], [r for r in first if r[2]]
     tries = [[[one[n - 1][0], read(f"runs/round-2/tryout-{v}-{n}.json")[4]["score"]["percent"], False] for n in ns] for v, ns in (("v2", range(1, 6)), ("v3", range(2, 6)))]
@@ -142,12 +165,19 @@ def data():
         "asked": [pool[a["recording"]] for a in d["asked"]], "calls": calls, "model": d["model"], "effort": d["effort"], "log": read("recordings/odoo/E029/actions.json")["steps"],
         "record": lines("scripts/record_odoo.py", ['page.fill("input[name=login]"', "total.fill(", 'press("Submit")', "page.screenshot(", "steps.append("]),
         "score": lines("scripts/score.py", ["guesses = {}", "right = len(exam)"]),
+        "film": [s["id"] for s in read("data/odoo/pool.json")][::2][:12], "curves": {"one": curve("runs/seed-*.json"), "two": curve("runs/round-2/seed-*.json")},
         "one": one, "two": two, "wp": wp, "practice": practice, "tries": tries, "wp0": wp0, "spent": spent,
     }
 
 
 def serve(route):
     name = route.request.url.removeprefix(BASE)
+    if name.startswith("thumb/"):  # a small copy of a recording the agent was allowed to watch
+        rid = name[6:]
+        assert rid in {s["id"] for s in read("data/odoo/pool.json")}, rid
+        im = Image.open(ROOT / f"recordings/odoo/{rid}" / read(f"recordings/odoo/{rid}/actions.json")["steps"][-1]["screenshot"]).convert("RGB"); out = io.BytesIO()
+        im.resize((500, round(im.height * 500 / im.width)), Image.LANCZOS).save(out, "PNG")
+        return route.fulfill(body=out.getvalue(), content_type="image/png")
     if name.startswith("shot/"):
         im = Image.open(ROOT / SHOTS[name[5:]]).convert("RGB"); out = io.BytesIO()
         im.resize((im.width * 2, im.height * 2), Image.LANCZOS).save(out, "PNG")
@@ -156,7 +186,7 @@ def serve(route):
         return route.fulfill(json={**make.timeline(), "lines": [[make.when(t), text] for t, text in make.VOICE["lines"]]})
     if name == "data.json":
         return route.fulfill(json=data())
-    return route.fulfill(path=ROOT / "video/walkthrough.html") if name == "walkthrough.html" else route.fulfill(status=404)
+    return route.fulfill(path=ROOT / f"video/{CUT}.html") if name == f"{CUT}.html" else route.fulfill(status=404)
 
 
 def shoot(job):
@@ -164,7 +194,7 @@ def shoot(job):
     folder, times = job
     with sync_playwright() as p:
         b = p.chromium.launch(); g = b.new_page(viewport={"width": 960, "height": 540}, device_scale_factor=2)
-        errors = []; g.on("pageerror", lambda e: errors.append(str(e))); g.route(BASE + "**", serve); g.goto(BASE + "walkthrough.html")
+        errors = []; g.on("pageerror", lambda e: errors.append(str(e))); g.route(BASE + "**", serve); g.goto(BASE + f"{CUT}.html")
         length = g.evaluate("ready"); assert g.evaluate("document.fonts.check('700 20px Archivo') && document.fonts.check(\"500 15px 'JetBrains Mono'\")"), "font missing"
         for n, t in times or []:
             g.evaluate("async t => { render(t); await Promise.all([...document.images].filter((i) => i.src).map((i) => i.decode())); }", t)
@@ -185,5 +215,5 @@ if __name__ == "__main__":
             list(pool.map(shoot, [(tmp, [(n, n / FPS) for n in range(k, total, WORKERS)]) for k in range(WORKERS)]))
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", "-i", str(VOICE_FILE), "-i", str(ROOT / "video/music.mp3"),
                         "-filter_complex", "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];" + make.sound_filter(length), "-map", "[v]", "-map", "[a]", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                        "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-t", str(length), "-movflags", "+faststart", str(ROOT / "video/heist-walkthrough.mp4")], check=True)
+                        "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-t", str(length), "-movflags", "+faststart", str(ROOT / f"video/heist-{CUT}.mp4")], check=True)
     print(f"{length:.1f}s, {total} frames")

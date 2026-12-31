@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Heist, the short animated cut</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--ink:#1d1136;--paper:#fffdf7;--muted:#5d5378;--pink:#ff2e7e;--mango:#ffc21a;--lime:#a8f03c;--sky:#2ec4ff;--grape:#8b4dff;--tang:#ff7a1a;--grey:#dfe2ea;--bad:#e0122f;--ok:#0f9d58}
+*{box-sizing:border-box}body{margin:0;width:960px;height:540px;overflow:hidden;background:#ffd23f;color:var(--ink);font:600 18px/1.35 Archivo,sans-serif;position:relative}
+.bar{position:absolute;inset:0 0 auto;height:44px;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:16px}.bar b{font-weight:900;font-size:17px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 14px}.bar .title{font-weight:800;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:1px 14px}.bar .note{margin-left:auto;font-weight:800}
+.sub{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:700;background:var(--ink);color:#fff;padding:0 24px}
+.scene{position:absolute;inset:44px 0 58px;visibility:hidden;overflow:hidden}.scene>*{position:absolute}.stage{left:0;top:0;overflow:visible}
+.win,.thumb{background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}.win img{position:absolute;max-width:none}.thumb{border-width:2.5px;border-radius:8px;box-shadow:3px 3px 0 var(--ink)}.thumb img{display:block;width:100%}
+.pane{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);padding:12px 16px}.pane h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--muted)}
+.code{background:var(--ink);color:#fff;box-shadow:5px 5px 0 rgba(255,255,255,.75)}.code h3{color:#c9bfe6}.code .hot{color:#ffd23f}
+pre{margin:0;font:500 14.5px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}.dim{color:var(--muted)}
+.ring{position:absolute;border:4px solid #ff2e2e;border-radius:6px}
+table{border-collapse:collapse;width:100%}th{font-size:14px;font-weight:700;color:var(--muted);text-align:left;padding:4px 8px}td{padding:6px 8px;border-top:1.5px solid #e6dfcf;font-size:15px;line-height:1.25;font-variant-numeric:tabular-nums}.n{text-align:right!important}
+.big{font-size:62px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border:3px solid var(--ink);border-radius:18px;padding:4px 16px;box-shadow:4px 4px 0 var(--ink);min-width:150px;text-align:center}.pill.h{background:var(--pink);color:#fff}.pill.r{background:var(--grey)}
+.tag{font-size:19px;font-weight:800;margin-left:12px}
+.stamp{border:5px solid;border-radius:10px;padding:0 16px;font-size:38px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;transform-origin:center;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.bubble{background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:16px;padding:6px 14px;font-size:17px;font-weight:800;white-space:nowrap;transform-origin:left bottom}
+.chip{display:inline-block;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:999px;padding:4px 14px;margin:0 10px 10px 0;font-size:17px;font-weight:800}
+.card{padding:0;overflow:hidden}.card b{display:block;font-size:22px;font-weight:800;line-height:1.15}.card span{display:block;font-size:16.5px;line-height:1.3;color:var(--muted);margin-top:6px}
+svg text{font-family:Archivo;fill:#1d1136}
+</style></head><body>
+<svg id="fx" width="960" height="540" style="position:absolute;left:0;top:0"></svg>
+<div class="bar"><b>Heist</b><span class="title" id="title"></span><span class="note" id="note"></span></div>
+
+<div class="scene" id="s0"><svg class="stage" id="g0" width="960" height="438"></svg>
+ <div id="mark0" style="left:40px;top:20px"><div style="font-size:70px;font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:3px #1d1136;paint-order:stroke fill;text-shadow:5px 5px 0 #1d1136">Heist</div><div style="font-size:18px;font-weight:800;margin-top:8px">An AI agent that finds an app's hidden rules by watching</div></div>
+ <div class="win" id="w0" style="left:556px;top:66px;width:380px;height:266px"><img><i class="ring" id="r0a"></i><i class="ring" id="r0b"></i></div>
+ <div id="cap0" style="left:556px;top:346px;width:380px;font-size:15px;font-weight:700">The real screen, in a test company I set up</div></div>
+
+<div class="scene" id="s1"><svg class="stage" id="g1" width="960" height="438"></svg><div id="film1" style="left:0;top:0"></div>
+ <div class="pane code" style="left:24px;top:368px;width:430px;height:48px;padding:9px 14px"><pre id="cmd1"></pre></div>
+ <div id="count1" style="left:486px;top:296px;font-size:32px;font-weight:900"></div><div id="split1" style="left:486px;top:342px;width:450px;font-size:17px;font-weight:700"></div></div>
+
+<div class="scene" id="s2"><svg class="stage" id="g2" width="960" height="438"></svg>
+ <div class="thumb" id="t2a" style="left:176px;top:20px;width:176px;height:122px"><img></div><div class="thumb" id="t2b" style="left:176px;top:156px;width:176px;height:122px"><img></div><div class="thumb" id="t2c" style="left:176px;top:292px;width:176px;height:122px"><img></div>
+ <div class="pane code" style="left:376px;top:16px;width:560px;height:310px"><h3>The rule it wrote about the new hire</h3><pre id="json2" style="font-size:16px;line-height:1.55"></pre></div>
+ <div class="pane" id="callp2" style="left:376px;top:340px;width:560px;height:74px;padding:9px 16px"><h3 style="margin-bottom:2px">One call to Claude Opus 5.6</h3><pre id="call2"></pre></div>
+ <div class="bubble" id="q2" style="left:22px;top:150px"></div></div>
+
+<div class="scene" id="s3"><svg class="stage" id="g3" width="960" height="438"></svg>
+ <div class="bubble" id="say3" style="left:206px;top:232px;font-size:19px">Show me the new hire.</div>
+ <div class="pane" style="left:490px;top:16px;width:446px;height:266px;padding:6px 10px"><table><thead><tr><th>What it could watch next</th><th class="n">Would settle*</th></tr></thead><tbody id="opts3"></tbody></table></div>
+ <div class="pane" id="unp3" style="left:490px;top:296px;width:446px;height:118px;padding:9px 14px"><h3 style="margin-bottom:3px">What it didn't know, in its own words</h3><span id="unknown3" style="font-size:16px;line-height:1.3;display:block"></span></div>
+ <div style="left:24px;top:404px;font-size:13.5px;font-weight:700;opacity:.8">* its own estimate of how many open questions each would answer</div></div>
+
+<div class="scene" id="s4"><div class="win" id="w4" style="left:24px;top:16px;width:548px;height:384px"><img><i class="ring" id="r4a"></i><i class="ring" id="r4b"></i></div>
+ <div class="pane" style="left:596px;top:16px;width:340px;height:176px"><h3>Its confidence that the new hire's claims approve themselves</h3><div class="big" id="conf4" style="font-size:70px"></div><div style="height:16px;background:#ece5d6;border:2.5px solid var(--ink);border-radius:999px;margin-top:10px;overflow:hidden"><i id="bar4" style="display:block;height:100%;background:var(--pink)"></i></div></div>
+ <div class="pane" id="flagp4" style="left:596px;top:208px;width:340px;height:192px"><h3 style="color:var(--bad)">Flagged, in its own words</h3><span id="flag4" style="font-size:16.5px;line-height:1.3;display:block"></span></div></div>
+
+<div class="scene" id="s5"><div id="q5" style="left:24px;top:10px;font-size:36px;font-weight:900">Does choosing beat luck?</div>
+ <div class="win" id="w5" style="left:24px;top:72px;width:372px;height:260px"><img></div><div id="cap5" style="left:24px;top:346px;width:380px;font-size:15px;line-height:1.3;font-weight:700"></div>
+ <svg class="stage" id="g5" width="960" height="438"></svg><div id="end5" style="left:430px;top:392px;width:506px;text-align:center;font-size:18px;font-weight:800"></div></div>
+
+<div class="scene" id="s6"><div class="pane" style="left:24px;top:16px;width:560px;height:396px"><div style="font-size:20px;font-weight:800">Wikipedia's software, version 1</div><div class="dim" id="sub6" style="font-size:15px"></div><svg id="ch6" width="528" height="306" style="display:block;margin-top:4px"></svg></div>
+ <div id="n6" style="left:612px;top:26px;width:330px"><div><span class="big pill h" id="a6"></span><span class="tag">Heist chose</span></div><div style="margin-top:12px"><span class="big pill r" id="b6"></span><span class="tag">random</span></div><div style="font-size:15px;font-weight:700;margin-top:10px">predictions right, after 5 extra recordings</div></div>
+ <div class="stamp" id="st6" style="left:630px;top:236px;color:var(--bad);border-color:var(--bad)">Failed</div>
+ <div class="bubble" id="why6" style="left:612px;top:328px;width:214px;white-space:normal;font-size:16px;line-height:1.25">It chose without seeing the screenshots.</div><svg class="stage" id="g6" width="960" height="438"></svg></div>
+
+<div class="scene" id="s7"><div class="pane" style="left:24px;top:10px;width:560px;height:410px"><div style="font-size:20px;font-weight:800">Wikipedia's software, version 2, fresh rules</div><div class="dim" id="sub7" style="font-size:15px"></div><svg id="ch7" width="528" height="306" style="display:block;margin-top:4px"></svg><div class="dim" style="font-size:13.5px">Its instructions were improved on this app's old rules.</div></div>
+ <div id="n7" style="left:612px;top:16px;width:330px"><div id="na7"><span class="big pill h" id="a7"></span><span class="tag">Heist chose</span></div><div id="nb7" style="margin-top:12px"><span class="big pill r" id="b7"></span><span class="tag">random</span></div></div>
+ <div class="stamp" id="st7" style="left:622px;top:206px;color:var(--ok);border-color:var(--ok)">Passed</div>
+ <div class="pane" id="wp7" style="left:604px;top:292px;width:332px;height:120px;padding:8px 14px"><h3 style="margin-bottom:2px">WordPress, 10 runs</h3><div style="font-size:30px;font-weight:900;line-height:1.2"><span id="wa7" style="color:var(--pink)"></span> <span class="dim" style="font-size:17px;font-weight:600">against</span> <span id="wb7"></span> <span class="dim" style="font-size:17px;font-weight:600">random</span></div><div style="font-size:17px;margin-top:2px" id="wd7"></div></div>
+ <svg class="stage" id="g7" width="960" height="438"></svg></div>
+
+<div class="scene" id="s8"><div id="h8" style="left:24px;top:10px;font-size:34px;font-weight:900">Where a company could use it</div>
+ <div class="pane card" id="k8a" style="left:24px;top:70px;width:292px;height:340px"><svg id="g8a" width="290" height="176"></svg><div style="padding:6px 18px"><b>Find gaps in approvals</b><span>Finance and audit teams see who can really approve what.</span></div></div>
+ <div class="pane card" id="k8b" style="left:334px;top:70px;width:292px;height:340px"><svg id="g8b" width="290" height="176"></svg><div style="padding:6px 18px"><b>Map an old system</b><span>IT teams write down what it really allows, before replacing it.</span></div></div>
+ <div class="pane card" id="k8c" style="left:644px;top:70px;width:292px;height:340px"><svg id="g8c" width="290" height="176"></svg><div style="padding:6px 18px"><b>Check an account first</b><span>Security teams see what an account can do, before an AI agent gets it.</span></div></div></div>
+
+<div class="scene" id="s9"><svg class="stage" id="g9" width="960" height="438"></svg>
+ <div style="left:486px;top:26px;width:450px"><div id="mark9" style="font-size:74px;font-weight:900;line-height:1;transform-origin:left center;color:#fff;-webkit-text-stroke:3px #1d1136;paint-order:stroke fill;text-shadow:5px 5px 0 #1d1136">Heist</div><div id="chips9" style="margin-top:20px"></div><div id="l9a" style="font-size:21px;font-weight:800;margin-top:4px"></div><div id="l9b" style="font-size:21px;font-weight:800;margin-top:6px"></div>
+ <div class="pane" id="by9" style="margin-top:18px;display:inline-block;padding:8px 18px"><div style="font-size:27px;font-weight:900">Built by Nivetha</div><div class="dim" style="font-size:18px">github.com/Nivetha200111</div></div><div id="fine9" style="font-size:14px;font-weight:700;margin-top:14px;opacity:.85">Results and details: link in the post. Voice: AI, from ElevenLabs.</div></div></div>
+
+<div class="sub" id="sub"></div>
+<script>
+const $ = (id) => document.getElementById(id), clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => 1 - (1 - clamp(x)) ** 3, mix = (a, b, k) => a + (b - a) * k, NS = "http://www.w3.org/2000/svg";
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])), avg = (a, k) => a.reduce((s, r) => s + r[k], 0) / a.length;
+const INK = "#1d1136", MUTED = "fill:#5d5378", PINK = "#ff2e7e", GREY = "#9aa1b2", LINE = { stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" };
+const TITLES = ["What it found", "Step 1: record the app", "Step 2: learn the rules", "Step 3: choose what to watch", "What the recording showed", "The test", "Version 1", "Version 2, then WordPress", "", ""];
+// one pair of fruit colours per screen
+const BG = [["#ff4d97", "#ffb81f"], ["#19c8ff", "#8a7dff"], ["#a6f02a", "#12d8a0"], ["#bb86ff", "#ff62c0"], ["#ff5f86", "#ffb52e"], ["#ff9a1f", "#ff5a95"], ["#5fa4ff", "#b088ff"], ["#8eed2f", "#14d6b3"], ["#ffc61a", "#ff6fb5"], ["#ff4d97", "#ffb81f"]];
+const PEOPLE = [["olivia", "Owner", "#8b4dff"], ["frank", "Finance", "#2ec4ff"], ["sara", "Sales manager", "#ff7a1a"], ["tom", "Support manager", "#3d6bff"], ["raj", "Sales rep", "#ff5fa8"], ["uma", "Support agent", "#ffc21a"], ["nina", "New hire", "#a8f03c"]];
+let V, D;
+// ---- drawing ----
+function el(tag, at = {}, parent, text) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; if (parent) parent.append(e); return e; }
+function fig(svg, id, color, label, ly = 18) {  // a little person
+  const g = el("g", { id }, svg); el("ellipse", { cx: 0, cy: 1, rx: 15, ry: 4, fill: INK, opacity: .28 }, g); const b = el("g", { class: "b" }, g);
+  el("path", { d: "M-13 0Q-15-27 0-31Q15-27 13 0Z", fill: color, ...LINE }, b); el("circle", { cx: 0, cy: -41, r: 10.5, fill: color, ...LINE }, b); el("circle", { cx: -3.6, cy: -42, r: 1.8, fill: INK }, b); el("circle", { cx: 3.6, cy: -42, r: 1.8, fill: INK }, b); el("path", { d: "M-3-37Q0-34.5 3-37", fill: "none", stroke: INK, "stroke-width": 1.4, "stroke-linecap": "round" }, b);
+  if (label) el("text", { y: ly, "text-anchor": "middle", "font-size": 11, "font-weight": 800 }, g, label); return g;
+}
+function bot(svg, id, eye = PINK, label = "") {  // the agent
+  const g = el("g", { id }, svg); el("ellipse", { cx: 0, cy: 1, rx: 20, ry: 4.5, fill: INK, opacity: .28 }, g); const b = el("g", { class: "b" }, g), shell = "#ffffff";
+  el("path", { d: "M0-66V-76", stroke: INK, "stroke-width": 3 }, b); el("circle", { cx: 0, cy: -79, r: 4.2, fill: eye, ...LINE }, b);
+  el("rect", { x: -16, y: -30, width: 32, height: 29, rx: 7, fill: shell, ...LINE }, b); el("rect", { x: -9, y: -22, width: 18, height: 7, rx: 3.5, fill: eye, stroke: INK, "stroke-width": 1.5 }, b); el("rect", { x: -21, y: -66, width: 42, height: 32, rx: 10, fill: shell, ...LINE }, b); el("circle", { cx: 0, cy: -50, r: 10.5, fill: INK }, b); el("circle", { class: "pupil", cx: 0, cy: -50, r: 4.8, fill: eye }, b);
+  el("rect", { class: "blind", x: -25, y: -59, width: 50, height: 17, rx: 3, fill: INK, opacity: 0 }, b);
+  if (label) el("text", { y: 21, "text-anchor": "middle", "font-size": 12.5, "font-weight": 900 }, g, label); return g;
+}
+function put(id, x, y, s = 1, hop = 0, o = 1) { const g = $(id); g.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); g.querySelector(".b").setAttribute("transform", `translate(0 ${-hop / s})`); g.style.opacity = o; }
+function look(id, x, y, s, tx, ty) { const p = $(id).querySelector(".pupil"), dx = tx - x, dy = ty - (y - 50 * s), d = Math.hypot(dx, dy) || 1; p.setAttribute("cx", dx / d * 4.8); p.setAttribute("cy", -50 + dy / d * 4.8); }
+function desk(svg, x, y, name) { const g = el("g", { transform: `translate(${x} ${y})` }, svg); el("rect", { x: -44, y: -10, width: 88, height: 10, rx: 2, fill: INK }, g); el("rect", { x: -5, y: -18, width: 10, height: 8, fill: INK }, g); el("rect", { x: -34, y: -62, width: 68, height: 46, rx: 5, fill: INK }, g); el("rect", { x: -29, y: -57, width: 58, height: 36, rx: 2, fill: "#fff" }, g); el("rect", { x: -29, y: -57, width: 58, height: 9, fill: "#8b4dff" }, g); el("text", { y: -70, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800 }, g, name); return g; }
+function paper(svg, id, stamp) { const g = el("g", { id }, svg); el("rect", { x: -24, y: -31, width: 48, height: 62, rx: 4, fill: "#fff", ...LINE }, g); [-18, -8, 2].forEach((y) => el("rect", { x: -16, y, width: 32, height: 3, fill: "#c9c2d8" }, g)); if (stamp) { const s = el("g", { class: "stp" }, g); el("rect", { x: -30, y: -11, width: 60, height: 22, rx: 4, fill: "#fff", stroke: "#e0122f", "stroke-width": 3 }, s); el("text", { y: 5, "text-anchor": "middle", "font-size": 11, "font-weight": 900, style: "fill:#e0122f" }, s, "APPROVED"); } return g; }
+const hopAt = (t, t0, d = .42, h = 24) => { const k = (t - t0) / d; return k > 0 && k < 1 ? h * Math.sin(Math.PI * k) : 0; };
+const pop = (t, t0, d = .28) => { const k = clamp((t - t0) / d); return k <= 0 ? 0 : ease(k) * (1 + .22 * Math.sin(Math.PI * k)); };
+const show = (id, t, t0, d = .25, dy = 10) => { const k = ease((t - t0) / d), e = $(id); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * dy}px)`; return k; };
+function slam(id, t, t0, rot) { const k = clamp((t - t0) / .18), e = $(id); e.style.opacity = k > 0 ? 1 : 0; e.style.transform = `rotate(${rot}deg) scale(${mix(3, 1, ease(k))})`; }
+const typed = (s, t, t0, cps) => s.slice(0, Math.max(0, Math.floor((t - t0) * cps)));
+function view(id, key, [x, y, w], rings = []) { const e = $(id), img = e.querySelector("img"), k = e.clientWidth / w, src = "shot/" + key; if (img.getAttribute("src") !== src) img.src = src; img.style.cssText = `width:${1000 * k}px;left:${-x * k}px;top:${-y * k}px`; rings.forEach(([r, a, b, c, d, on]) => { $(r).style.cssText = `left:${(a - x) * k}px;top:${(b - y) * k}px;width:${c * k}px;height:${d * k}px;opacity:${on ? 1 : 0}`; }); }
+// score as it watches more: one line for random recordings, one for its own choices
+const CX = (i) => 58 + i * 88, CY = (p) => 262 - (p - 50) / 50 * 236;
+function chart(id, c) {
+  const svg = $(id); [50, 75, 100].forEach((p) => { el("path", { d: `M50 ${CY(p)}H506`, stroke: "#e6dfcf", "stroke-width": 1.5 }, svg); el("text", { x: 44, y: CY(p) + 5, "text-anchor": "end", "font-size": 13, style: MUTED }, svg, p + "%"); });
+  c.random.forEach((_, i) => el("text", { x: CX(i), y: 282, "text-anchor": "middle", "font-size": 13, style: MUTED }, svg, i ? `+${i}` : "3")); el("text", { x: 282, y: 300, "text-anchor": "middle", "font-size": 13, style: MUTED }, svg, "recordings watched");
+  el("path", { class: "r", fill: "none", stroke: GREY, "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg); el("path", { class: "a", fill: "none", stroke: PINK, "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg); el("circle", { class: "rd", r: 8, fill: GREY, stroke: "#fffdf7", "stroke-width": 2.5 }, svg); el("circle", { class: "ad", r: 9, fill: PINK, stroke: "#fffdf7", "stroke-width": 2.5 }, svg);
+  const g = el("g", { class: "key" }, svg); el("circle", { cx: 66, cy: 14, r: 7, fill: PINK }, g); el("text", { x: 79, y: 19, "font-size": 14, "font-weight": 800 }, g, "Heist chose"); el("circle", { cx: 186, cy: 14, r: 7, fill: GREY }, g); el("text", { x: 199, y: 19, "font-size": 14, "font-weight": 800 }, g, "Random");
+}
+function draw(id, c, p) {  // p: how many recordings in, 0 to 5
+  const svg = $(id), line = (ys) => { const n = Math.floor(p), pts = ys.slice(0, n + 1).map((y, i) => [CX(i), CY(y)]); if (n < 5) pts.push([CX(p), CY(mix(ys[n], ys[n + 1], p - n))]); return pts; };
+  [["r", "rd", c.random], ["a", "ad", c.asked]].forEach(([l, d, ys]) => { const pts = line(ys), last = pts.at(-1); svg.querySelector("." + l).setAttribute("d", "M" + pts.map((q) => q.join(" ")).join("L")); svg.querySelector("." + d).setAttribute("cx", last[0]); svg.querySelector("." + d).setAttribute("cy", last[1]); });
+}
+const DICE = [3, 5, 1, 6, 2].map((n) => ({ 1: [[0, 0]], 2: [[-4, -4], [4, 4]], 3: [[-4, -4], [0, 0], [4, 4]], 5: [[-4, -4], [4, -4], [0, 0], [-4, 4], [4, 4]], 6: [[-4, -5], [4, -5], [-4, 0], [4, 0], [-4, 5], [4, 5]] }[n]));
+// ---- every frame ----
+function render(t) {
+  let n = V.scenes.findIndex((s, i) => t >= s.start && (!V.scenes[i + 1] || t < V.scenes[i + 1].start)); if (n < 0) n = 0;
+  const s = V.scenes[n], c = s.c, u = t - s.start; $("title").textContent = TITLES[n]; $("title").style.display = TITLES[n] ? "" : "none"; $("note").textContent = n <= 4 ? "Test company. Replay of a saved run" : n <= 7 ? "Averages of 5 runs" : "";
+  document.body.style.background = `linear-gradient(135deg, ${BG[n][0]}, ${BG[n][1]})`;
+  [...$("fx").children].forEach((e, i) => { e.setAttribute("cx", (i * 173 + 60) % 960 + 46 * Math.sin(t * .55 + i * 1.7)); e.setAttribute("cy", (i * 131 + 40) % 480 + 34 * Math.cos(t * .45 + i * 2.3)); });
+  document.querySelectorAll(".scene").forEach((e, i) => { e.style.visibility = i === n ? "visible" : "hidden"; e.style.opacity = i === n && n ? ease(u / .18) : 1; });
+  const line = V.lines.filter((l) => t >= l[0] - .05).at(-1); $("sub").textContent = line ? line[1] : "";
+  if (n === 0) {
+    PEOPLE.slice(0, 6).forEach(([id], i) => put("p0-" + id, 44 + i * 38, 350, 1.1, 2.5 * Math.abs(Math.sin(t * 2.4 + i))));
+    put("p0-nina", mix(272, 304, ease((t - c[0]) / .5)), 350, 1.3, hopAt(t, c[0], .5, 34) + hopAt(t, c[1] + .25, .3, 10));
+    $("paper0").setAttribute("transform", `translate(372 214) scale(${pop(t, c[1] - .25) * 1.25})`); const k = clamp((t - c[1] - .1) / .16), st = $("paper0").querySelector(".stp"); st.style.opacity = k > 0 ? 1 : 0; st.setAttribute("transform", `rotate(-10) scale(${mix(3.2, 1, ease(k))})`); $("by0").style.opacity = ease((t - c[1] - .45) / .2);
+    const w = ease((t - c[2]) / .3); $("w0").style.opacity = w; $("cap0").style.opacity = w; view("w0", "odoo-new-2", [440, 60, 560], [["r0a", 838, 106, 98, 40, t > c[2] + .35], ["r0b", 510, 272, 214, 38, t > c[2] + .8]]);
+    const d = ease((t - c[3]) / .4), by = mix(-90, 350, d); put("b0", 496, by, 1.45, hopAt(t, c[4], .35, 26), t > c[3] ? 1 : 0); look("b0", 496, by, 1.45, 372, 214); $("bang0").style.opacity = t > c[4] ? 1 : 0; $("bang0").setAttribute("transform", `translate(496 ${212 - hopAt(t, c[4], .35, 26)}) scale(${pop(t, c[4])})`);
+    show("mark0", t, c[5], .3, 14);
+  }
+  if (n === 1) {
+    const T = .36, tt = Math.max(0, (t - c[1]) / T), k = Math.floor(tt), f = tt - k, g = ease((f - .55) / .45);
+    PEOPLE.forEach(([id], i) => { const slot = ((i - k) % 7 + 7) % 7; if (slot === 0) put("p1-" + id, mix(250, 70, g), 330, 1.15, 74 * Math.sin(Math.PI * g)); else put("p1-" + id, 250 - (slot - g) * 30, 330, 1.15, 5 * Math.sin(Math.PI * g)); });
+    const fl = t > c[1] ? clamp(1 - Math.abs(f - .3) / .14) : 0; $("flash1").setAttribute("opacity", fl); $("flash1").setAttribute("r", 14 + 40 * fl);
+    [...$("film1").children].forEach((e, i) => { const z = pop(t, c[1] + (i + .3) * T); e.style.opacity = z > 0 ? 1 : 0; e.style.transform = `scale(${z}) rotate(${(i % 3 - 1) * 2}deg)`; });
+    const all = D.pool + D.exam; $("count1").textContent = `${Math.round(clamp((t - c[1]) / 2.6) * all)} recordings`; $("count1").style.opacity = t > c[1] ? 1 : 0; show("split1", t, c[2] + .2);
+    $("cmd1").textContent = typed("$ python scripts/record_odoo.py", t, c[0], 34) + (Math.floor(t * 2.5) % 2 ? "" : "▌");
+  }
+  if (n === 2) {
+    ["t2a", "t2b", "t2c"].forEach((id, i) => { const z = ease((t - c[0] - i * .28) / .3); $(id).style.opacity = z; $(id).style.transform = `translateX(${(1 - z) * -30}px)`; });
+    const eye = t < c[1] ? [264, 81 + 136 * Math.min(2, Math.max(0, Math.floor((t - c[0]) / .45)))] : [600, 120 + 40 * Math.sin(t * 3)]; put("b2", 88, 384, 1.9, hopAt(t, c[1], .35, 14)); look("b2", 88, 384, 1.9, ...eye);
+    const full = D.json, text = typed(full, t, c[1], 110), done = text.length >= full.length;
+    if (done && t > c[3] + .7) $("json2").innerHTML = full.split("\n").map((l) => l.includes('"confidence"') ? `<span class="hot" style="font-weight:700">${esc(l)}</span>` : esc(l)).join("\n"); else $("json2").textContent = text + (done ? "" : "▌");
+    $("callp2").style.opacity = ease((t - c[1] - full.length / 110) / .3);
+    const q = $("q2"), z = pop(t, c[2]); q.style.opacity = z > 0 ? 1 : 0; q.style.transform = `scale(${z})`; q.textContent = t > c[3] + .7 ? "50 / 50" : "New hire?";
+  }
+  if (n === 3) {
+    const X = (i) => 44 + i * 64, ping = (x) => { const m = ((x % 12) + 12) % 12; return m <= 6 ? m : 12 - m; }, p1 = ping((c[1] - c[0]) / .16);
+    const pos = t < c[0] ? 0 : t < c[1] ? ping((t - c[0]) / .16) : mix(p1, 6, ease((t - c[1]) / .3)), lit = t > c[0] ? 1 : 0, locked = t > c[1] + .3, fx = X(pos);
+    PEOPLE.forEach(([id], i) => put("p3-" + id, X(i), 150, 1.25, i === 6 && locked ? hopAt(t, c[1] + .3, .4, 22) + hopAt(t, c[1] + .9, .4, 14) : 0, Math.abs(i - pos) < .6 || !lit ? 1 : .5));
+    put("b3", 150, 384, 1.8); look("b3", 150, 384, 1.8, fx, 150); $("beam3").setAttribute("points", `150,${384 - 50 * 1.8} ${fx - 28},160 ${fx + 28},160`); $("beam3").setAttribute("opacity", lit * .55); $("spot3").setAttribute("cx", fx); $("spot3").setAttribute("opacity", lit); $("spot3").setAttribute("stroke-width", locked ? 4.5 : 2.5);
+    const z = pop(t, c[1] + .15); $("say3").style.opacity = z > 0 ? 1 : 0; $("say3").style.transform = `scale(${z})`;
+    [...$("opts3").children].forEach((e, i) => { e.style.opacity = ease((t - c[0] - .2 - i * .14) / .25); const on = locked && !i; e.style.background = on ? "#ffd23f" : ""; e.style.fontWeight = on ? 800 : 600; });
+    $("unp3").style.opacity = ease((t - c[0] - 1) / .3);
+  }
+  if (n === 4) {
+    const z = ease((t - c[1] + .15) / .6); view("w4", "odoo-new-2", [mix(0, 440, z), mix(0, 60, z), mix(1000, 560, z)], [["r4a", 838, 106, 98, 40, t > c[0] + .15], ["r4b", 510, 272, 214, 38, t > c[1] + .1]]);
+    const v = mix(D.sure[2], D.sure[3], ease((t - c[2] - .3) / .9)) * 100; $("conf4").textContent = Math.round(v) + "%"; $("bar4").style.width = v + "%"; $("conf4").style.transform = `scale(${1 + .12 * Math.sin(Math.PI * clamp((t - c[2] - 1.1) / .3))})`; $("conf4").style.transformOrigin = "left center";
+    show("flagp4", t, c[3], .3, 14);
+  }
+  if (n === 5) {
+    show("q5", t, c[0], .3); const w = ease((t - c[1]) / .3); $("w5").style.opacity = w; $("cap5").style.opacity = w; view("w5", "wiki-boss", [0, 0, 1000]);
+    [["b5r", 590, c[3]], ["b5h", 820, c[4]]].forEach(([id, x, at], j) => { put(id, x, 348, 1.7, hopAt(t, at, .4, 26) + hopAt(t, at + .55, .35, 14), ease((t - c[2] + .2) / .3)); look(id, x, 348, 1.7, x + 30 * Math.sin(t * 2 + j), 150); });
+    $("vs5").style.opacity = ease((t - c[2]) / .3); document.querySelectorAll("#g5 .same").forEach((e, i) => { e.style.opacity = ease((t - c[2] - (i % 3) * .1) / .2); });
+    document.querySelectorAll("#g5 .die").forEach((e, i) => { const z = pop(t, c[3] + .15 + i * .13); e.setAttribute("transform", `translate(${590 - 72 + i * 36} 150) scale(${z}) rotate(${(1 - clamp((t - c[3] - .15 - i * .13) / .35)) * 180})`); });
+    document.querySelectorAll("#g5 .pick").forEach((e, i) => { const z = pop(t, c[4] + .15 + i * .13); e.setAttribute("transform", `translate(${820 - 72 + i * 36} 150) scale(${z})`); });
+    $("lr5").style.opacity = ease((t - c[3] - .2) / .3); $("lh5").style.opacity = ease((t - c[4] - .2) / .3); show("end5", t, c[4] + .9);
+  }
+  if (n === 6) {
+    draw("ch6", D.curves.one, 5 * ease((t - c[0] - .2) / 1.3)); slam("st6", t, c[1] + .1, -8);
+    const k = ease((t - c[2]) / .6); $("n6").style.opacity = ease((t - c[2] + .1) / .25); $("a6").textContent = Math.round(mix(50, avg(D.one, 1), k)) + "%"; $("b6").textContent = Math.round(mix(50, avg(D.one, 0), k)) + "%";
+    put("b6r", 886, 412, 1.3, hopAt(t, c[3], .35, 12), ease((t - c[3] + .1) / .25)); $("b6r").querySelector(".blind").setAttribute("opacity", 1); show("why6", t, c[3]);
+  }
+  if (n === 7) {
+    const off = ease((t - c[0] - .1) / .5), blind = $("b7r").querySelector(".blind"); put("b7r", 900, 274, 1.1, hopAt(t, c[0] + .1, .45, 26) + hopAt(t, c[3] + 1, .35, 16)); blind.setAttribute("opacity", 1 - off); blind.setAttribute("transform", `translate(${off * 50} ${-off * 60}) rotate(${off * 70})`); look("b7r", 900, 274, 1.1, 700, 80);
+    draw("ch7", D.curves.two, 5 * ease((t - c[1]) / 1.3));
+    const ka = ease((t - c[2]) / .7), kb = ease((t - c[3]) / .6); $("na7").style.opacity = ease((t - c[2] + .1) / .2); $("nb7").style.opacity = ease((t - c[3] + .1) / .2); $("a7").textContent = Math.round(mix(50, avg(D.two, 1), ka)) + "%"; $("b7").textContent = Math.round(mix(50, avg(D.two, 0), kb)) + "%";
+    slam("st7", t, c[3] + .9, -7); show("wp7", t, c[4], .3, 16); $("wd7").style.opacity = ease((t - c[5]) / .25);
+  }
+  if (n === 8) {
+    show("h8", t, c[0], .3); ["k8a", "k8b", "k8c"].forEach((id, i) => show(id, t, c[i + 1] - .1, .35, 26));
+    $("lens8").setAttribute("transform", `translate(${196 + 20 * Math.sin(t * 2.3)} ${74 + 12 * Math.cos(t * 1.8)})`); put("p8a", 66, 150, 1.5, hopAt(t, c[1] + .2, .4, 16));
+    document.querySelectorAll("#g8b .row").forEach((e, i) => { e.setAttribute("width", 44 * ease((t - c[2] - .3 - i * .22) / .25)); }); put("b8b", 145, 150, .95); look("b8b", 145, 150, .95, 145 + 60 * Math.sin(t * 2.2), 70);
+    put("b8c", 76, 150, 1.4, hopAt(t, c[3] + .2, .4, 16)); look("b8c", 76, 150, 1.4, 200, 80); document.querySelectorAll("#g8c .tick").forEach((e, i) => { e.style.opacity = t > c[3] + .5 + i * .28 ? 1 : 0; });
+  }
+  if (n === 9) {
+    PEOPLE.forEach(([id], i) => put("p9-" + id, 36 + i * 44, 356, 1.2, 14 * Math.max(0, Math.sin(t * 5 - i * .7)) ** 2)); put("b9", 392, 356, 2.1, hopAt(t, c[3], .4, 30) + hopAt(t, c[4], .4, 30)); look("b9", 392, 356, 2.1, 700, 100);
+    [...$("chips9").children].forEach((e, i) => { const z = pop(t, c[0] + i * .28); e.style.opacity = z > 0 ? 1 : 0; e.style.transform = `scale(${z})`; }); show("l9a", t, c[1]); show("l9b", t, c[2]);
+    $("mark9").style.transform = `scale(${1 + .1 * Math.sin(Math.PI * clamp((t - c[3]) / .4))})`; show("by9", t, c[4], .3, 14); $("fine9").style.opacity = ease((t - c[4] - .5) / .3) * .85;
+  }
+}
+window.ready = (async () => {
+  [V, D] = await Promise.all(["voice.json", "data.json"].map((f) => fetch(f).then((r) => r.json()))); if (V.scenes.length !== TITLES.length) throw new Error("one screen per scene");
+  for (let i = 0; i < 10; i++) el("circle", i % 3 ? { r: 34 + (i * 37) % 80, fill: "#fff", opacity: .17 } : { r: 26 + (i * 23) % 50, fill: "none", stroke: "#fff", "stroke-width": 7, opacity: .32 }, $("fx"));
+  const pct = (x) => Math.round(x) + "%", ground = (g, d) => el("path", { d, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, g);
+  // 0: what it found
+  let g = $("g0"); ground(g, "M20 352H530"); desk(g, 372, 350, "Expenses"); PEOPLE.forEach(([id, role, color]) => fig(g, "p0-" + id, color, id === "nina" ? role : "")); paper(g, "paper0", true);
+  const by = el("g", { id: "by0" }, g); el("rect", { x: 282, y: 258, width: 180, height: 24, rx: 12, fill: "#fff", ...LINE }, by); el("text", { x: 372, y: 275, "text-anchor": "middle", "font-size": 13, "font-weight": 900, style: "fill:#e0122f" }, by, "approved by: the new hire");
+  bot(g, "b0"); el("text", { id: "bang0", "text-anchor": "middle", "font-size": 50, "font-weight": 900, style: "fill:#fff;stroke:#1d1136;stroke-width:7px;paint-order:stroke" }, g, "!");
+  // 1: record
+  g = $("g1"); ground(g, "M20 332H460"); desk(g, 310, 330, "Odoo"); el("circle", { id: "flash1", cx: 310, cy: 290, r: 20, fill: "#fff", opacity: 0 }, g); PEOPLE.forEach(([id, role, color]) => fig(g, "p1-" + id, color, ""));
+  D.film.forEach((id, i) => { const d = document.createElement("div"); d.className = "thumb"; d.style.cssText = `position:absolute;left:${486 + (i % 4) * 114}px;top:${22 + Math.floor(i / 4) * 90}px;width:104px;height:73px`; const im = new Image(); im.src = "thumb/" + id; d.append(im); $("film1").append(d); });
+  $("split1").textContent = `${D.pool} the agent can ask to watch. ${D.exam} kept hidden, to score it.`;
+  // 2: learn
+  bot($("g2"), "b2"); ["E029", "E018", "E040"].forEach((id, i) => { $(["t2a", "t2b", "t2c"][i]).querySelector("img").src = "thumb/" + id; });
+  D.json = "{\n" + ["in_words", "actions", "claimants", "outcome", "confidence"].map((k) => `  "${k}": ${JSON.stringify(D.rule[k])}`).join(",\n") + "\n}";
+  const f = D.calls[0]; $("call2").textContent = `${f.in.toLocaleString("en-US")} tokens in   ${f.out.toLocaleString("en-US")} out   ${f.seconds} s   $${f.cost.toFixed(2)}`;
+  // 3: choose
+  g = $("g3"); el("polygon", { id: "beam3", fill: "#fff", opacity: 0 }, g); el("ellipse", { id: "spot3", cy: 152, rx: 28, ry: 8, fill: "#fff", stroke: INK, opacity: 0 }, g); PEOPLE.forEach(([id, role, color], i) => fig(g, "p3-" + id, color, role, 18 + (i % 2) * 13)); bot(g, "b3");
+  $("opts3").innerHTML = D.options.map((o) => `<tr><td>${esc(o.what)}</td><td class="n">${o.settles}</td></tr>`).join(""); $("unknown3").textContent = `“${D.unknown}”`;
+  // 4: what it saw
+  $("flag4").textContent = `“${D.flagged}”`;
+  // 5: the test
+  $("cap5").textContent = `MediaWiki, the software behind Wikipedia. ${D.wiki[0] + D.wiki[1]} situations. The rules were drawn at random by code.`; $("end5").textContent = `Both are scored on ${D.wiki[1]} situations neither has watched.`;
+  g = $("g5"); el("text", { id: "vs5", x: 705, y: 300, "text-anchor": "middle", "font-size": 22, "font-weight": 900 }, g, "against");
+  [590, 820].forEach((x) => { [-36, 0, 36].forEach((dx) => el("rect", { class: "same", x: x + dx - 14, y: 84, width: 28, height: 20, rx: 4, fill: "#fff", ...LINE }, g)); el("text", { class: "same", x, y: 76, "text-anchor": "middle", "font-size": 13.5, "font-weight": 800 }, g, "the same 3 recordings"); });
+  DICE.forEach((dots) => { const d = el("g", { class: "die" }, g); el("rect", { x: -14, y: -14, width: 28, height: 28, rx: 6, fill: "#fff", ...LINE }, d); dots.forEach(([a, b]) => el("circle", { cx: a * 1.6, cy: b * 1.6, r: 2.4, fill: INK }, d)); });
+  for (let i = 0; i < 5; i++) { const d = el("g", { class: "pick" }, g); el("rect", { x: -14, y: -14, width: 28, height: 28, rx: 6, fill: PINK, ...LINE }, d); el("circle", { r: 7, fill: "none", stroke: "#fff", "stroke-width": 2.5 }, d); el("circle", { r: 2.6, fill: "#fff" }, d); }
+  el("text", { id: "lr5", x: 590, y: 192, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800 }, g, "then 5 picked by chance"); el("text", { id: "lh5", x: 820, y: 192, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800 }, g, "then 5 it chose itself");
+  bot(g, "b5r", GREY, "Random"); bot(g, "b5h", PINK, "Heist");
+  // 6 and 7: the scores
+  const what = `Predictions right on ${D.wiki[1]} unseen situations, as it watches more`; $("sub6").textContent = what; $("sub7").textContent = what; chart("ch6", D.curves.one); chart("ch7", D.curves.two); bot($("g6"), "b6r"); bot($("g7"), "b7r");
+  $("wa7").textContent = pct(avg(D.wp, 1)); $("wb7").textContent = pct(avg(D.wp, 0)); $("wd7").innerHTML = `<span style="font-weight:900;color:var(--ok)">PASSED</span> ahead by ${Math.round(avg(D.wp, 1) - avg(D.wp, 0))} points`;
+  // 8: uses
+  const band = (g, fill) => { el("rect", { width: 290, height: 152, fill }, g); el("path", { d: "M0 152H290", stroke: INK, "stroke-width": 3 }, g); };
+  g = $("g8a"); band(g, "#bfeaff"); fig(g, "p8a", "#2ec4ff", ""); paper(g, "paper8", true).setAttribute("transform", "translate(196 82) scale(1.5)"); const lens = el("g", { id: "lens8" }, g); el("circle", { r: 24, fill: "rgba(255,255,255,.45)", stroke: INK, "stroke-width": 5 }, lens); el("path", { d: "M17 17L38 38", stroke: INK, "stroke-width": 8, "stroke-linecap": "round" }, lens);
+  g = $("g8b"); band(g, "#dcf7a6"); el("rect", { x: 22, y: 84, width: 62, height: 50, rx: 4, fill: "#d9cdb0", ...LINE }, g); el("rect", { x: 29, y: 91, width: 48, height: 30, fill: "#2f3b2f" }, g); el("rect", { x: 30, y: 134, width: 46, height: 16, fill: "#b9ad90", ...LINE }, g); el("text", { x: 53, y: 74, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800 }, g, "old system");
+  el("rect", { x: 206, y: 74, width: 66, height: 46, rx: 6, fill: INK }, g); el("rect", { x: 212, y: 80, width: 54, height: 34, rx: 2, fill: "#a8f03c" }, g); el("rect", { x: 234, y: 120, width: 10, height: 22, fill: INK }, g); el("rect", { x: 220, y: 142, width: 38, height: 8, rx: 2, fill: INK }, g); el("text", { x: 239, y: 64, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800 }, g, "new system");
+  el("rect", { x: 116, y: 22, width: 60, height: 58, rx: 5, fill: "#fff", ...LINE }, g); [0, 1, 2, 3].forEach((i) => el("rect", { class: "row", x: 124, y: 31 + i * 12, width: 0, height: 5, fill: i === 3 ? "#e0122f" : "#9aa1b2" }, g)); el("text", { x: 146, y: 15, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800 }, g, "its real rules"); bot(g, "b8b");
+  g = $("g8c"); band(g, "#ffd9ec"); el("rect", { x: 140, y: 22, width: 126, height: 112, rx: 9, fill: "#fff", ...LINE }, g); el("path", { d: "M140 46V31a9 9 0 0 1 9-9h108a9 9 0 0 1 9 9v15z", fill: "#8b4dff", ...LINE }, g); el("text", { x: 203, y: 39, "text-anchor": "middle", "font-size": 12, "font-weight": 900, style: "fill:#fff" }, g, "ACCOUNT");
+  [["can read", "#0f9d58", "✓"], ["can edit", "#0f9d58", "✓"], ["can approve", "#e0122f", "!"]].forEach(([w, col, m], i) => { el("text", { x: 152, y: 70 + i * 24, "font-size": 13.5, "font-weight": 700 }, g, w); el("text", { class: "tick", x: 250, y: 70 + i * 24, "text-anchor": "middle", "font-size": 16, "font-weight": 900, style: `fill:${col}` }, g, m); }); bot(g, "b8c");
+  // 9: the end
+  g = $("g9"); ground(g, "M10 358H450"); PEOPLE.forEach(([id, role, color]) => fig(g, "p9-" + id, color, "")); bot(g, "b9");
+  $("chips9").innerHTML = [["Python", "#63d8ff"], ["Playwright", "#b3f562"], ["Claude Opus 5.6", "#ffb454"]].map(([x, col]) => `<span class="chip" style="background:${col}">${x}</span>`).join(""); $("l9a").textContent = "3 real apps: Odoo, MediaWiki, WordPress"; $("l9b").textContent = `${D.one.length + D.two.length + D.wp.length} scored runs against random recordings`;
+  window.keep = await Promise.all([...document.images].filter((i) => i.getAttribute("src")).concat(["odoo-new-2", "wiki-boss"].map((k) => { const i = new Image(); i.src = "shot/" + k; return i; })).map(async (i) => { await i.decode(); return i; }));
+  render(0); await Promise.all(["900 20px Archivo", "500 15px 'JetBrains Mono'"].map((x) => document.fonts.load(x))); await document.fonts.ready; return V.length;
+})();
+</script></body></html>
