@@ -79,15 +79,15 @@ tr.hot td{color:var(--text);background:var(--hl);font-weight:800}tr.hot td:first
 <header class="wrap hero">
  <div class="name"><b>Heist</b><span>A personal project by <a href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">Nivetha</a></span></div>
  <h1>Can an AI agent work out what it needs to learn next?</h1>
- <p class="lead">An eval study. Heist is an agent that watches recordings of software, writes down its hidden rules, and chooses what to watch next. I tested whether choosing beats random recordings: three studies, two apps, 20 scored runs.</p>
+ <p class="lead">Every app has rules nobody wrote down: who can approve, edit or publish. Heist is an AI agent that works them out by watching people use the app, and chooses what to watch next. The video replays one real run, step by step. Below it: whether choosing beats random recordings, over three studies, two apps and 20 scored runs.</p>
  <nav class="jump" aria-label="On this page"><a href="#tests">The studies</a><a href="#odoo">A case study</a><a href="#uses">Where companies could use it</a><a href="#work">The work behind it</a></nav>
- <video controls preload="metadata" playsinline poster="poster.jpg" src="heist.mp4" aria-label="The eval study as a video, with subtitles"></video>
+ <video controls preload="metadata" playsinline poster="poster.jpg" src="heist.mp4" aria-label="A real run of the agent, replayed, with subtitles"></video>
  <p class="cap2"><span id="vlen"></span>, with subtitles. The voice is AI, from ElevenLabs.</p>
 </header>
 <section class="wrap" id="tests">
  <h2>The studies</h2>
  <p class="lead">Does choosing help? Two agents use the same model and start from the same three recordings. Each gets five more: one at random, one it chooses. Then both are marked on situations they've never seen. The pass mark was set before each study.</p>
- <div class="scroll" style="margin-top:28px"><table><thead><tr><th>Test</th><th class="n">Runs</th><th class="n">Random agent</th><th class="n">Choosing agent</th><th>Result</th></tr></thead><tbody id="all"></tbody></table></div>
+ <div class="scroll" style="margin-top:28px"><table><thead><tr><th>Test</th><th class="n">Runs</th><th class="n">Random</th><th class="n">Choosing</th><th>Result</th></tr></thead><tbody id="all"></tbody></table></div>
  <p class="cap2" id="spent"></p>
  <div class="key"><span>Random agent</span><span>Choosing agent</span></div>
  <div class="charts"><div class="chart" id="one"></div><div class="chart" id="two"></div><div class="chart" id="wp"></div></div>
@@ -99,14 +99,14 @@ tr.hot td{color:var(--text);background:var(--hl);font-weight:800}tr.hot td:first
   <li><div><h3>1. Record</h3><p>A Playwright script signs in as each person, submits or approves an expense claim, and saves a screenshot and a log of every step.</p><p id="split"></p></div><img src="shots/odoo-sara-2.png" width="1000" height="700" loading="lazy" alt="Odoo: the sales manager's $40 meal claim is submitted and waits for the owner"></li>
   <li><div><h3>2. Learn</h3><p>Claude Opus reads three recordings and returns the rules as JSON. This is the one about the new hire. It was only <span id="sure0"></span> sure.</p></div><pre id="rule"></pre></li>
   <li><div><h3>3. Ask</h3><p>It compares what it could watch next, then picks one. Its third pick was the new hire.</p><div class="quote"><small>What it didn't know, in its own words</small><span id="unknown"></span></div></div><div class="scroll"><table><thead><tr><th>Options it compared</th><th class="n">Answers it might settle</th></tr></thead><tbody id="options"></tbody></table></div></li>
-  <li><div><h3>4. See what happens</h3><p>The claim is approved the moment it's submitted, and the approver is the new hire. Heist went from <span id="sure2"></span> to <span id="sure3"></span> sure.</p><div class="quote"><small>What it flagged, word for word</small><span id="flagged"></span></div></div><img src="shots/odoo-new-2.png" width="1000" height="700" loading="lazy" alt="Odoo: the new hire's $40 meal claim is approved, and the approver is the new hire"></li>
+  <li><div><h3>4. See what happens</h3><p>The claim is approved the moment it's submitted, and the approver is the new hire. It started <span id="sure0b"></span> sure, was <span id="sure2"></span> sure just before this pick, and <span id="sure3"></span> sure after it.</p><div class="quote"><small>What it flagged, word for word</small><span id="flagged"></span></div></div><img src="shots/odoo-new-2.png" width="1000" height="700" loading="lazy" alt="Odoo: the new hire's $40 meal claim is approved, and the approver is the new hire"></li>
  </ol>
 </section>
 <section class="wrap" id="uses">
  <h2>Where companies could use it</h2>
  <p class="lead">Who can approve, change or publish something can be buried in settings nobody remembers. Heist writes those rules down by watching what the software really does.</p>
  <dl class="rows">
-  <div><dt>Find gaps in approvals</dt><dd>For finance and audit teams. In the run below, a new hire could approve their own expense claims because one setting was empty.</dd></div>
+  <div><dt>Find gaps in approvals</dt><dd>For finance and audit teams. In the case study above, a new hire could approve their own expense claims because one setting was empty.</dd></div>
   <div><dt>Replace an old system</dt><dd>For IT teams. Before switching, write down what the old system really lets people do, so nothing important gets lost.</dd></div>
   <div><dt>Check an AI agent's access</dt><dd>For security teams. Before giving an AI agent an account, find out what that account can really do.</dd></div>
  </dl>
@@ -196,7 +196,7 @@ const avg = (r, k) => r.reduce((t, x) => t + x[k], 0) / r.length, pct = (x) => M
 function row(body, cells, cls) { const tr = h("tr", null, cls); cells.forEach(([text, c]) => tr.append(h("td", text, c))); body.append(tr); }
 function odoo(o) {
   $("split").textContent = `There are ${o.pool + o.exam} situations. Heist can ask to see ${o.pool}. The other ${o.exam} are held back for marking.`;
-  $("rule").textContent = JSON.stringify(o.rule, null, 2).replace(/\[\s+("[^"]+")\s+\]/g, "[$1]"); $("sure0").textContent = pct(o.sure[0] * 100); $("sure2").textContent = pct(o.sure[2] * 100); $("sure3").textContent = pct(o.sure[3] * 100);
+  $("rule").textContent = JSON.stringify(o.rule, null, 2).replace(/\[\s+("[^"]+")\s+\]/g, "[$1]"); $("sure0").textContent = $("sure0b").textContent = pct(o.sure[0] * 100); $("sure2").textContent = pct(o.sure[2] * 100); $("sure3").textContent = pct(o.sure[3] * 100);
   $("unknown").textContent = `“${o.unknown}”`; $("flagged").textContent = `“${o.flagged}”`; o.options.forEach((x, i) => row($("options"), [[x.what], [x.settles, "n"]], i ? "" : "hot"));
 }
 function tests(o) {
@@ -226,7 +226,7 @@ function spec(run, o) {
   add("Wikipedia's software", `${o.wiki[0] + o.wiki[1]} situations: 10 kinds of user, 6 pages, edit or rename. ${o.wiki[0]} in the pool, ${o.wiki[1]} held out. Page locks and account limits were drawn at random by code, and redrawn for Study 2.`);
   add("WordPress", "80 situations: 8 teams with permissions drawn at random by code. 48 in the pool, 32 held out. The bar was lower, 5 points and 8 of 10, because a simulation showed there was less to win.");
   add("Pass marks", "Set before each counted test, and not changed after seeing results.");
-  add("The Odoo run", `${o.calls.length} model calls, ${sum("in").toLocaleString("en-US")} tokens in, ${sum("out").toLocaleString("en-US")} out, ${Math.round(sum("seconds") / 60 * 10) / 10} minutes, $${sum("cost").toFixed(2)}. One run, never restarted. The job title “New hire” was a hint too.`);
+  add("The Odoo run", `${o.calls.length} model calls, ${sum("in").toLocaleString("en-US")} tokens in, ${sum("out").toLocaleString("en-US")} out, ${Math.round(sum("seconds") / 60 * 10) / 10} minutes, $${sum("cost").toFixed(2)}. One run, never restarted. Its rulebook already got ${o.right[0]} of the ${o.exam} held-back situations right before it asked for anything, and ${o.right[5]} after, because Claude already knew how Odoo works. The job title “New hire” was a hint too.`);
   add("Why Study 2 passed", `${admin} of its 25 picks were the administrator, whose forms show a notice naming each page's lock. The prompt says some people may reach screens that spell a rule out. It doesn't say who. I worked this out after seeing the results.`);
   add("Every run", t); add("Rules from Study 2, run 1, word for word", ul);
 }

@@ -5,6 +5,7 @@ Usage: python video/make_walkthrough.py --time words.json original.mp3 1.12   fi
 Every number, rule, request and line of code on screen is read from the repo's saved files.
 Needs ffmpeg on the PATH. Writes video/heist-walkthrough.mp4.
 HEIST_CUT=fast builds the short animated cut instead: video/fast.html, voice-fast.*, heist-fast.mp4.
+The replay of a real run is built by make_trace.py (video/trace.html, voice-trace.*, heist-trace.mp4).
 HEIST_CUT=study builds the eval study in 3D (three.js, fetched once into video/vendor/): video/study.html, voice-study.*, heist-study.mp4.
 """
 import io
@@ -61,6 +62,8 @@ if CUT == "study":
         ("One more test", "One more test", "A new hire", "fifty percent", "It asked", "Ninety-three"),
         ("An agent that", "An agent that", "from a few", "It's called", "I built"),
     ]
+if CUT == "trace":  # its screens are listed in make_trace.py
+    POSTER = 4
 if CUT == "fast":
     POSTER = 4
     SCENES = [

@@ -1,0 +1,443 @@
+{
+ "about": "Voice: Mia Moore, ElevenLabs. Written by make_trace.py --time. Times in seconds inside voice-trace.mp3.",
+ "lead": 0.4,
+ "tail": 2.6,
+ "gain": 9,
+ "music": -25,
+ "skip": [],
+ "pauses": [
+  [
+   2.339,
+   0.3
+  ],
+  [
+   4.576,
+   0.3
+  ],
+  [
+   8.814,
+   0.7
+  ],
+  [
+   10.814,
+   0.3
+  ],
+  [
+   13.305,
+   0.5
+  ],
+  [
+   15.559,
+   0.35
+  ],
+  [
+   16.407,
+   1.6
+  ],
+  [
+   19.763,
+   0.5
+  ],
+  [
+   21.559,
+   0.5
+  ],
+  [
+   26.441,
+   0.2
+  ],
+  [
+   27.695,
+   0.6
+  ],
+  [
+   29.525,
+   0.2
+  ],
+  [
+   32.525,
+   0.5
+  ],
+  [
+   34.441,
+   0.3
+  ],
+  [
+   36.39,
+   0.3
+  ],
+  [
+   38.78,
+   0.9
+  ],
+  [
+   39.644,
+   1.4
+  ],
+  [
+   41.22,
+   1.1
+  ],
+  [
+   42.085,
+   0.9
+  ],
+  [
+   44.051,
+   0.2
+  ],
+  [
+   44.932,
+   1.5
+  ],
+  [
+   45.949,
+   1.5
+  ],
+  [
+   46.898,
+   0.9
+  ],
+  [
+   51.102,
+   1.7
+  ],
+  [
+   52.881,
+   1.1
+  ],
+  [
+   54.831,
+   0.6
+  ],
+  [
+   55.78,
+   1.0
+  ],
+  [
+   57.356,
+   0.2
+  ],
+  [
+   59.441,
+   0.7
+  ],
+  [
+   62.339,
+   0.6
+  ],
+  [
+   66.136,
+   0.8
+  ],
+  [
+   70.627,
+   1.2
+  ],
+  [
+   74.22,
+   0.5
+  ],
+  [
+   78.373,
+   0.5
+  ],
+  [
+   81.661,
+   1.0
+  ]
+ ],
+ "scenes": [
+  {
+   "start": 0.07,
+   "c": [
+    0.07,
+    2.37,
+    3.39,
+    4.61
+   ]
+  },
+  {
+   "start": 8.88,
+   "c": [
+    8.88,
+    10.82,
+    13.39
+   ]
+  },
+  {
+   "start": 15.59,
+   "c": [
+    15.59,
+    16.58,
+    17.66,
+    19.8
+   ]
+  },
+  {
+   "start": 21.63,
+   "c": [
+    21.63,
+    24.17,
+    26.51
+   ]
+  },
+  {
+   "start": 27.73,
+   "c": [
+    27.73,
+    29.56,
+    32.54,
+    33.65,
+    34.46,
+    36.41
+   ]
+  },
+  {
+   "start": 38.8,
+   "c": [
+    38.8,
+    39.66,
+    41.29
+   ]
+  },
+  {
+   "start": 42.1,
+   "c": [
+    42.1,
+    44.07,
+    44.95,
+    46.0
+   ]
+  },
+  {
+   "start": 46.92,
+   "c": [
+    46.92,
+    49.67,
+    51.12
+   ]
+  },
+  {
+   "start": 52.9,
+   "c": [
+    52.9,
+    54.85
+   ]
+  },
+  {
+   "start": 55.8,
+   "c": [
+    55.8,
+    57.42,
+    59.46,
+    62.35
+   ]
+  },
+  {
+   "start": 66.15,
+   "c": [
+    66.15,
+    67.12,
+    68.57
+   ]
+  },
+  {
+   "start": 70.64,
+   "c": [
+    70.64,
+    71.93,
+    74.24,
+    78.4,
+    81.67,
+    82.85
+   ]
+  }
+ ],
+ "lines": [
+  [
+   0.07,
+   "Every app has rules nobody wrote down."
+  ],
+  [
+   2.37,
+   "Who can approve this."
+  ],
+  [
+   3.39,
+   "Who can edit that."
+  ],
+  [
+   4.61,
+   "Heist is an AI agent that works them out,"
+  ],
+  [
+   6.85,
+   "by watching people use the app."
+  ],
+  [
+   8.88,
+   "This is a real run, replayed."
+  ],
+  [
+   10.82,
+   "It gets three recordings of people using an app."
+  ],
+  [
+   13.39,
+   "Screenshots, and a log of every click."
+  ],
+  [
+   15.59,
+   "Claude reads them, and writes a rulebook."
+  ],
+  [
+   17.66,
+   "Six rules, each with a confidence."
+  ],
+  [
+   19.8,
+   "And a list of what it hasn't seen."
+  ],
+  [
+   21.63,
+   "Behind its back, plain code tests that rulebook"
+  ],
+  [
+   23.97,
+   "on forty-eight situations it has never seen."
+  ],
+  [
+   26.51,
+   "Twenty-five right."
+  ],
+  [
+   27.73,
+   "Now it chooses what to watch next."
+  ],
+  [
+   29.56,
+   "Its biggest gap:"
+  ],
+  [
+   30.58,
+   "four pages nobody has opened."
+  ],
+  [
+   32.54,
+   "It compares its options, and picks one."
+  ],
+  [
+   34.46,
+   "An administrator, moving a page."
+  ],
+  [
+   36.41,
+   "It predicts a notice there will say who's allowed."
+  ],
+  [
+   38.8,
+   "And there it is."
+  ],
+  [
+   39.66,
+   "It rewrites its rulebook."
+  ],
+  [
+   41.29,
+   "Twenty-nine."
+  ],
+  [
+   42.1,
+   "Three more picks, one page each."
+  ],
+  [
+   44.07,
+   "Thirty-one."
+  ],
+  [
+   44.95,
+   "Thirty-five."
+  ],
+  [
+   46.0,
+   "Forty-two."
+  ],
+  [
+   46.92,
+   "It saved its last pick for one open question:"
+  ],
+  [
+   49.67,
+   "how new an account can be."
+  ],
+  [
+   51.12,
+   "Forty-eight out of forty-eight."
+  ],
+  [
+   52.9,
+   "The same model, with random recordings:"
+  ],
+  [
+   54.85,
+   "forty-one."
+  ],
+  [
+   55.8,
+   "One run proves nothing."
+  ],
+  [
+   57.42,
+   "So I ran twenty, on two apps."
+  ],
+  [
+   59.46,
+   "Choosing won sixteen, tied two, lost two."
+  ],
+  [
+   62.35,
+   "And the first version failed."
+  ],
+  [
+   63.86,
+   "It was choosing without seeing the screenshots."
+  ],
+  [
+   66.15,
+   "On expense software, it asked to watch the new hire,"
+  ],
+  [
+   68.57,
+   "and found she could approve her own claims."
+  ],
+  [
+   70.64,
+   "So who is it for?"
+  ],
+  [
+   71.93,
+   "Finance teams, checking who can approve what."
+  ],
+  [
+   74.24,
+   "Tech teams, writing down what an old system really does,"
+  ],
+  [
+   77.24,
+   "before they replace it."
+  ],
+  [
+   78.4,
+   "And security teams, before they give an AI agent an account."
+  ],
+  [
+   81.67,
+   "It's called Heist."
+  ],
+  [
+   82.85,
+   "I built it."
+  ]
+ ]
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Heist, a real run replayed</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--ink:#1d1136;--paper:#fffdf7;--muted:#5d5378;--pink:#ff2e7e;--mango:#ffc21a;--lime:#a8f03c;--sky:#2ec4ff;--grey:#c9cbd8;--bad:#e0122f;--ok:#0f9d58}
+*{box-sizing:border-box}body{margin:0;width:960px;height:540px;overflow:hidden;color:var(--ink);font:600 14px/1.3 Archivo,sans-serif;position:relative}
+#fx{position:absolute;left:0;top:0}
+.bar{position:absolute;inset:0 0 auto;height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:15px}.bar b{font-weight:900;font-size:16px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 14px}.bar .title{font-weight:800;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:1px 14px}.bar .note{margin-left:auto;font-weight:800;font-size:14px;background:var(--ink);color:#fff;border-radius:6px;padding:2px 10px}
+.sub{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:700;background:var(--ink);color:#fff;padding:0 24px}
+.box{position:absolute;background:var(--paper);border:3px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.hd{position:absolute;left:0;right:0;top:0;height:28px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap}.hd b{font-weight:900;letter-spacing:.04em;text-transform:uppercase;font-size:12px;color:#ffd23f}.hd span{overflow:hidden;text-overflow:ellipsis}.hd .st{margin-left:auto;font:500 11.5px "JetBrains Mono",monospace;color:#c9f7d2}
+#view{position:absolute;left:0;top:28px;width:520px;height:364px;overflow:hidden;background:#eceaf3}
+#film{position:absolute;left:0;top:0;width:520px;height:364px;transform-origin:0 0}#film img{position:absolute;left:0;top:0;width:520px;height:364px}
+.ring{position:absolute;border:3px solid #ff2e2e;border-radius:4px;box-shadow:0 0 0 2px #fff}
+#log{position:absolute;left:0;right:0;bottom:0;background:#1d1136;color:#fff;font:500 12.5px/1.35 "JetBrains Mono",monospace;padding:6px 10px}#log i,.q i,.p i,.notes i,.rule i{font-style:normal;color:#ff9ec4;font-weight:500}.q i,.p i,.rule i{color:var(--muted)}
+.th{position:absolute;width:164px;height:115px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}.th img{width:100%;display:block}.th.todo{border-style:dashed;background:#ffffff70;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;font-weight:800;color:var(--muted)}.th span{position:absolute;left:0;right:0;bottom:0;background:#1d1136e0;color:#fff;font-size:10.5px;font-weight:700;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#body{position:absolute;left:13px;top:36px;width:362px;height:350px}#body>div{position:absolute;inset:0;display:none}
+.lab{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--pink);margin-bottom:6px}.lab2{font-size:11.5px;font-weight:700;color:var(--muted);margin:8px 0 3px}.optl{display:flex;justify-content:space-between}
+.q{font-size:15px;font-weight:800;line-height:1.25}.p{font-size:12.5px;font-weight:600;line-height:1.3;background:#fff3c4;border:2px solid var(--ink);border-radius:8px;padding:5px 8px}
+.notes{font:500 12px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;color:#2b2147}.notes i{color:var(--muted)}
+.rule{display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1.5px solid #e6dfcf;font-size:13px;line-height:1.22}.rule span{flex:1}.rule b{width:40px;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}.rule em{width:44px;height:8px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:#fff}.rule em u{display:block;height:100%;background:var(--pink)}
+.row{display:flex;align-items:center;gap:8px;height:24px;padding:0 6px;border-radius:6px;font-size:12.5px;font-weight:700;white-space:nowrap}.row .w{flex:1;overflow:hidden;text-overflow:ellipsis}.row .bar2{width:74px;height:9px;border:1.5px solid var(--ink);border-radius:5px;background:#fff;overflow:hidden}.row .bar2 u{display:block;height:100%;background:var(--sky)}.row .n{width:18px;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.row.pick{background:var(--pink);color:#fff}.row.pick .bar2 u{background:#ffd23f}
+.h{font-size:19px;font-weight:900;line-height:1.15}.mean{margin-top:10px;font-size:12.5px;background:#eceaf3;border-radius:8px;padding:6px 8px;line-height:1.3}
+.big{font-size:44px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.lane{position:absolute;top:452px;height:26px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;white-space:nowrap}.lane .cells{display:flex;gap:1px;background:#fff;border:2px solid var(--ink);border-radius:5px;padding:2px}.lane .cells i{width:4.6px;height:13px;border-radius:1px;background:#e3e0ee}.lane .num{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;background:#fff;border:2px solid var(--ink);border-radius:7px;padding:0 6px;transform-origin:center}
+.scene{position:absolute;inset:42px 0 58px;display:none}.scene>*{position:absolute}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);padding:10px 14px}.card h4{margin:0;font-size:17px;font-weight:900}.card p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.stamp{display:inline-block;border:3px solid;border-radius:7px;padding:0 8px;font-size:15px;font-weight:900;letter-spacing:.06em;background:#fff;transform:rotate(-4deg)}
+.pill{display:inline-block;border:3px solid var(--ink);border-radius:16px;padding:2px 16px;box-shadow:4px 4px 0 var(--ink);font-size:30px;font-weight:900;margin-right:14px}
+.bub{position:absolute;background:#ffd23f;border:3px solid var(--ink);border-radius:16px;padding:5px 14px;font-size:19px;font-weight:900;box-shadow:4px 4px 0 var(--ink);white-space:nowrap;transform-origin:left bottom}
+.chip{display:inline-block;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:999px;padding:3px 14px;margin:0 10px 0 0;font-size:16px;font-weight:800}
+svg text{font-family:Archivo;fill:#1d1136}
+</style></head><body>
+<svg id="fx" width="960" height="540"></svg>
+<div class="bar"><b>Heist</b><span class="title" id="title"></span><span class="note">Replay of a real run, sped up · Claude Opus 5.6</span></div>
+
+<div id="run">
+ <div class="box" id="win" style="left:14px;top:46px;width:526px;height:398px">
+  <div class="hd"><b>Shown to the agent</b><span id="wt"></span></div>
+  <div id="view"><div id="mosaic"></div><div id="film"></div><div id="log"></div></div>
+ </div>
+ <div class="box" id="agent" style="left:552px;top:46px;width:394px;height:398px">
+  <div class="hd"><b>The agent</b><span class="st" id="status"></span></div>
+  <div id="body">
+   <div id="v_list"><div class="lab">It starts with 3 recordings</div><div id="list"></div></div>
+   <div id="v_notes"><div class="lab">Its notes while it reads <span style="color:var(--muted);text-transform:none;letter-spacing:0;font-weight:700">(a summary of its thinking)</span></div><div class="notes" id="notes"></div></div>
+   <div id="v_rules"><div class="lab">The rulebook it wrote <span style="color:var(--muted);text-transform:none;letter-spacing:0;font-weight:700">(how sure it is)</span></div><div id="rules"></div></div>
+   <div id="v_unseen"><div class="lab">And what it says it hasn't seen</div><div id="unseen"></div></div>
+   <div id="v_exam"><div class="lab">A hidden exam</div><div class="h" id="ex0"></div><div class="q" id="ex1" style="margin-top:12px;font-weight:700">Plain Python checks every prediction against what the app really did. No AI marks it.</div><div class="q" id="ex2" style="margin-top:12px;font-weight:700">The agent never sees its score.</div><div id="ex3" style="margin-top:16px"><span class="big" id="exn"></span> <span class="q">right, before it has asked for anything</span></div></div>
+   <div id="v_ask"></div>
+   <div id="v_after"></div>
+   <div id="v_fast"></div>
+   <div id="v_random"></div>
+  </div>
+ </div>
+ <div class="lane" id="laneA" style="left:16px"><span style="width:104px">Choosing agent</span><span class="cells" id="cellsA"></span><span class="num" id="numA"></span></div>
+ <div class="lane" id="laneB" style="left:490px"><span style="width:96px">Random agent</span><span class="cells" id="cellsB"></span><span class="num" id="numB"></span></div>
+</div>
+
+<div class="scene" id="si">
+ <div id="i0" style="left:20px;top:10px;font-size:36px;font-weight:900;line-height:1.1">Every app has rules nobody wrote down.</div>
+ <div id="iw" style="left:0;top:0"></div>
+ <div class="card" id="i3" style="left:20px;top:352px;width:920px;font-size:23px;font-weight:900;background:var(--ink);color:#fff;transform-origin:center">Heist is an AI agent that works them out by watching people use the app.</div>
+</div>
+
+<div class="scene" id="s8">
+ <div class="h" id="r0" style="left:20px;top:8px;font-size:24px"></div>
+ <div id="cards" style="left:0;top:48px"></div>
+ <div id="tally" style="left:20px;top:340px"></div>
+ <div class="p" id="r3" style="left:20px;top:392px;font-size:15px;font-weight:800;transform-origin:left center">Study 1 failed: that version chose what to watch without seeing the screenshots.</div>
+</div>
+
+<div class="scene" id="s9">
+ <div class="box" id="ow" style="left:16px;top:6px;width:476px;height:262px"><div class="hd"><b>Another app</b><span>Odoo, real expense software, in a test company I set up</span></div><div style="position:absolute;left:0;top:28px;width:470px;height:228px;overflow:hidden"><img id="oimg" style="position:absolute"><div class="ring" id="or1"></div><div class="ring" id="or2"></div></div></div>
+ <div class="p" id="on" style="left:16px;top:288px;width:476px;font-size:15px;font-weight:800">I left one setting empty on purpose: the new hire has no approver.</div>
+ <div class="box" id="oa" style="left:506px;top:6px;width:438px;height:372px"><div class="hd"><b>The agent</b><span>Claude Opus 5.6</span></div><div style="position:absolute;left:13px;top:36px;width:406px">
+  <div class="lab">What should it watch next?</div><div id="oopts"></div>
+  <div id="oflag"><div class="lab2">After watching the new hire, it flagged this, word for word</div><div class="p" id="oq" style="font-size:13.5px"></div></div></div></div>
+</div>
+
+<div class="scene" id="s10">
+ <div id="who" style="left:0;top:0;width:960px"></div>
+ <div class="card" id="end" style="left:150px;top:50px;width:660px;padding:22px 30px;transform-origin:center">
+  <div style="font-size:74px;font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:3px #1d1136;paint-order:stroke fill;text-shadow:5px 5px 0 #1d1136">Heist</div>
+  <div style="font-size:19px;font-weight:800;margin:10px 0 14px">An AI agent that learns an app's rules by watching, and chooses what to watch next.</div>
+  <div><span class="chip" style="background:#63d8ff">Python</span><span class="chip" style="background:#b3f562">Playwright</span><span class="chip" style="background:#ffb454">Claude Opus 5.6</span></div>
+  <div id="by" style="margin-top:16px;font-size:26px;font-weight:900">Built by Nivetha <span style="font:500 17px 'JetBrains Mono',monospace;margin-left:10px">github.com/Nivetha200111</span></div>
+  <div style="margin-top:10px;font-size:13px;color:var(--muted)">Everything shown is replayed from saved runs. Results and details: link in the post. Voice: AI, from ElevenLabs.</div>
+ </div>
+</div>
+<div class="sub" id="sub"></div>
+
+<script>
+const $ = (id) => document.getElementById(id), clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => 1 - (1 - clamp(x)) ** 3, mix = (a, b, k) => a + (b - a) * k, NS = "http://www.w3.org/2000/svg";
+const pop = (t, t0, d = .28) => { const k = clamp((t - t0) / d); return k <= 0 ? 0 : ease(k) * (1 + .22 * Math.sin(Math.PI * k)); };
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const pulse = (t, t0, d = .5) => { const k = (t - t0) / d; return k <= 0 || k >= 1 ? 0 : Math.sin(Math.PI * k); };
+const pct = (x) => Math.round(x * 100) + "%", money = (x) => "$" + x.toFixed(2);
+const NAMES = ["What it's for", "A real run", "It reads", "A hidden exam", "It chooses", "It watches", "Steps 2 to 4", "Its last pick", "The random agent", "All 20 scored runs", "Another app", "Who it's for"];
+const BG = [["#ffd23f", "#ff7ac3"], ["#ff4d97", "#ffb03a"], ["#35c9ff", "#9dffd6"], ["#9a6bff", "#ff7ac3"], ["#ffd23f", "#ff8a3d"], ["#b6f34a", "#39d5c9"], ["#ff9a3d", "#ff5c8f"], ["#8f7bff", "#49c8ff"], ["#c9c3ea", "#f0b3d6"], ["#ffd23f", "#a8f03c"], ["#ff4d97", "#ffb03a"], ["#35c9ff", "#b6f34a"]];
+const hex = (a, b, k) => "#" + [1, 3, 5].map((i) => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, "0")).join("");
+let V, D, T, RECS, key = {};
+// the agent's own words keep its names for people; the first time a name appears, their job goes beside it
+const tag = (s) => { let h = esc(s); for (const [n, r] of Object.entries(T.people)) h = h.replace(new RegExp(`\\b${n}\\b`), `${n} <i>(${r})</i>`); return h; };
+const show = (el, on, scale) => { el.style.opacity = on > 0 ? Math.min(1, on) : 0; if (scale) el.style.transform = `scale(${on})`; };
+const once = (name, value, make) => { if (key[name] !== value) { key[name] = value; make(); } };
+
+function build() {
+  const fx = $("fx"); for (let i = 0; i < 9; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("fill", "#fff"); c.setAttribute("opacity", i % 3 ? .16 : .1); fx.append(c); }
+  RECS = [...T.start, ...T.loops.map((l) => l.rec)];
+  RECS.forEach((r, i) => {
+    const th = document.createElement("div"); th.className = "th"; th.id = "th" + i; th.style.left = 7 + (i % 3) * 171 + "px"; th.style.top = 6 + Math.floor(i / 3) * 119 + "px";
+    if (i > 2) { const todo = document.createElement("div"); todo.className = "th todo"; todo.id = "td" + i; todo.style.cssText = th.style.cssText; todo.innerHTML = `its pick ${i - 2}<br>not chosen yet`; $("mosaic").append(todo); }
+    th.innerHTML = `<img src="${r.shots.at(-1).src}"><span>${esc(r.short)}</span>`; $("mosaic").append(th);
+    r.shots.forEach((s, j) => { const im = new Image(); im.src = s.src; im.id = `f${i}_${j}`; $("film").append(im); });
+  });
+  const ring = document.createElement("div"); ring.className = "ring"; ring.id = "ring"; $("film").append(ring);
+  $("list").innerHTML = T.start.map((r, i) => `<div class="rule" id="li${i}" style="font-size:15px;font-weight:800"><span>${i + 1}. ${esc(r.long)}</span></div>`).join("") + `<div class="lab2" id="li3" style="margin-top:14px;font-size:13px">Each recording is a few screenshots, plus a plain log of what was clicked. The log never says how it turned out.</div>`;
+  const rule = (r, id) => `<div class="rule" id="${id}"><span>${tag(r.words)}</span><em><u style="width:${r.sure * 100}%"></u></em><b>${pct(r.sure)}</b></div>`;
+  $("rules").innerHTML = T.first.rules.map((r, i) => rule(r, "ru" + i)).join("");
+  $("unseen").innerHTML = T.first.unseen.slice(0, 5).map((u, i) => `<div class="rule" id="un${i}"><span>${tag(u)}</span></div>`).join("") + `<div class="lab2" id="un5">and ${T.first.unseen.length - 5} more</div>`;
+  $("ex0").textContent = `${T.out_of} situations the agent has never seen.`;
+  for (const id of ["cellsA", "cellsB"]) $(id).innerHTML = "<i></i>".repeat(T.out_of);
+  window.rule = rule;
+  // results
+  const sets = [["Study 1", "Wikipedia's software", D.one, "FAILED", "var(--bad)", "#dfe9ff"], ["Study 2", "Fresh rules", D.two, "PASSED", "var(--ok)", "#e2ffbd"], ["Study 3", "WordPress", D.wp, "PASSED", "var(--ok)", "#ffe3c2"]];
+  const avg = (r, k) => Math.round(r.reduce((a, x) => a + x[k], 0) / r.length);
+  $("cards").innerHTML = sets.map(([n, app, r, verdict, col, bg], i) => {
+    const step = r.length > 5 ? 15 : 28, x = (v) => 46 + (v - 50) / 50 * 208, top = 34;
+    const rows = r.map((v, j) => { const y = top + j * step + (r.length > 5 ? 0 : 6); return `<g id="d${i}_${j}"><line x1="${x(v[0])}" y1="${y}" x2="${x(v[1])}" y2="${y}" stroke="#1d113680" stroke-width="2.5"/><circle cx="${x(v[0])}" cy="${y}" r="5.5" fill="#aab1c2" stroke="#1d1136" stroke-width="1.5"/><circle cx="${x(v[1])}" cy="${y}" r="6" fill="#ff2e7e" stroke="#1d1136" stroke-width="1.5"/><text x="4" y="${y + 4}" font-size="10.5" font-weight="700">run ${j + 1}</text></g>`; }).join("");
+    const axis = [50, 75, 100].map((v) => `<line x1="${x(v)}" y1="22" x2="${x(v)}" y2="182" stroke="#1d113622"/><text x="${x(v)}" y="14" font-size="11" font-weight="700" text-anchor="middle">${v}%</text>`).join("");
+    return `<div class="card" id="cd${i}" style="position:absolute;left:${20 + i * 312}px;top:0;width:296px;height:280px;background:${bg};transform-origin:center bottom"><h4>${n} <span class="stamp" id="sp${i}" style="color:${col};border-color:${col};float:right">${verdict}</span></h4><p>${app} · ${r.length} runs</p>
+     <svg width="268" height="186" style="margin-top:4px">${axis}${rows}</svg><div style="font-size:14px;font-weight:900"><span style="color:var(--pink)">● choosing ${avg(r, 1)}%</span> &nbsp; <span style="color:#6d7386">● random ${avg(r, 0)}%</span></div></div>`;
+  }).join("");
+  const [won, tied, lost] = D.study.tally;
+  $("tally").innerHTML = `<span class="pill" id="tp0" style="background:var(--pink);color:#fff">Choosing won ${won}</span><span class="pill" id="tp1" style="background:#ffd23f">tied ${tied}</span><span class="pill" id="tp2" style="background:#63d8ff">lost ${lost}</span>`;
+  $("r0").textContent = `One run proves nothing. Here are all ${D.one.length + D.two.length + D.wp.length} scored runs, on 2 apps.`;
+  $("iw").innerHTML = [["Expense software", "shot/odoo-new-2", "Who can approve this?", 96], ["Wikipedia's software", "shot/wiki-boss", "Who can edit that?", 120], ["WordPress", "shot/wp", "Who can publish?", 150]].map(([name, src, ask, y], i) =>
+    `<div class="box" id="iw${i}" style="left:${20 + i * 313}px;top:66px;width:294px;height:262px;transform-origin:center bottom"><div class="hd"><b>${name}</b></div><img src="${src}" style="position:absolute;left:0;top:28px;width:288px;height:228px;object-fit:cover;object-position:left top"></div><div class="bub" id="ib${i}" style="left:${48 + i * 313}px;top:${y + 60}px">${ask}</div>`).join("");
+  $("who").innerHTML = `<div id="w0" style="position:absolute;left:20px;top:8px;font-size:32px;font-weight:900">Who is it for?</div>` + [["#ff2e7e", "Finance and audit teams", "Check who can really approve what."], ["#2ec4ff", "Tech teams replacing an old system", "Write down what the old system really does, before it's switched off."], ["#a8f03c", "Security teams", "See what an account can really do, before an AI agent gets it."]].map(([col, a, b], i) =>
+    `<div class="card" id="w${i + 1}" style="position:absolute;left:20px;top:${62 + i * 104}px;width:920px;display:flex;align-items:center;gap:16px;transform-origin:left center"><span style="width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);background:${col};flex:none"></span><div><h4 style="font-size:25px">${a}</h4><p style="font-size:18px;color:var(--ink);font-weight:700">${b}</p></div></div>`).join("");
+  // the other app
+  const k = 470 / 560, im = $("oimg"); im.src = "shot/odoo-new-2"; im.style.cssText += `left:${-440 * k}px;top:${-60 * k}px;width:${1000 * k}px`;
+  [["or1", 838, 106, 98, 40], ["or2", 510, 272, 214, 38]].forEach(([id, x, y, w, h]) => { $(id).style.cssText += `left:${(x - 440) * k - 4}px;top:${(y - 60) * k - 4}px;width:${w * k + 8}px;height:${h * k + 8}px`; });
+  const top = Math.max(...D.options.map((o) => o.settles));
+  $("oopts").innerHTML = `<div class="lab2 optl"><span>Options it compared</span><span>questions each might settle (its estimate)</span></div>` + D.options.slice(0, 5).map((o, j) => `<div class="row" id="oo${j}" style="height:auto;min-height:26px;white-space:normal;padding:3px 6px"><span class="w">${esc(o.what)}</span><span class="bar2"><u id="ob${j}" data-w="${o.settles / top * 100}"></u></span><span class="n">${o.settles}</span></div>`).join("");
+  $("oq").innerHTML = "“" + esc(D.flagged) + "”";
+}
+
+function askHTML(i) {
+  const L = T.loops[i], top = Math.max(...L.options.map((o) => o.settles)), two = L.predict.split(/(?<=\.) /).slice(0, 2).join(" ");
+  return `<div class="lab" id="ak0">Step ${i + 1} of 5 · what should it watch next?</div>
+   <div id="ak1"><div class="lab2" style="margin-top:0">Its biggest unknown, in its own words</div><div class="q">“${tag(L.unknown)}”</div></div>
+   <div id="ak2"><div class="lab2 optl"><span>Options it compared</span><span>questions each might settle (its estimate)</span></div>
+   ${L.options.map((o, j) => `<div class="row" id="ar${j}"><span class="w">${esc(o.what)}</span><span class="bar2"><u id="ab${j}" data-w="${o.settles / top * 100}"></u></span><span class="n">${o.settles}</span></div>`).join("")}${L.more ? `<div class="lab2" style="margin:1px 6px 0">and ${L.more} more</div>` : ""}</div>
+   <div id="ak3"><div class="lab2">It picked the first. What it expects to see:</div><div class="p">“${tag(two)}”</div></div>`;
+}
+function afterHTML(i) {
+  const L = T.loops[i], [a, b] = L.rules, secs = (L.asker.seconds + L.learner.seconds).toFixed(1), cost = L.asker.cost + L.learner.cost;
+  return `<div class="lab">Step ${i + 1} of 5 · it watched, then rewrote its rulebook</div><div class="h">${a === b ? `Still ${b} rules, now surer` : `${a} rules → ${b} rules`}</div>
+   <div class="lab2">What it now says about ${esc(L.topic)}</div>${L.about.slice(0, i === 4 ? 2 : 3).map((r, j) => rule(r, "af" + j)).join("")}
+   <div class="mean" id="afm">Meanwhile the random agent was dealt:<br><b>${esc(L.dealt)}</b></div>
+   <div class="lab2" id="afs">This step: 2 model calls · ${secs} s · ${money(cost)}</div>`;
+}
+function fastHTML() {
+  return `<div class="lab">Steps 2 to 4 · same loop, faster</div>` + [1, 2, 3].map((i) => { const L = T.loops[i]; return `<div id="fa${i}" style="border-top:1.5px solid #e6dfcf;padding:6px 0 7px"><div class="lab2" style="margin:0">Step ${i + 1} · its biggest unknown</div><div style="font-size:13px;font-weight:800;line-height:1.25">“${tag(L.unknown)}”</div><div class="row pick" style="margin-top:4px"><span class="w">Asked for → ${esc(L.options[0].what)}</span></div><div id="fb${i}" style="font-size:12.5px;margin-top:3px">Learned: ${tag(L.about[0].words)} <b>${pct(L.about[0].sure)}</b></div></div>`; }).join("");
+}
+function randomHTML() {
+  return `<div class="lab">The random agent · same model, same start</div><div class="h" style="font-size:17px">It was dealt these five recordings instead:</div><div style="margin-top:8px">` + T.loops.map((L, i) => `<div class="rule" id="rd${i}" style="font-weight:700"><span>${i + 1}. ${esc(L.dealt)}</span><b style="width:54px">${L.other}/${T.out_of}</b></div>`).join("") + `</div><div class="mean" id="rd5" style="font-size:14px;font-weight:800">Same model. Same three recordings to start. The only difference is who chose what to watch.</div>`;
+}
+
+const SCN = [
+  (t, c, S) => { S.view = "list"; S.status = "waiting for recordings"; S.listN = 0;
+    if (t >= c[1]) { const d = (S.next - .15 - c[1]) / 3, j = Math.min(2, Math.floor((t - c[1]) / d)); S.seen = j; S.listN = j + 1; S.play = { rec: j, q: clamp((t - c[1] - j * d) / (d * .9)) * RECS[j].shots.length }; S.status = `recording ${j + 1} of 3`; }
+    S.note = t > c[2] ? 1 : 0; },
+  (t, c, S) => { const L = T.first.learner; S.seen = 3; const done = `wrote ${T.first.rules.length} rules · ${L.seconds} s · ${money(L.cost)}`;
+    if (t < c[1]) { const k = clamp((t - c[0]) / (c[1] - c[0] - .25)); S.view = "notes"; S.k = k; S.status = `reading · ${(L.seconds * k).toFixed(1)} s · ${Math.round(L.in * Math.min(1, k * 2.5)).toLocaleString("en-US")} tokens in`; }
+    else if (t < c[3]) { S.view = "rules"; S.u = t - c[1]; S.status = done; } else { S.view = "unseen"; S.u = t - c[3]; S.status = done; } },
+  (t, c, S) => { S.seen = 3; S.view = "exam"; S.u = t - c[0]; S.c = c; S.lanes = ease((t - c[0]) / .4); S.a = S.b = T.first.right * ease((t - c[2] + .15) / .7); S.status = "scored by plain Python"; },
+  (t, c, S) => { const L = T.loops[0]; S.seen = 3; S.lanes = 1; S.a = S.b = T.first.right; S.view = "ask"; S.i = 0; S.ask = [t - c[0], t - c[1], t - c[2], t - c[3], t - c[5]];
+    S.status = t < c[3] ? "choosing what to watch…" : `chose · ${L.asker.seconds} s · ${money(L.asker.cost)}`; if (t > c[4]) S.play = { rec: 3, q: .5, fade: ease((t - c[4]) / .3) }; },
+  (t, c, S) => { const L = T.loops[0]; S.lanes = 1; S.seen = 3; S.play = { rec: 3, q: t < c[1] - .1 ? 1.99 : 2.99, zoom: ease((t - c[0] - .15) / .55) * (1 - ease((t - c[1] + .55) / .35)) };
+    if (t < c[1]) { S.view = "ask"; S.i = 0; S.ask = [9, 9, 9, 9, 9]; S.status = "watching the recording it asked for"; } else { S.view = "after"; S.i = 0; S.u = t - c[1]; S.status = `rewrote its rulebook · ${L.learner.seconds} s · ${money(L.learner.cost)}`; }
+    const k = ease((t - c[2]) / .45); S.a = mix(T.first.right, L.right, k); S.b = mix(T.first.right, L.other, k); S.hot = pulse(t, c[2], .5); },
+  (t, c, S) => { S.lanes = 1; S.view = "fast"; S.status = "ask · watch · rewrite"; const b = [0, c[0] + .3, c[1] + .55, c[2] + .55]; let k = 0; for (let i = 1; i <= 3; i++) if (t >= b[i]) k = i;
+    S.fast = k; S.u = k ? t - b[k] : 0; S.seen = 3 + Math.max(1, k); S.a = T.loops[0].right; S.b = T.loops[0].other;
+    for (let i = 1; i <= 3; i++) { const e = ease((t - c[i]) / .35); S.a = mix(S.a, T.loops[i].right, e); S.b = mix(S.b, T.loops[i].other, e); S.hot = Math.max(S.hot || 0, pulse(t, c[i], .45)); }
+    S.ticks = [0, t >= c[1], t >= c[2], t >= c[3]];
+    if (k) S.play = { rec: 3 + k, q: 1.99, zoom: ease((S.u - .3) / .45), fade: ease(S.u / .2) }; },
+  (t, c, S) => { const L = T.loops[4], P = T.loops[3]; S.lanes = 1; S.seen = 7; const u = t - c[0];
+    if (t < c[1] + 1.7) { S.view = "ask"; S.i = 4; S.ask = [u, u - .2, u - .9, u - 1.7, u - 2.3]; S.status = t < c[0] + 1.7 ? "choosing its last recording…" : `chose · ${L.asker.seconds} s · ${money(L.asker.cost)}`; }
+    else { S.view = "after"; S.i = 4; S.u = t - c[1] - 1.7; S.status = `rewrote its rulebook · ${L.learner.seconds} s · ${money(L.learner.cost)}`; }
+    if (t > c[1]) S.play = { rec: 7, q: 1.99, fade: ease((t - c[1]) / .3), box: [20, 17, 52, 18], zoom: ease((t - c[1] - .5) / .6) };
+    const k = ease((t - c[2]) / .6); S.a = mix(P.right, L.right, k); S.b = mix(P.other, L.other, k); S.hot = pulse(t, c[2], .6); S.full = t > c[2] + .5; },
+  (t, c, S) => { S.lanes = 1; S.seen = 8; S.view = "random"; S.u = t - c[0]; S.a = T.loops[4].right; S.b = T.loops[4].other; S.full = true; S.hotB = pulse(t, c[1], .6); S.status = "the baseline"; },
+];
+
+function paint(S, t) {
+  // left: what it is shown
+  RECS.forEach((r, i) => { show($("th" + i), i < S.seen ? 1 : 0); });
+  const P = S.play, film = $("film"), fade = P ? (P.fade ?? 1) : 0; film.style.opacity = fade; $("log").style.opacity = fade;
+  if (P) { const r = RECS[P.rec], n = r.shots.length, q = Math.min(n - .001, P.q), j = Math.floor(q);
+    RECS.forEach((x, i) => x.shots.forEach((s, m) => { $(`f${i}_${m}`).style.opacity = i === P.rec && m <= j ? (m === j ? ease((q - j) / .12) || 1 : 1) : 0; }));
+    const N = r.shots[j].notice, z = P.zoom || 0, ring = $("ring"), B = P.box || N;
+    if (B && z > 0) { const w = B[2] * (P.box ? 1 : .62), h = B[3] * (P.box ? 1 : .6), s = mix(1, Math.min(2.05, 96 / w), z), cx = (B[0] + w / 2) / 100 * 520, cy = (B[1] + h / 2) / 100 * 364;
+      const tx = Math.min(0, Math.max(520 - 520 * s, 260 - s * cx)), ty = Math.min(0, Math.max(364 - 364 * s, 182 - s * cy)); film.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+      if (!N) ring.style.opacity = 0; else ring.style.cssText = `left:${N[0] / 100 * 520 - 3}px;top:${N[1] / 100 * 364 - 3}px;width:${N[2] / 100 * 520 + 6}px;height:${N[3] / 100 * 364 + 6}px;opacity:${z};border-width:${3 / s}px`; }
+    else { film.style.transform = "none"; ring.style.opacity = 0; }
+    $("wt").textContent = r.long; $("log").innerHTML = "› " + tag(r.shots[j].did); }
+  else $("wt").textContent = S.seen ? `${S.seen} of 8 recordings watched so far` : "";
+  // right: what it writes
+  for (const v of ["list", "notes", "rules", "unseen", "exam", "ask", "after", "fast", "random"]) $("v_" + v).style.display = S.view === v ? "block" : "none";
+  $("status").textContent = S.status;
+  if (S.view === "list") { for (let i = 0; i < 3; i++) show($("li" + i), i < S.listN ? 1 : 0); show($("li3"), S.note); }
+  if (S.view === "notes") { const text = T.first.notes.slice(0, Math.round(S.k * 470)); $("notes").innerHTML = tag(text) + (S.k < 1 ? "▍" : " …"); }
+  if (S.view === "rules") T.first.rules.forEach((r, i) => show($("ru" + i), pop(S.u, i * .2 + .05, .25), true));
+  if (S.view === "unseen") for (let i = 0; i < 6; i++) show($("un" + i), ease((S.u - i * .22) / .25));
+  if (S.view === "exam") { show($("ex0"), ease(S.u / .3)); show($("ex1"), ease((t - S.c[1] + .9) / .3)); show($("ex2"), ease((t - S.c[1] - .4) / .3)); show($("ex3"), ease((t - S.c[2] + .15) / .3)); $("exn").textContent = Math.round(S.a); }
+  if (S.view === "ask") { once("ask", S.i, () => { $("v_ask").innerHTML = askHTML(S.i); }); const [a0, a1, a2, a3, a4] = S.ask;
+    show($("ak0"), ease(a0 / .25)); show($("ak1"), ease(a1 / .3)); show($("ak2"), ease(a2 / .25)); show($("ak3"), ease(a4 / .3));
+    T.loops[S.i].options.forEach((o, j) => { show($("ar" + j), ease((a2 - j * .13) / .2)); $("ab" + j).style.width = $("ab" + j).dataset.w * ease((a2 - j * .13 - .1) / .45) + "%"; $("ar" + j).className = "row" + (j === 0 && a3 > 0 ? " pick" : ""); }); }
+  if (S.view === "after") { once("after", S.i, () => { $("v_after").innerHTML = afterHTML(S.i); }); for (let j = 0; j < 3; j++) if ($("af" + j)) show($("af" + j), pop(S.u, .25 + j * .3, .25), true); show($("afm"), ease((S.u - 1.2) / .3)); show($("afs"), ease((S.u - 1.5) / .3)); }
+  if (S.view === "fast") { once("fast", 1, () => { $("v_fast").innerHTML = fastHTML(); }); for (let i = 1; i <= 3; i++) { show($("fa" + i), i < S.fast ? 1 : i === S.fast ? ease(S.u / .25) : 0); show($("fb" + i), S.ticks[i] ? 1 : 0); } }
+  if (S.view === "random") { once("random", 1, () => { $("v_random").innerHTML = randomHTML(); }); for (let i = 0; i < 5; i++) show($("rd" + i), ease((S.u - .2 - i * .3) / .25)); show($("rd5"), ease((S.u - 2) / .3)); }
+  // both agents' scores
+  for (const [id, cells, num, v, col, hot] of [["laneA", "cellsA", "numA", S.a, "#ff2e7e", S.hot || 0], ["laneB", "cellsB", "numB", S.b, "#8c90a6", (S.hot || 0) + (S.hotB || 0)]]) {
+    $(id).style.opacity = S.lanes; const n = Math.round(v); [...$(cells).children].forEach((e, i) => { e.style.background = i < n ? col : "#e3e0ee"; });
+    $(num).textContent = `${n}/${T.out_of}`; $(num).style.transform = `scale(${1 + .22 * Math.min(1, hot)})`; $(num).style.background = id === "laneA" && S.full ? "#b3f562" : "#fff"; }
+}
+
+function render(t) {
+  const sc = V.scenes; let n = 0; sc.forEach((s, i) => { if (t >= s.start) n = i; }); const c = sc[n].c, k = n ? ease((t - sc[n].start) / .5) : 1, A = BG[Math.max(0, n - 1)], B = BG[n];
+  document.body.style.background = `linear-gradient(135deg, ${hex(A[0], B[0], k)}, ${hex(A[1], B[1], k)})`;
+  [...$("fx").children].forEach((e, i) => { e.setAttribute("cx", 480 + 520 * Math.sin(t * (.05 + i * .011) + i * 2.1)); e.setAttribute("cy", 250 + 260 * Math.cos(t * (.04 + i * .013) + i * 1.3)); e.setAttribute("r", 60 + 22 * (i % 4)); });
+  $("title").textContent = NAMES[n]; const line = V.lines.filter((l) => t >= l[0] - .05).at(-1); $("sub").textContent = line ? line[1] : "";
+  const on = { si: n === 0, run: n > 0 && n < 9, s8: n === 9, s9: n === 10, s10: n === 11 }; for (const id in on) $(id).style.display = on[id] ? "block" : "none";
+  if (n === 0) { show($("i0"), ease((t - c[0]) / .3)); for (let i = 0; i < 3; i++) show($("iw" + i), pop(t, c[0] + .35 + i * .18, .3), true);
+    show($("ib0"), pop(t, c[1], .3), true); show($("ib1"), pop(t, c[2], .3), true); show($("ib2"), pop(t, c[2] + .7, .3), true); show($("i3"), pop(t, c[3], .35), true); }
+  if (on.run) { const S = { seen: 0, play: null, view: "", status: "", lanes: 0, a: 0, b: 0, next: sc[n + 1].start }; SCN[n - 1](t, c, S); paint(S, t); }
+  if (n === 9) { show($("r0"), ease((t - c[0]) / .3));
+    [D.one, D.two, D.wp].forEach((r, i) => { show($("cd" + i), pop(t, c[1] + i * .25, .3), true); r.forEach((v, j) => { $(`d${i}_${j}`).style.opacity = ease((t - c[1] - i * .25 - .3 - j * (r.length > 5 ? .05 : .09)) / .2); }); });
+    for (let i = 0; i < 3; i++) show($("tp" + i), pop(t, c[2] + i * .75, .3), true); show($("r3"), pop(t, c[3], .3), true);
+    $("cd0").style.outline = t > c[3] ? "4px solid var(--bad)" : "none"; }
+  if (n === 10) { show($("on"), ease((t - c[0] - .5) / .3));
+    D.options.slice(0, 5).forEach((o, j) => { show($("oo" + j), ease((t - c[0] - .2 - j * .1) / .2)); $("ob" + j).style.width = $("ob" + j).dataset.w * ease((t - c[0] - .4 - j * .1) / .4) + "%"; $("oo" + j).className = "row" + (j === 0 && t > c[1] ? " pick" : ""); });
+    show($("or1"), t > c[2] ? 1 : 0); show($("or2"), t > c[2] + .25 ? 1 : 0); show($("oflag"), ease((t - c[2] - .2) / .3)); }
+  if (n === 11) { const gone = 1 - ease((t - c[4] + .35) / .25); show($("w0"), ease((t - c[0]) / .3) * gone); for (let i = 1; i <= 3; i++) { show($("w" + i), pop(t, c[i], .3) * gone, true); }
+    show($("end"), pop(t, c[4] - .1, .35), true); show($("by"), ease((t - c[5]) / .3)); }
+}
+window.render = render;
+window.ready = (async () => {
+  [V, D] = await Promise.all(["voice.json", "data.json"].map((u) => fetch(u).then((r) => r.json()))); T = D.trace; build();
+  await document.fonts.load("700 20px Archivo"); await document.fonts.load("900 20px Archivo"); await document.fonts.load("500 15px 'JetBrains Mono'"); await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode()));
+  return V.length;
+})();
+</script></body></html>

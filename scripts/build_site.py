@@ -23,7 +23,7 @@ from rule_map import ACTIONS, PAGES, applies, facts
 from run import EXTRA, JUDGE_AT, report
 
 sys.path.insert(0, str(ROOT / "video"))
-os.environ.setdefault("HEIST_CUT", "study")  # the video on the page
+os.environ.setdefault("HEIST_CUT", "trace")  # the video on the page: a real run, replayed
 from make_walkthrough import SHOTS as WALK_SHOTS, data as walkthrough, poster_time  # noqa: E402  the same numbers as in the video
 
 VIDEO = ROOT / f"video/heist-{os.environ['HEIST_CUT']}.mp4"
