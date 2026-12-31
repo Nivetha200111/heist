@@ -25,6 +25,7 @@ Made by `video/make_walkthrough.py`. Every number on screen is read from the sav
 
 ## What the test readers would still challenge
 
+- Round 2's instructions were improved on the same app, with its old rules. The video says so on screen, not in the voice.
 - Five runs per round is a small test.
 - Random recordings are a weak opponent. A rule with no AI that watches the least-seen group hasn't been tried.
 - The confidence figures are the model's own. Nobody has checked how often a 0.9 is right.
