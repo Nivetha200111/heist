@@ -7,436 +7,473 @@
  "skip": [],
  "pauses": [
   [
-   2.339,
-   0.3
+   2.596,
+   0.25
   ],
   [
-   4.576,
-   0.3
-  ],
-  [
-   8.814,
-   0.7
-  ],
-  [
-   10.814,
-   0.3
-  ],
-  [
-   13.305,
-   0.5
-  ],
-  [
-   15.559,
+   4.235,
    0.35
   ],
   [
-   16.407,
-   1.6
-  ],
-  [
-   19.763,
-   0.5
-  ],
-  [
-   21.559,
-   0.5
-  ],
-  [
-   26.441,
-   0.2
-  ],
-  [
-   27.695,
-   0.6
-  ],
-  [
-   29.525,
-   0.2
-  ],
-  [
-   32.525,
-   0.5
-  ],
-  [
-   34.441,
-   0.3
-  ],
-  [
-   36.39,
-   0.3
-  ],
-  [
-   38.78,
-   0.9
-  ],
-  [
-   39.644,
-   1.4
-  ],
-  [
-   41.22,
-   1.1
-  ],
-  [
-   42.085,
-   0.9
-  ],
-  [
-   44.051,
-   0.2
-  ],
-  [
-   44.932,
-   1.5
-  ],
-  [
-   45.949,
-   1.5
-  ],
-  [
-   46.898,
-   0.9
-  ],
-  [
-   51.102,
-   1.7
-  ],
-  [
-   52.881,
-   1.1
-  ],
-  [
-   54.831,
-   0.6
-  ],
-  [
-   55.78,
-   1.0
-  ],
-  [
-   57.356,
-   0.2
-  ],
-  [
-   59.441,
+   6.44,
    0.7
   ],
   [
-   62.339,
+   8.919,
+   0.2
+  ],
+  [
+   11.22,
+   0.3
+  ],
+  [
+   15.526,
    0.6
   ],
   [
-   66.136,
-   0.8
+   17.459,
+   0.2
   ],
   [
-   70.627,
-   1.2
-  ],
-  [
-   74.22,
+   21.851,
    0.5
   ],
   [
-   78.373,
+   23.125,
+   0.7
+  ],
+  [
+   26.938,
+   0.6
+  ],
+  [
+   28.804,
+   0.6
+  ],
+  [
+   30.43,
+   0.3
+  ],
+  [
+   34.303,
+   0.4
+  ],
+  [
+   35.64,
+   0.7
+  ],
+  [
+   37.597,
+   0.2
+  ],
+  [
+   40.893,
+   0.6
+  ],
+  [
+   43.154,
+   0.4
+  ],
+  [
+   45.257,
+   0.4
+  ],
+  [
+   47.76,
+   0.7
+  ],
+  [
+   48.754,
+   0.7
+  ],
+  [
+   50.395,
+   0.7
+  ],
+  [
+   51.34,
+   0.7
+  ],
+  [
+   53.49,
+   0.2
+  ],
+  [
+   54.41,
+   0.7
+  ],
+  [
+   55.53,
+   0.7
+  ],
+  [
+   56.515,
+   0.7
+  ],
+  [
+   60.738,
+   0.7
+  ],
+  [
+   62.75,
+   0.7
+  ],
+  [
+   64.942,
+   0.4
+  ],
+  [
+   65.839,
+   0.7
+  ],
+  [
+   67.465,
+   0.2
+  ],
+  [
+   69.79,
    0.5
   ],
   [
-   81.661,
-   1.0
+   72.948,
+   0.5
+  ],
+  [
+   74.631,
+   0.7
+  ],
+  [
+   79.455,
+   0.7
+  ],
+  [
+   81.023,
+   0.3
+  ],
+  [
+   84.01,
+   0.4
+  ],
+  [
+   86.224,
+   0.4
+  ],
+  [
+   89.534,
+   0.7
   ]
  ],
  "scenes": [
   {
-   "start": 0.07,
+   "start": 0.39,
    "c": [
-    0.07,
-    2.37,
-    3.39,
-    4.61
+    0.39,
+    2.79,
+    4.57
    ]
   },
   {
-   "start": 8.88,
+   "start": 6.71,
    "c": [
-    8.88,
-    10.82,
-    13.39
+    6.71,
+    9.14,
+    10.21,
+    11.43
    ]
   },
   {
-   "start": 15.59,
+   "start": 15.71,
    "c": [
-    15.59,
-    16.58,
-    17.66,
-    19.8
+    15.71,
+    17.64,
+    19.81
    ]
   },
   {
-   "start": 21.63,
+   "start": 22.07,
    "c": [
-    21.63,
-    24.17,
-    26.51
+    22.07,
+    23.89,
+    25.0,
+    27.12
    ]
   },
   {
-   "start": 27.73,
+   "start": 29.07,
    "c": [
-    27.73,
-    29.56,
-    32.54,
-    33.65,
-    34.46,
-    36.41
+    29.07,
+    30.79,
+    33.0,
+    34.5
    ]
   },
   {
-   "start": 38.8,
+   "start": 35.86,
    "c": [
-    38.8,
-    39.66,
-    41.29
+    35.86,
+    37.79,
+    41.07,
+    42.36,
+    43.36,
+    45.43
    ]
   },
   {
-   "start": 42.1,
+   "start": 48.02,
    "c": [
-    42.1,
-    44.07,
-    44.95,
-    46.0
+    48.02,
+    49.07,
+    50.57
    ]
   },
   {
-   "start": 46.92,
+   "start": 51.68,
    "c": [
-    46.92,
-    49.67,
-    51.12
+    51.68,
+    53.71,
+    54.79,
+    55.79
    ]
   },
   {
-   "start": 52.9,
+   "start": 56.71,
    "c": [
-    52.9,
-    54.85
+    56.71,
+    59.36,
+    61.0
    ]
   },
   {
-   "start": 55.8,
+   "start": 63.02,
    "c": [
-    55.8,
-    57.42,
-    59.46,
-    62.35
+    63.02,
+    65.14
    ]
   },
   {
-   "start": 66.15,
+   "start": 66.07,
    "c": [
-    66.15,
-    67.12,
-    68.57
+    66.07,
+    67.71,
+    70.0,
+    73.19
    ]
   },
   {
-   "start": 70.64,
+   "start": 74.83,
    "c": [
-    70.64,
-    71.93,
-    74.24,
-    78.4,
-    81.67,
-    82.85
+    74.83,
+    75.86,
+    77.6
+   ]
+  },
+  {
+   "start": 79.71,
+   "c": [
+    79.71,
+    81.29,
+    84.21,
+    86.45,
+    89.76,
+    90.93
    ]
   }
  ],
  "lines": [
   [
-   0.07,
-   "Every app has rules nobody wrote down."
+   0.39,
+   "Nobody told this AI the rules of this app."
   ],
   [
-   2.37,
-   "Who can approve this."
+   2.79,
+   "It worked them out by watching."
   ],
   [
-   3.39,
-   "Who can edit that."
-  ],
-  [
-   4.61,
-   "Heist is an AI agent that works them out,"
-  ],
-  [
-   6.85,
-   "by watching people use the app."
-  ],
-  [
-   8.88,
-   "This is a real run, replayed."
-  ],
-  [
-   10.82,
-   "It gets three recordings of people using an app."
-  ],
-  [
-   13.39,
-   "Screenshots, and a log of every click."
-  ],
-  [
-   15.59,
-   "Claude reads them, and writes a rulebook."
-  ],
-  [
-   17.66,
-   "Six rules, each with a confidence."
-  ],
-  [
-   19.8,
-   "And a list of what it hasn't seen."
-  ],
-  [
-   21.63,
-   "Behind its back, plain code tests that rulebook"
-  ],
-  [
-   23.97,
-   "on forty-eight situations it has never seen."
-  ],
-  [
-   26.51,
-   "Twenty-five right."
-  ],
-  [
-   27.73,
-   "Now it chooses what to watch next."
-  ],
-  [
-   29.56,
-   "Its biggest gap:"
-  ],
-  [
-   30.58,
-   "four pages nobody has opened."
-  ],
-  [
-   32.54,
-   "It compares its options, and picks one."
-  ],
-  [
-   34.46,
-   "An administrator, moving a page."
-  ],
-  [
-   36.41,
-   "It predicts a notice there will say who's allowed."
-  ],
-  [
-   38.8,
-   "And there it is."
-  ],
-  [
-   39.66,
-   "It rewrites its rulebook."
-  ],
-  [
-   41.29,
-   "Twenty-nine."
-  ],
-  [
-   42.1,
-   "Three more picks, one page each."
-  ],
-  [
-   44.07,
-   "Thirty-one."
-  ],
-  [
-   44.95,
-   "Thirty-five."
-  ],
-  [
-   46.0,
-   "Forty-two."
-  ],
-  [
-   46.92,
-   "It saved its last pick for one open question:"
-  ],
-  [
-   49.67,
-   "how new an account can be."
-  ],
-  [
-   51.12,
+   4.57,
    "Forty-eight out of forty-eight."
   ],
   [
-   52.9,
+   6.71,
+   "Every app has rules nobody wrote down."
+  ],
+  [
+   9.14,
+   "Who can approve this?"
+  ],
+  [
+   10.21,
+   "Who can edit that?"
+  ],
+  [
+   11.43,
+   "Heist is an AI agent that finds them,"
+  ],
+  [
+   13.81,
+   "by watching people use the app."
+  ],
+  [
+   15.71,
+   "Here's a real run, replayed."
+  ],
+  [
+   17.64,
+   "It starts with three recordings."
+  ],
+  [
+   19.81,
+   "Screenshots, and a log of every click."
+  ],
+  [
+   22.07,
+   "Claude reads them."
+  ],
+  [
+   23.36,
+   "Then it writes a rulebook:"
+  ],
+  [
+   25.0,
+   "six rules, each with a confidence."
+  ],
+  [
+   27.12,
+   "And a list of what it hasn't seen."
+  ],
+  [
+   29.07,
+   "Then, a hidden exam."
+  ],
+  [
+   30.79,
+   "Forty-eight situations it has never seen,"
+  ],
+  [
+   33.0,
+   "marked by plain code."
+  ],
+  [
+   34.5,
+   "Twenty-five right."
+  ],
+  [
+   35.86,
+   "Now it chooses what to watch next."
+  ],
+  [
+   37.79,
+   "Its biggest gap:"
+  ],
+  [
+   39.11,
+   "four pages nobody has opened."
+  ],
+  [
+   41.07,
+   "It weighs its options, and asks for one."
+  ],
+  [
+   43.36,
+   "The administrator, moving a page."
+  ],
+  [
+   45.43,
+   "It expects a notice there to say who's allowed."
+  ],
+  [
+   48.02,
+   "And there it is."
+  ],
+  [
+   49.07,
+   "It rewrites its rulebook."
+  ],
+  [
+   50.57,
+   "Twenty-nine."
+  ],
+  [
+   51.68,
+   "Three more picks, one page each."
+  ],
+  [
+   53.71,
+   "Thirty-one."
+  ],
+  [
+   54.79,
+   "Thirty-five."
+  ],
+  [
+   55.79,
+   "Forty-two."
+  ],
+  [
+   56.71,
+   "Its last pick tests one open question:"
+  ],
+  [
+   59.36,
+   "how new an account can be."
+  ],
+  [
+   61.0,
+   "Forty-eight out of forty-eight."
+  ],
+  [
+   63.02,
    "The same model, with random recordings:"
   ],
   [
-   54.85,
+   65.14,
    "forty-one."
   ],
   [
-   55.8,
+   66.07,
    "One run proves nothing."
   ],
   [
-   57.42,
+   67.71,
    "So I ran twenty, on two apps."
   ],
   [
-   59.46,
+   70.0,
    "Choosing won sixteen, tied two, lost two."
   ],
   [
-   62.35,
+   73.19,
    "And the first version failed."
   ],
   [
-   63.86,
-   "It was choosing without seeing the screenshots."
-  ],
-  [
-   66.15,
+   74.83,
    "On expense software, it asked to watch the new hire,"
   ],
   [
-   68.57,
+   77.6,
    "and found she could approve her own claims."
   ],
   [
-   70.64,
-   "So who is it for?"
+   79.71,
+   "So, who is it for?"
   ],
   [
-   71.93,
-   "Finance teams, checking who can approve what."
+   81.29,
+   "Finance teams, checking who can really approve what."
   ],
   [
-   74.24,
-   "Tech teams, writing down what an old system really does,"
+   84.21,
+   "Tech teams, replacing an old system."
   ],
   [
-   77.24,
-   "before they replace it."
+   86.45,
+   "And security teams, before an AI agent gets an account."
   ],
   [
-   78.4,
-   "And security teams, before they give an AI agent an account."
-  ],
-  [
-   81.67,
+   89.76,
    "It's called Heist."
   ],
   [
-   82.85,
+   90.93,
    "I built it."
   ]
  ]

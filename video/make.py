@@ -38,7 +38,8 @@ def sound_filter(length):
     # (stop here, start again here, silence to add between)
     joins = sorted([(at, at, extra) for at, extra in VOICE["pauses"]] + [(a, b, 0) for a, b in VOICE["skip"]]) + [(SPOKEN, SPOKEN, VOICE["tail"])]
     pieces = [(a, b, e) for a, (b, _, e) in zip([0, *(j[1] for j in joins)], joins)]
-    parts = [f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,apad=pad_dur={e}[p{i}]" for i, (a, b, e) in enumerate(pieces)]
+    # each piece fades over 12 ms at both ends, so a join can never tick
+    parts = [f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={max(0, b - a - 0.012):.3f}:d=0.012,apad=pad_dur={e}[p{i}]" for i, (a, b, e) in enumerate(pieces)]
     joined = "".join(f"[p{i}]" for i in range(len(parts)))
     return (";".join(parts) + f";{joined}concat=n={len(parts)}:v=0:a=1,adelay={int(VOICE['lead'] * 1000)}:all=1,acompressor=threshold=-20dB:ratio=3:attack=8:release=180,volume={VOICE['gain']}dB,aresample=48000,pan=stereo|c0=c0|c1=c0,asplit[v1][v2];"
             f"[2:a]dynaudnorm=f=400:g=21:m=8,aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{length},volume={VOICE['music']}dB,afade=t=out:st={length - 2.6}:d=2.6[m0];"

@@ -4,13 +4,14 @@ What is on screen is read from the saved run (runs/round-2/seed-11.json): the re
 shown, the notes and rules it wrote, the options it compared, what it picked and why, and both agents'
 scores. Only pool recordings are shown, never exam ones. People are titled by their job.
 
-Usage: python video/make_trace.py --draft                          rough timings and no sound, for a first look
-       python video/make_trace.py --time words.json voice.mp3 1.18  once per voiceover
+Usage: python video/make_trace.py --time words.json voice.mp3 1.12  once per voiceover; then --check
+       python video/make_trace.py --check                           fails if a cut in the voice lands on speech
        python video/make_trace.py --stills 3,10.5 DIR | --clip 30 45 out.mp4 | (nothing: the whole video)
 HEIST_WORKERS sets how many browsers draw frames at once (default 6).
 """
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -30,35 +31,20 @@ ROOT, FPS, WORKERS = mw.ROOT, mw.FPS, mw.WORKERS
 RUN, ROUND = "runs/round-2/seed-11.json", "round-2"
 # First words of each screen, then the words at which things appear.
 mw.SCENES = [
+    ("Nobody told", "Nobody told", "It worked", "Forty-eight out"),
     ("Every app", "Every app", "Who can approve", "Who can edit", "Heist is"),
-    ("This is a real", "This is a real", "It gets three", "Screenshots"),
-    ("Claude reads", "Claude reads", "writes a rulebook", "Six rules", "And a list"),
-    ("Behind its back", "Behind its back", "forty-eight", "Twenty-five"),
-    ("Now it chooses", "Now it chooses", "Its biggest", "It compares", "and picks", "An administrator", "It predicts"),
+    ("Here's a real", "Here's a real", "It starts", "Screenshots"),
+    ("Claude reads", "Claude reads", "writes a rulebook", "six rules", "And a list"),
+    ("Then, a hidden", "Then, a hidden", "Forty-eight situations", "marked by", "Twenty-five"),
+    ("Now it chooses", "Now it chooses", "Its biggest", "It weighs", "asks for one", "The administrator", "It expects"),
     ("And there", "And there", "It rewrites", "Twenty-nine"),
     ("Three more", "Three more", "Thirty-one", "Thirty-five", "Forty-two"),
-    ("It saved", "It saved", "how new", "Forty-eight out"),
+    ("Its last", "Its last", "how new", "Forty-eight out"),
     ("The same model", "The same model", "forty-one"),
     ("One run", "One run", "So I ran", "Choosing won", "And the first"),
     ("On expense", "On expense", "it asked", "and found"),
-    ("So who", "So who", "Finance teams", "Tech teams", "And security", "It's called", "I built"),
+    ("So, who", "So, who", "Finance teams", "Tech teams", "And security", "It's called", "I built"),
 ]
-# Rough timings for a first look, before the voice exists: (seconds, when things appear, subtitle lines)
-DRAFT = [
-    (8, [.1, 2.6, 4, 5.6], ["Every app has rules nobody wrote down.", "Who can approve this.", "Who can edit that.", "Heist is an AI agent that works them out, by watching."]),
-    (7, [.1, 2.2, 4.8], ["This is a real run, replayed.", "It gets three recordings of people using an app.", "Screenshots, and a log of every click."]),
-    (9, [.2, 2.6, 4.4, 6.6], ["Claude reads them,", "and writes a rulebook.", "Six rules, each with a confidence.", "And a list of what it hasn't seen."]),
-    (6, [.2, 2.6, 4.6], ["Behind its back, plain code tests the rulebook", "on forty-eight situations it has never seen.", "Twenty-five right."]),
-    (13, [.2, 2.2, 5, 6.8, 8, 10.2], ["Now it chooses what to watch next.", "Its biggest gap: four pages nobody has opened.", "It compares its options,", "and picks one.", "An administrator, moving a page.", "It predicts a notice there will say who's allowed."]),
-    (7, [.3, 3.2, 5.2], ["And there it is.", "It rewrites its rulebook.", "Twenty-nine."]),
-    (8, [.3, 3, 4.6, 6.2], ["Three more picks, one page each.", "Thirty-one.", "Thirty-five.", "Forty-two."]),
-    (9, [.3, 3.4, 6.6], ["It saved its last pick for the one thing still open:", "how new an account can be.", "Forty-eight out of forty-eight."]),
-    (5, [.3, 3.2], ["The same model, with random recordings:", "forty-one."]),
-    (11, [.2, 1.8, 4.2, 7.4], ["One run proves nothing.", "So I ran twenty, on two apps.", "Choosing won sixteen, tied two, lost two.", "And the first version failed: it chose without seeing the screenshots."]),
-    (6, [.2, 1.8, 3.4], ["On expense software,", "it asked to watch the new hire,", "and found she could approve her own claims."]),
-    (13, [.2, 1.6, 4, 7.4, 10, 11.4], ["So who is it for?", "Finance teams, checking who can approve what.", "Tech teams, writing down what an old system really does.", "And security teams, before they give an AI agent an account.", "It's called Heist.", "I built it."]),
-]
-
 
 def lock_notice(path):
     """Where a screenshot shows the app's pale yellow notice naming a page's locks: [left, top, width,
@@ -137,36 +123,58 @@ def serve(route):
         (im.resize((im.width * 2, im.height * 2), Image.LANCZOS) if size == "rec2" else im).save(out, "PNG")
         return route.fulfill(body=out.getvalue(), content_type="image/png")
     if name == "data.json":
-        return route.fulfill(json={**mw.data(), "trace": trace()})
+        return route.fulfill(json={**mw.data(), "trace": trace(), "theme": os.environ.get("HEIST_THEME", "title")})
     return OLD(route)
 
 
 OLD, mw.serve = mw.serve, serve
 
 
-def draft():
-    scenes, lines, t = [], [], 0
-    for seconds, cues, words in DRAFT:
-        scenes.append({"start": round(t + .05, 2), "c": [round(t + c, 2) for c in cues]})
-        lines += [[round(t + c, 2), w] for c, w in zip(cues, words)]
-        t += seconds
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(t), "-b:a", "64k", str(mw.VOICE_FILE)], check=True)
-    mw.VOICE_FILE.with_suffix(".json").write_text(json.dumps({"about": "DRAFT timings with no voice. Replaced by make_trace.py --time.", "lead": 0.4, "tail": 2.4, "gain": 9, "music": -25, "skip": [], "pauses": [], "scenes": scenes, "lines": lines}, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print("draft:", t, "seconds")
+# Pauses after these words, in seconds, so each step can be read before the voice moves on. A pause is only
+# ever added in the middle of a measured silence in the voice file. Where the voice does not stop, none is added.
+HOLDS = [("of this app", .25), ("by watching", .35), ("out of forty-eight", .7), ("wrote down", .2), ("edit that", .3), ("use the app", .6),
+         ("replayed", .2), ("three recordings", .5), ("every click", .5), ("reads them", .7), ("a confidence", .6), ("hasn't seen", .6),
+         ("hidden exam", .3), ("plain code", .4), ("Twenty-five right", .7), ("watch next", .2), ("has opened", .6), ("asks for one", .4), ("a page", .4), ("who's allowed", .7),
+         ("there it is", .7), ("its rulebook", .7), ("Twenty-nine", .7), ("page each", .2), ("Thirty-one", .7), ("Thirty-five", .7), ("Forty-two", .7),
+         ("can be", .7), ("out of forty-eight", .7), ("random recordings", .4), ("forty-one", .7), ("proves nothing", .2), ("two apps", .5), ("lost two", .5), ("version failed", .7),
+         ("own claims", .7), ("it for", .3), ("approve what", .4), ("old system", .4), ("an account", .7)]
+LONGEST_HOLD, SHORTEST_SILENCE = .7, .16
 
 
-# Holds after these words, in seconds, so each step can be read before the voice moves on.
-HOLDS = [("wrote down", .3), ("edit that", .3), ("use the app", .7), ("replayed", .3), ("an app", .5), ("every click", .35), ("reads them", 1.6), ("confidence", .5), ("hasn't seen", .5), ("never seen", .2), ("Twenty-five right", .6),
-         ("watch next", .2), ("has opened", .5), ("picks one", .3), ("a page", .3), ("who's allowed", .9), ("there it is", 1.4), ("its rulebook", 1.1), ("Twenty-nine", .9),
-         ("page each", .2), ("Thirty-one", 1.5), ("Thirty-five", 1.5), ("Forty-two", .9), ("can be", 1.7), ("of forty-eight", 1.1), ("random recordings", .6), ("forty-one", 1.0),
-         ("proves nothing", .2), ("two apps", .7), ("lost two", .6), ("the screenshots", .8), ("own claims", 1.2),
-         ("approve what", .5), ("replace it", .5), ("an account", 1.0)]
+def silences(path, noise=-35, least=.1):
+    """Every stretch of the file quieter than `noise` dB for at least `least` seconds, as (start, end)."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"silencedetect=noise={noise}dB:d={least}", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return list(zip(map(float, re.findall(r"silence_start: ([\d.]+)", log)), map(float, re.findall(r"silence_end: ([\d.]+)", log))))
+
+
+def loudest(path, around, reach=.04):
+    """Peak level in dB within `reach` seconds of each moment in `around`."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    pcm = memoryview(raw).cast("h")
+    out = []
+    for t in around:
+        piece = pcm[max(0, int((t - reach) * 16000)):int((t + reach) * 16000)]
+        peak = max((abs(x) for x in piece), default=0)
+        out.append(round(20 * math.log10(max(peak, 1) / 32768), 1))
+    return out
+
+
+def check_voice():
+    """Fail if any cut in the voice lands on speech. Run after --time and before a render."""
+    voice = json.loads(mw.VOICE_FILE.with_suffix(".json").read_text(encoding="utf-8"))
+    cuts = [at for at, _ in voice["pauses"]]
+    levels = loudest(mw.VOICE_FILE, cuts)
+    bad = [(at, db) for at, db in zip(cuts, levels) if db > -38]
+    print(f"{len(cuts)} pauses, longest {max(e for _, e in voice['pauses'])} s, loudest cut point {max(levels)} dB")
+    if bad:
+        sys.exit(f"a cut lands on sound: {bad}")
+    print("every cut is inside a silence")
 
 
 def time_voice(words_file, original, speed):
     """Fit the screens to the voice: where each screen starts, when things appear, the subtitles, and the holds."""
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", original, "-af", f"atempo={speed}", "-b:a", "192k", str(mw.VOICE_FILE)], check=True)
-    words = [w for w in json.loads(Path(words_file).read_text(encoding="utf-8"))["words"] if w.get("type", "word") == "word" and not w["text"].startswith("[")]
+    words = [w for w in json.loads(Path(words_file).read_text(encoding="utf-8"))["words"] if w.get("type", "word") == "word" and not re.search(r"^\[|\]$", w["text"])]
     for w in words:
         w["start"], w["end"] = w["start"] / speed, w["end"] / speed
     said = [(mw.plain(w["text"]) or [""])[0] for w in words]
@@ -185,10 +193,16 @@ def time_voice(words_file, original, speed):
             at += 1
         scenes.append({"start": round(words[here]["start"], 2), "c": c})
         here = at
-    at, pauses = 0, []
+    quiet, at, pauses = silences(mw.VOICE_FILE), 0, []
     for phrase, extra in HOLDS:
         at = find(phrase, at) + len(mw.plain(phrase))
-        pauses.append([round((words[at - 1]["end"] + words[at]["start"]) / 2, 3), extra])
+        nxt = words[at]["start"]  # the transcript's word ends are late, its word starts are close
+        near = [(a, b) for a, b in quiet if abs(b - nxt) < .2 and b - a >= SHORTEST_SILENCE]
+        if not near:
+            print(f"   no pause in the voice after '{phrase}': nothing added there")
+            continue
+        a, b = max(near, key=lambda x: x[1] - x[0])
+        pauses.append([round((a + b) / 2, 3), min(extra, LONGEST_HOLD)])
     lines, sentence = [], []
     size = lambda ws: len(" ".join(x["text"] for x in ws))  # noqa: E731
     for w in words:  # subtitles: one sentence at a time, long ones split near the middle
@@ -211,10 +225,10 @@ def frames(folder, times):
 
 
 if __name__ == "__main__":
-    if "--draft" in sys.argv:
-        draft(); sys.exit()
+    if "--check" in sys.argv:
+        check_voice(); sys.exit()
     if "--time" in sys.argv:
-        time_voice(sys.argv[2], sys.argv[3], float(sys.argv[4])); sys.exit()
+        time_voice(sys.argv[2], sys.argv[3], float(sys.argv[4])); check_voice(); sys.exit()
     if "--stills" in sys.argv:
         out = sys.argv[-1]; Path(out).mkdir(parents=True, exist_ok=True)
         print("length", mw.shoot((out, [(i, float(t)) for i, t in enumerate(sys.argv[sys.argv.index("--stills") + 1].split(","))]))); sys.exit()
