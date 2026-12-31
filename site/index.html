@@ -65,8 +65,8 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
  <h1>An AI agent that watches an app and works out its hidden rules</h1>
  <p class="lead">When it isn't sure about something, it asks for the recording that would help most. The video walks through a real run, then every test so far, including the one that failed.</p>
  <nav class="jump" aria-label="On this page"><a href="#uses">Where companies could use it</a><a href="#tests">Every test</a><a href="#work">The work behind it</a></nav>
- <video controls preload="metadata" playsinline poster="poster.jpg" src="heist.mp4" aria-label="Walkthrough of Heist, 2 minutes 35 seconds, with subtitles"></video>
- <p class="cap2">2 min 35 s, with subtitles. The voice is AI, from ElevenLabs.</p>
+ <video controls preload="metadata" playsinline poster="poster.jpg" src="heist.mp4" aria-label="Walkthrough of Heist, with subtitles"></video>
+ <p class="cap2"><span id="vlen"></span>, with subtitles. The voice is AI, from ElevenLabs.</p>
 </header>
 <section class="wrap" id="uses">
  <h2>Where companies could use it</h2>
@@ -96,15 +96,15 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
  <div class="key"><span>Random</span><span>Heist asks</span></div>
  <div class="charts"><div class="chart" id="one"></div><div class="chart" id="two"></div><div class="chart" id="wp"></div></div>
  <h3 style="margin-top:52px">What it can't do yet</h3>
- <ul class="limits"><li>On WordPress, about 1 answer in 5 is still wrong. WordPress never explains its rules.</li><li>It mostly won there with a simple habit: 49 of its 50 requests were for a team it hadn't watched yet. A fixed rule might do as well.</li><li>I improved its instructions on Wikipedia's software, using old rules. That may help it more there than on other apps.</li><li>All of this is on my own copies of three apps. Next I want to try one the AI doesn't already know.</li></ul>
+ <ul class="limits"><li>Five runs a round is a small test, and random recordings are a weak opponent.</li><li>The confidence figures are the model's own. I haven't checked how often a 90% is right.</li><li>On WordPress, about 1 answer in 5 is still wrong. WordPress never explains its rules.</li><li>It mostly won there with a simple habit: 49 of its 50 requests were for a team it hadn't watched yet. A fixed rule with no AI might do as well. I haven't tested that yet.</li><li>I improved its instructions on Wikipedia's software, using old rules. That may help it more there than on other apps.</li><li>All of this is on my own copies of three apps. Next I want to try one the AI doesn't already know.</li></ul>
 </section>
 <section class="wrap" id="work">
  <h2>The work behind it</h2>
  <p class="lead">If you're hiring for AI engineering, this is what the project shows.</p>
  <dl class="rows">
   <div><dt>Building an agent</dt><dd>It keeps track of what it doesn't know, compares its options, and picks the recording that should teach it most.</dd></div>
-  <div><dt>Testing it fairly</dt><dd>A random version to compare with, situations it never saw, pass marks set in advance, and scoring in plain code. There were <span id="counted"></span> counted runs on two apps.</dd></div>
-  <div><dt>Working out why it failed</dt><dd>Round 1 failed because the part that asks couldn't see the screenshots. With that fixed, it passed on new rules: <span id="fixed"></span>.</dd></div>
+  <div><dt>Testing it against a baseline</dt><dd>A random version to compare with, situations it never saw, pass marks set in advance, and scoring in plain code. There were <span id="counted"></span> counted runs on two apps.</dd></div>
+  <div><dt>Working out why it failed</dt><dd>Round 1 failed. The part that asks never saw a screenshot. I let it see them, made it compare options, and had it plan its remaining picks. On new rules it passed: <span id="fixed"></span>. I haven't tested which change mattered most.</dd></div>
   <div><dt>Working with real software</dt><dd>Scripts set up and record Odoo, MediaWiki and WordPress, and every recording is checked against an answer key.</dd></div>
   <div><dt>Keeping costs down</dt><dd>Every AI call in the project, failures included, cost <span id="total"></span>. The code has its own spending limit.</dd></div>
  </dl>
@@ -199,7 +199,7 @@ function tests(o) {
     r.forEach((v, i) => { const y = 42 + i * step, g = put("g", {}); put("title", {}, `Run ${i + 1}: random ${pct(v[0])}, Heist asks ${pct(v[1])}`, g); put("rect", { x: 0, y: y - step / 2, width: 340, height: step, fill: "transparent" }, null, g); put("text", { x: 0, y: y + 5, "font-size": 14, style: "fill:#aab2bf" }, `Run ${i + 1}`, g); put("path", { d: `M${x(v[0])} ${y}H${x(v[1])}`, stroke: "#717b8b", "stroke-width": 3 }, null, g); put("circle", { cx: x(v[0]), cy: y, r: 7, fill: "#8d97a7" }, null, g); put("circle", { cx: x(v[1]), cy: y, r: 7, fill: "#ffd400", stroke: "#1d2128", "stroke-width": 1.5 }, null, g); });
     const p = h("p"); p.append(h("b", result, cls), ` ${pct(avg(r, 1))} asking, ${pct(avg(r, 0))} random.`); $(id).append(h("h3", name), svg, p, h("p", note));
   };
-  chart("one", "Wikipedia's software, round\u00a01", o.one, "Failed.", "bad", `Ahead in ${lead(o.one)} of 5. The part that asks couldn't see the screenshots.`); chart("two", "Wikipedia's software, round\u00a02", o.two, "Passed.", "ok", `Ahead in ${lead(o.two)} of 5. It needed a 10-point lead and 4 of 5.`); chart("wp", "WordPress", o.wp, "Passed.", "ok", `Ahead in ${lead(o.wp)}, tied in ${tie(o.wp)}. It needed a 5-point lead and 8 of 10.`);
+  chart("one", "Wikipedia's software, round\u00a01", o.one, "Failed.", "bad", `Ahead in ${lead(o.one)} of 5. The part that asks never saw a screenshot.`); chart("two", "Wikipedia's software, round\u00a02", o.two, "Passed.", "ok", `Ahead in ${lead(o.two)} of 5. It needed a 10-point lead and 4 of 5.`); chart("wp", "WordPress", o.wp, "Passed.", "ok", `Ahead in ${lead(o.wp)}, tied in ${tie(o.wp)}. It needed a 5-point lead and 8 of 10.`);
 }
 function spec(run, o) {
   const five = D.seeds.filter((s) => s.counted), admin = five.flatMap((s) => s.asked).filter((s) => D.people[D.recordings[s.recording].row].detail === "administrator").length, sum = (k) => o.calls.reduce((t, c) => t + c[k], 0);
@@ -223,7 +223,7 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.
   $("demo").style.height = `${STEPS.length * 80 + 100}vh`; RULES.forEach(() => { const li = h("li"); li.append(h("span")); $("rules").append(li); });
   STEPS.forEach(() => $("steps").append(h("i"))); const skip = h("a", "Skip"); skip.href = "#eng"; $("steps").append(skip);
   films.forEach((f) => f.shots.forEach((s) => { new Image().src = s.src; }));
-  odoo(d.walkthrough); tests(d.walkthrough); spec(run, d.walkthrough);
+  $("vlen").textContent = `${Math.floor(d.video_seconds / 60)} min ${d.video_seconds % 60} s`; odoo(d.walkthrough); tests(d.walkthrough); spec(run, d.walkthrough);
   go(0); addEventListener("scroll", follow, { passive: true }); addEventListener("resize", follow); follow();
 }).catch(() => { $("head").textContent = "The recordings didn't load. Refresh to try again."; });
 </script>

@@ -25,18 +25,21 @@ VOICE_FILE = ROOT / "video/voice-walkthrough.mp3"
 FPS, WORKERS, BASE = 30, 6, "http://heist.test/"
 # First words of each scene, then the words at which things appear.
 SCENES = [
-    ("This is", "It's an AI", "works out", "and asks", "Let me"),
-    ("The app is", "I made up", "an owner", "I left"),
-    ("Step one", "A Playwright", "submits", "and saves", "There are", "Heist can", "The other"),
-    ("Step two", "and returns", "Each rule", "what happens", "and how", "This one", "It's only"),
-    ("Step three", "its own", "and everything", "It compares", "Its third"),
-    ("And here's", "The claim", "and the approver", "So its", "and it flags"),
-    ("Step four", "It got all", "But it also", "because", "So this run"),
-    ("For proof", "with rules", "One version", "The other", "five runs"),
-    ("Round one", "It was choosing", "drew new", "Round two", "and ahead"),
-    ("Then WordPress", "Ten runs", "Ahead in", "It still", "and it mostly"),
-    ("Here's every", "All the", "Next"),
+    ("I left", "I left", "one setting", "empty", "It was approved"),
+    ("Heist watches", "Heist watches", "works out", "and chooses", "I scored", "Choosing its", "With random"),
+    ("A Playwright", "A Playwright", "plays", "and saves", "Twenty-one", "are kept", "to test"),
+    ("Claude Opus", "and returns", "rules", "as JSON", "For the", "it reports", "zero"),
+    ("Then it", "Then it", "It estimates", "how much", "and picks"),
+    ("Approved", "Approved", "by the new", "Its confidence", "and it flags"),
+    ("Now the catch", "It scored", "before asking", "So this run", "not that"),
+    ("For evidence", "Both versions", "One gets", "The other", "Plain code"),
+    ("The pass mark", "Round one", "The part", "On fresh", "ahead in all"),
+    ("On WordPress", "Ten runs", "eighty-one", "But it", "About one"),
+    ("Where could", "Where could", "Finding gaps", "is the use", "Mapping", "and checking"),
+    ("Every run", "All the", "forty-three"),
+    ("That's Heist", "an agent", "three apps", "tests with", "and the failure", "Next", "Full results"),
 ]
+POSTER = 5  # the screen whose last moment is the page's still
 # Recordings Heist was allowed to watch. Never the exam ones.
 SHOTS = {"odoo-sara-1": "recordings/odoo/E029/1.png", "odoo-sara-2": "recordings/odoo/E029/2.png", "odoo-approve": "recordings/odoo/E018/2.png", "odoo-refused": "recordings/odoo/E040/1.png",
          "odoo-new-1": "recordings/odoo/E017/1.png", "odoo-new-2": "recordings/odoo/E017/2.png", "wiki-boss": "recordings/round-2/R098/2.png", "wp": "recordings/wordpress/W019/2.png"}
@@ -99,6 +102,12 @@ def time_voice(words_file, original, speed):
     about = "Voice: Mia Moore, ElevenLabs. Written by make_walkthrough.py --time. Times in seconds inside voice-walkthrough.mp3."
     VOICE_FILE.with_suffix(".json").write_text(json.dumps({"about": about, "lead": 0.4, "tail": 3.5, "gain": 9, "music": -70, "skip": [], "pauses": pauses, "scenes": scenes, "lines": lines}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(len(scenes), "scenes", [s["start"] for s in scenes], len(lines), "subtitles")
+
+
+def poster_time():
+    """A still for the page: the end of the screen where the new recording is shown."""
+    load_voice()
+    return round(make.timeline()["scenes"][POSTER + 1]["start"] - 0.4, 2)
 
 
 def data():

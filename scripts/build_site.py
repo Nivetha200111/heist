@@ -23,7 +23,7 @@ from rule_map import ACTIONS, PAGES, applies, facts
 from run import EXTRA, JUDGE_AT, report
 
 sys.path.insert(0, str(ROOT / "video"))
-from make_walkthrough import SHOTS as WALK_SHOTS, data as walkthrough  # noqa: E402  the same numbers as in the video
+from make_walkthrough import SHOTS as WALK_SHOTS, data as walkthrough, poster_time  # noqa: E402  the same numbers as in the video
 
 VIDEO = ROOT / "video/heist-walkthrough.mp4"
 
@@ -139,11 +139,12 @@ def main():
                            "col": PAGES.index(s["page"]) * 2 + ACTIONS.index(s["action"]), "result": observed[rid], "shots": shots}
     data = {"test_data": bool(preview), "model": agent.MODEL, "people": [{"name": p["name"], "detail": p["detail"]} for p in rows],
             "pages": PAGES, "actions": ACTIONS, "recordings": recordings, "seeds": seeds, "result": report(runs),
-            "round": ROUND, "round_1": round_1(), "walkthrough": walkthrough()}
+            "round": ROUND, "round_1": round_1(), "walkthrough": walkthrough(),
+            "video_seconds": round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(VIDEO)], capture_output=True, text=True, check=True).stdout))}
     for name in ("odoo-sara-2", "odoo-new-2"):
         shutil.copyfile(ROOT / WALK_SHOTS[name], out / "shots" / f"{name}.png")
     shutil.copyfile(VIDEO, out / "heist.mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "80.6", "-i", str(VIDEO), "-frames:v", "1", "-q:v", "3", str(out / "poster.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(poster_time()), "-i", str(VIDEO), "-frames:v", "1", "-q:v", "3", str(out / "poster.jpg")], check=True)
     (out / "data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     for name in ("index.html", "server.js", "package.json"):
         shutil.copyfile(ROOT / "site" / name, out / name)
