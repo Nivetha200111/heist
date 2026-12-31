@@ -22,7 +22,7 @@ Across all 20 scored runs, choosing won 16, tied 2 and lost 2. Total model cost:
 
 One more run, a demo on Odoo expense software. I left one setting empty on purpose, so a new hire's claims approved themselves. Claude already knows how Odoo works in general. It couldn't know who at this company was slipping through. It watched three ordinary claims, asked to see the new hire's, and flagged it: "Nina's $40 claim was approved the moment she submitted it, with herself recorded as approver..."
 
-Where I think it helps: finance teams checking who can really approve what, teams writing down what an old system does before replacing it, and security teams checking an account before an AI agent gets it.
+Where I think it helps: finance teams checking who can approve what, teams replacing an old system, and security teams checking an account before an AI agent gets it.
 
 What I'd pass on to anyone building agents:
 • Write the pass mark before you run anything.
@@ -30,11 +30,12 @@ What I'd pass on to anyone building agents:
 • Don't let the model mark its own work.
 • Let the failure stand. The fix only counts because it passed a new test.
 
-It's a personal project and I'm still testing it. The video replays one real run: the screens the agent was shown and what it wrote, word for word.
+It's a personal project and I'm still testing it. The video replays one real run: what the agent was shown and what it wrote.
 
+Full write-up: https://medium.com/@nyra2031/i-built-an-ai-agent-that-works-out-an-apps-hidden-rules-by-watching-the-first-version-failed-d1814766cc3d
 Results and replay: https://replay-production-67a922b1.up.railway.app
 Code: https://github.com/Nivetha200111/heist
 
 Voice in the video: AI, from ElevenLabs.
 
-#AIAgents #Evals #LLM #Python #Playwright
+#AIAgents #Evals #LLM
