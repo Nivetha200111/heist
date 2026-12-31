@@ -1,6 +1,9 @@
 # Heist
 
-**Round 2 passed, on one app.** After 5 extra recordings, the ones Heist asked for gave a rule map that
+**It passed on a second app, WordPress.** After 5 extra recordings: 81% right against 71% for random,
+ahead in 9 of 10 tests. Most of that came from one simple habit. See [RESULT-WORDPRESS.md](RESULT-WORDPRESS.md).
+
+**Round 2 passed, on the software behind Wikipedia.** After 5 extra recordings, the ones Heist asked for gave a rule map that
 was 98% right, against 83% for random ones, and it was ahead in all 5 runs. See [RESULT2.md](RESULT2.md).
 
 **Round 1 failed.** The first version led by 0.8 points. It needed 10. See [RESULT.md](RESULT.md).
@@ -16,9 +19,7 @@ Right now this repo exists to answer one question:
 > accurate rule map than random ones?
 
 The first answer was no. Round 2 tested a better asker once, on new hidden rules ([ROUND2.md](ROUND2.md)).
-Both rounds used the same app, so it is still open whether this works on others.
-
-**Next: a second app, WordPress.** Everything free is built and locked. No model has seen it yet. See [PLAN-WORDPRESS.md](PLAN-WORDPRESS.md).
+Both rounds used the same app, so I then tested a second one, WordPress ([PLAN-WORDPRESS.md](PLAN-WORDPRESS.md)).
 
 The plan and the pass rule, both written before any results, are in PLAN.md.
 

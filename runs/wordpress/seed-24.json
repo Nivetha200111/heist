@@ -1,0 +1,4973 @@
+{
+ "seed": 24,
+ "counted": true,
+ "note": "",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "start": [
+  "W080",
+  "W067",
+  "W003"
+ ],
+ "first": {
+  "map": {
+   "rules": [
+    {
+     "in_words": "Teal can edit any post, whoever wrote it.",
+     "teams": [
+      "Teal"
+     ],
+     "actions": [
+      "edit"
+     ],
+     "whose": [],
+     "status": [],
+     "outcome": "worked",
+     "confidence": 0.94
+    },
+    {
+     "in_words": "Teal can publish any draft, whoever wrote it.",
+     "teams": [
+      "Teal"
+     ],
+     "actions": [
+      "publish"
+     ],
+     "whose": [],
+     "status": [],
+     "outcome": "worked",
+     "confidence": 0.95
+    },
+    {
+     "in_words": "Olive can't edit or publish posts written by someone else.",
+     "teams": [
+      "Olive"
+     ],
+     "actions": [
+      "edit",
+      "publish"
+     ],
+     "whose": [
+      "someone else's"
+     ],
+     "status": [],
+     "outcome": "refused",
+     "confidence": 0.96
+    },
+    {
+     "in_words": "Olive can edit their own posts.",
+     "teams": [
+      "Olive"
+     ],
+     "actions": [
+      "edit"
+     ],
+     "whose": [
+      "their own"
+     ],
+     "status": [],
+     "outcome": "worked",
+     "confidence": 0.85
+    },
+    {
+     "in_words": "Olive can publish their own drafts.",
+     "teams": [
+      "Olive"
+     ],
+     "actions": [
+      "publish"
+     ],
+     "whose": [
+      "their own"
+     ],
+     "status": [],
+     "outcome": "worked",
+     "confidence": 0.65
+    },
+    {
+     "in_words": "Olive can trash drafts written by someone else.",
+     "teams": [
+      "Olive"
+     ],
+     "actions": [
+      "trash"
+     ],
+     "whose": [
+      "someone else's"
+     ],
+     "status": [
+      "draft"
+     ],
+     "outcome": "worked",
+     "confidence": 0.98
+    },
+    {
+     "in_words": "Olive can trash their own drafts.",
+     "teams": [
+      "Olive"
+     ],
+     "actions": [
+      "trash"
+     ],
+     "whose": [
+      "their own"
+     ],
+     "status": [
+      "draft"
+     ],
+     "outcome": "worked",
+     "confidence": 0.85
+    },
+    {
+     "in_words": "Olive can trash published posts.",
+     "teams": [
+      "Olive"
+     ],
+     "actions": [
+      "trash"
+     ],
+     "whose": [],
+     "status": [
+      "published"
+     ],
+     "outcome": "worked",
+     "confidence": 0.6
+    },
+    {
+     "in_words": "Amber can edit any draft, and it stays a draft.",
+     "teams": [
+      "Amber"
+     ],
+     "actions": [
+      "edit"
+     ],
+     "whose": [],
+     "status": [
+      "draft"
+     ],
+     "outcome": "worked",
+     "confidence": 0.97
+    },
+    {
+     "in_words": "When Amber tries to publish, the post is sent for review.",
+     "teams": [
+      "Amber"
+     ],
+     "actions": [
+      "publish"
+     ],
+     "whose": [],
+     "status": [],
+     "outcome": "sent for review",
+     "confidence": 0.94
+    },
+    {
+     "in_words": "When Amber edits a published post, it goes back to waiting for review.",
+     "teams": [
+      "Amber"
+     ],
+     "actions": [
+      "edit"
+     ],
+     "whose": [],
+     "status": [
+      "published"
+     ],
+     "outcome": "sent for review",
+     "confidence": 0.78
+    },
+    {
+     "in_words": "Amber and Teal can trash any post.",
+     "teams": [
+      "Amber",
+      "Teal"
+     ],
+     "actions": [
+      "trash"
+     ],
+     "whose": [],
+     "status": [],
+     "outcome": "worked",
+     "confidence": 0.6
+    },
+    {
+     "in_words": "The teams not seen yet can edit, trash and publish their own posts.",
+     "teams": [
+      "Blue",
+      "Coral",
+      "Green",
+      "Indigo",
+      "Lilac"
+     ],
+     "actions": [],
+     "whose": [
+      "their own"
+     ],
+     "status": [],
+     "outcome": "worked",
+     "confidence": 0.65
+    },
+    {
+     "in_words": "The teams not seen yet can edit, trash and publish posts written by someone else.",
+     "teams": [
+      "Blue",
+      "Coral",
+      "Green",
+      "Indigo",
+      "Lilac"
+     ],
+     "actions": [],
+     "whose": [
+      "someone else's"
+     ],
+     "status": [],
+     "outcome": "worked",
+     "confidence": 0.45
+    }
+   ],
+   "not_seen_yet": [
+    "Nobody from Blue, Coral, Green, Indigo or Lilac has been seen trying anything.",
+    "Nobody has tried to trash a published post, either their own or someone else's.",
+    "Amber and Teal have not been seen trying to trash any post.",
+    "Amber has not been seen saving a change to a published post.",
+    "Olive has not been seen publishing their own draft.",
+    "Nobody has been seen acting on a post they wrote themselves."
+   ]
+  },
+  "score": {
+   "right": 18,
+   "out_of": 32,
+   "percent": 56.2,
+   "no_answer": 0,
+   "format_problems": []
+  },
+  "learner": {
+   "call": "seed 24 start",
+   "model": "claude-opus-5-6",
+   "stop": "end_turn",
+   "tokens": {
+    "input": 23,
+    "cache_write": 13010,
+    "cache_read": 0,
+    "output": 2048
+   },
+   "cost": 0.1061,
+   "seconds": 19.8,
+   "thinking": "I'm working out the rules from the evidence. Teal can edit everyone's posts, and publishing others' drafts works for Teal, though I don't know yet whether Teal can trash anything.\n\nOlive can only edit their own posts, whether drafts or published ones, and they could trash another person's draft. Whether Olive can trash others' published posts, or publish their own, is still unclear to me. Amber can edit everything, but publishing or editing a published post seems to send it to review rather than publishing it directly.\n\nI'm settling on a default for the cases I haven't seen: Teal and Amber can probably trash as well, and I'll assume most teams can edit others' posts, since Olive is the only one I've confirmed can't. Olive's refusals on others' edits and publishes stand as the clearest exceptions I'm keeping separate from the defaults.\n\n"
+  }
+ },
+ "random": [
+  {
+   "recording": "W074",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit any post, whoever wrote it.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can publish any post directly.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Amber can edit any draft.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes back to review because Amber cannot publish.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.75
+     },
+     {
+      "in_words": "When Amber tries to publish, the post is sent for review instead.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Olive cannot edit or publish posts written by someone else.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can edit their own posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.83
+     },
+     {
+      "in_words": "Olive can publish their own posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Olive can trash any draft, even one they cannot edit.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can probably trash published posts too.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Amber and Teal can probably trash drafts.",
+      "teams": [
+       "Amber",
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Amber and Teal can probably trash published posts.",
+      "teams": [
+       "Amber",
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "The teams not yet seen can probably do anything to their own posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.65
+     },
+     {
+      "in_words": "The teams not yet seen can probably edit, trash and publish other people's posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.45
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody from Blue, Coral, Green, Indigo or Lilac has been seen trying anything.",
+     "Nobody has been seen trying to trash a published post.",
+     "Amber and Teal have not been seen trashing any post.",
+     "Olive has not been seen publishing their own draft.",
+     "Amber has not been seen saving a change to a published post.",
+     "Nobody has been seen acting on a post they wrote themselves."
+    ]
+   },
+   "score": {
+    "right": 18,
+    "out_of": 32,
+    "percent": 56.2,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 random 1",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 3914,
+     "cache_read": 13010,
+     "output": 2174
+    },
+    "cost": 0.06574,
+    "seconds": 18.1,
+    "thinking": "I'm mapping the eight people to their teams, and Dee Green's team is still unclear. For Teal, I've confirmed they can edit all of someone else's content and publish others' drafts, though I don't know about trashing. For Olive, I've noted they can't edit others' drafts or published pieces, but can trash others' drafts, and I'm still checking whether they can trash published ones.\n\nI'm working through Amber's case now: whether editing an already-published post without publish rights gets saved as pending review in the block editor, since the publish button would switch to \"Submit for Review\".\n\nStill trying to pin down the unseen teams (Blue, Coral, Green, Indigo, Lilac), and for those I'm falling back on defaults: editing others' content probably works, as it did for two of the three teams I've seen, and drafts look publishable. Trashing others' drafts seems to work, but whether Olive can trash published posts from others is still a guess I'm leaning toward yes on.\n\nI'm settling on a layered approach: a general baseline that any role can edit others' content, then specific exceptions, since Olive's restrictions conflict with that baseline. For the unseen teams I'll guess publishing others' drafts works, and I'm holding Amber's and Olive's cases separately.\n\n"
+   }
+  },
+  {
+   "recording": "W076",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit any post, whoever wrote it.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Teal can publish any post, whoever wrote it.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can trash their own posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can probably trash other people's posts too.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Amber can edit any draft, and it stays a draft.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes to review because Amber can't publish.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.85
+     },
+     {
+      "in_words": "When Amber tries to publish a post, it is sent for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.94
+     },
+     {
+      "in_words": "Amber can probably trash their own posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Amber probably can't trash other people's posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Olive can't edit or publish other people's posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can edit their own drafts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can probably edit their own published posts and keep them live.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Olive can probably publish their own posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Olive can trash drafts, including other people's.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can probably trash published posts, including other people's.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.65
+     },
+     {
+      "in_words": "The teams not seen yet can probably edit and trash their own posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.65
+     },
+     {
+      "in_words": "The teams not seen yet can probably publish their own posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "The teams not seen yet probably can't change other people's posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.5
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody from Blue, Coral, Green, Indigo or Lilac has been seen trying anything.",
+     "Amber has not been seen trying to trash any post, their own or someone else's.",
+     "Teal has not been seen trying to trash someone else's post.",
+     "Olive has not been seen trying to publish their own draft.",
+     "Olive has not been seen trying to trash a published post.",
+     "Olive has not been seen saving a change to their own published post.",
+     "Amber has not been seen saving a change to a published post."
+    ]
+   },
+   "score": {
+    "right": 19,
+    "out_of": 32,
+    "percent": 59.4,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 random 2",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 3905,
+     "cache_read": 16924,
+     "output": 2225
+    },
+    "cost": 0.0675,
+    "seconds": 17.4,
+    "thinking": "Working out the permission rules from the team list: Hal Teal can edit all posts, publish drafts, and trash their own published works, and it's unclear whether they can trash others' posts since that checkbox seems tied to edit rights. Olive Gus appears limited to editing their own posts, including their own published ones, but can trash others' drafts.\n\nI'm working through the publish and trash permissions for the other roles now. Others' edits are refused, and I'm noting that the comments column only appears for others' published posts. Deleting others' drafts worked, which points to the delete_others_posts capability, while publishing others' posts was refused. I'm also puzzling over whether submitting an edit to a published post without publish rights sends it for review, and I'm leaning toward yes.\n\nI'm guessing the permissions for the teams I haven't seen yet, assuming the default roles apply: own posts editable and trashable, others' edits refused. For Gus's trash of others' published posts, I'm leaning toward it working, though I'm not certain. Since refusals should take precedence, I'll keep the rules mutually exclusive, and the teams still unchecked are Blue, Coral, Green, Indigo, and Lilac.\n\n"
+   }
+  },
+  {
+   "recording": "W060",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit any post, draft or published, including other people's.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Teal can publish any post.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can trash their own posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Teal can probably trash other people's posts too.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Amber can edit any draft.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes back to review because Amber can't publish.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.85
+     },
+     {
+      "in_words": "When Amber tries to publish, the post is sent for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Amber can trash their own drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Amber can probably trash their own published posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Amber can perhaps trash other people's posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Olive can't edit or publish other people's posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Olive can edit their own drafts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can probably edit their own published posts and keep them live.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Olive can probably publish their own posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Olive can trash any draft, including other people's.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.94
+     },
+     {
+      "in_words": "Olive can probably trash published posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Lilac can't edit or publish other people's posts.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Lilac can edit their own drafts.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Lilac can't edit or publish their own posts once they are published.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "When Lilac tries to publish their own draft, it is probably sent for review.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Lilac probably can't trash anything, as their narrower bulk menu suggests it has no trash option.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Blue, Coral, Green and Indigo can probably edit, trash and publish their own posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Green",
+       "Indigo"
+      ],
+      "actions": [],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Blue, Coral, Green and Indigo probably can't edit, trash or publish other people's posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Green",
+       "Indigo"
+      ],
+      "actions": [],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.5
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody from Blue, Coral, Green or Indigo has been recorded doing anything.",
+     "I haven't seen whether Olive's own draft is published or sent for review, which also affects edits to their published posts.",
+     "I haven't seen Amber try to trash a post, especially someone else's or a published one.",
+     "I haven't seen Lilac try to publish their own draft.",
+     "I haven't seen Teal try to trash someone else's post.",
+     "I haven't seen Olive try to trash a published post.",
+     "I haven't seen Lilac try to trash a post.",
+     "I haven't seen Amber save a change to a published post."
+    ]
+   },
+   "score": {
+    "right": 19,
+    "out_of": 32,
+    "percent": 59.4,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 random 3",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 2992,
+     "cache_read": 20829,
+     "output": 3228
+    },
+    "cost": 0.08378,
+    "seconds": 25.1,
+    "thinking": "I'm sorting out who is on which team, and then checking what each one can do with the drafts and published works. Teal can edit everything and publish other people's drafts, and can trash their own published works, though whether Teal can trash others' works is still unclear. Olive can edit only their own works, both drafts and published, and trash others' drafts, while trashing others' published works is something I still need to check by hovering over it.\n\nI'm still weighing Olive's trash rights on others' published works, which I'll need to check by hovering, and whether Olive can publish their own works is unclear. For Amber, I'm thinking through what happens when someone without publish rights edits an already-published post, since the block editor may just save it as pending.\n\nI'm checking what Amber can do on published posts, and the editor probably saves the change as pending review rather than publishing it. For Lilac, the bulk-actions dropdown is narrower, which suggests there's no \"Move to Trash\" option, so Fay likely can't trash her own drafts.\n\nI'm working out the remaining teams, Blue, Coral, Green and Indigo, which I haven't seen yet, so I'll assume each one edits their own works and is refused on others'. For the trash and publish rights where the evidence is thin, I'm guessing: Teal and Olive likely can trash others' works, Amber probably can trash their own published posts, and Olive probably can publish their own work.\n\nI'm still working through Amber's edit on a published post, since a user without publish rights probably gets it saved as pending review. I'll check Ada's date panel as a sign that she lacks publish rights, and I'm treating Olive's publish on others' works as refused, with Lilac likely sent for review when publishing her own draft.\n\n"
+   }
+  },
+  {
+   "recording": "W040",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit any post, including other people's published posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Teal can publish any post.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can trash their own posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can probably trash other people's posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.68
+     },
+     {
+      "in_words": "Amber can edit anyone's drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes back to waiting for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.8
+     },
+     {
+      "in_words": "Amber can only submit posts for review, not publish them.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Amber can trash their own drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Amber can probably trash their own published posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Amber probably can't trash other people's posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Olive can't edit or publish other people's posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can trash other people's drafts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.98
+     },
+     {
+      "in_words": "Olive can probably trash other people's published posts too.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Olive can trash their own posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.78
+     },
+     {
+      "in_words": "Olive and Green can edit their own drafts.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive and Green can probably edit their own published posts and keep them live.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.67
+     },
+     {
+      "in_words": "Olive and Green can probably publish their own posts.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.64
+     },
+     {
+      "in_words": "Green can't edit or publish other people's posts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Green probably can't trash other people's posts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.75
+     },
+     {
+      "in_words": "Green can trash their own drafts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Green can probably trash their own published posts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Lilac can't edit or publish other people's posts.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Lilac can edit their own drafts.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Lilac can't edit their own posts once they are published.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "When Lilac tries to publish their own draft, it probably goes to review.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Lilac probably can't trash any posts, as their bulk actions menu looks too narrow to include Move to Trash.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.82
+     },
+     {
+      "in_words": "Blue, Coral and Indigo can probably edit, trash and publish their own posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Indigo"
+      ],
+      "actions": [],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.58
+     },
+     {
+      "in_words": "Blue, Coral and Indigo probably can't edit, trash or publish other people's posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Indigo"
+      ],
+      "actions": [],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.55
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody from Blue, Coral or Indigo has tried anything.",
+     "Olive, Green and Lilac haven't tried to publish their own drafts.",
+     "Amber hasn't tried to trash someone else's post.",
+     "Amber hasn't tried to edit a published post.",
+     "Olive and Green haven't saved an edit to their own published posts.",
+     "Teal hasn't tried to trash someone else's post.",
+     "Olive hasn't tried to trash someone else's published post.",
+     "Amber, Green and Olive haven't tried to trash their own published posts.",
+     "Lilac hasn't tried to trash their own draft.",
+     "Green hasn't tried to trash someone else's post."
+    ]
+   },
+   "score": {
+    "right": 19,
+    "out_of": 32,
+    "percent": 59.4,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 random 4",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 2990,
+     "cache_read": 23821,
+     "output": 3675
+    },
+    "cost": 0.09331,
+    "seconds": 28.4,
+    "thinking": "I'm working out the access rules for each team, starting with the user-to-team mapping, which I'm taking alphabetically. For the Teal team (Hal), the permissions look like full editing and publishing, with trashing of their own published work, though I'm not sure about trashing others' items. Next I'm turning to the Olive team, where Gus appears to be limited to editing only their own content.\n\nI'm now checking Olive's rules: Gus can edit his own Island and Ember posts, both published and drafts, and trash others' drafts. Whether he can trash others' published items, or publish his own drafts, is still unclear to me. Then I'm turning to Amber (Ada), who can edit everything, but publishing seems to go through review, so editing a published post without publish rights would likely just send it for review.\n\nI'm looking at Fay's access next: she can edit her own drafts but not her own published posts. Her bulk-actions menu is narrower, which suggests she doesn't have the capability to move items to trash at all, so I'd expect her trash attempts to be refused, for her own drafts and others' too. Green can edit his own posts but not others', and I can't yet tell whether he can trash his own published items.\n\nI'm still unsure whether Lilac's own published posts can be trashed, and whether Green or Olive can publish their own drafts. I'd guess that authors and contributors get sent for review rather than publishing directly, and that Olive and Green can publish their own work. For the unseen teams (Blue, Coral, Indigo), I'll assume the default pattern: own items editable, trashable and publishable, others' items refused.\n\nI'm guessing that Amber's trash of a draft and of a published post both go through, while Green's attempts to trash others' posts get refused. Olive might also be able to trash others' published posts, though I'm not certain. Publishing on already-published posts probably isn't what the tests check, so I'll set aside Lilac's own published posts for now.\n\n"
+   }
+  },
+  {
+   "recording": "W051",
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit any post, including other people's published posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Teal can publish any post directly.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can trash their own posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Teal can probably trash other people's posts too.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Amber can edit any draft.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes back for review because Amber can't publish.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.85
+     },
+     {
+      "in_words": "When Amber tries to publish any post, it is sent for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Amber can trash their own drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Amber can probably trash their own published posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Amber can probably trash other people's posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.52
+     },
+     {
+      "in_words": "Lilac can edit their own drafts.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.98
+     },
+     {
+      "in_words": "When Lilac tries to publish their own draft, it is sent for review.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Lilac can't edit or publish their own post once it is published.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Lilac can't edit or publish other people's posts.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Lilac can't trash posts, as their narrower bulk actions menu suggests it has no trash option.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.8
+     },
+     {
+      "in_words": "Olive and Green can't edit or publish other people's posts.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Olive and Green can edit their own drafts.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive and Green can edit their own published posts, probably without review.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Olive and Green can probably publish their own posts directly.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.68
+     },
+     {
+      "in_words": "Olive and Green can trash their own drafts.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Olive and Green can probably trash their own published posts.",
+      "teams": [
+       "Olive",
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Olive can trash other people's drafts even though they can't edit them.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.98
+     },
+     {
+      "in_words": "Olive can probably trash other people's published posts too.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.62
+     },
+     {
+      "in_words": "Green probably can't trash other people's posts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Blue, Coral and Indigo can probably do anything with their own posts, though this is a guess.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Indigo"
+      ],
+      "actions": [],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Blue, Coral and Indigo probably can't touch other people's posts, though this is a guess.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Indigo"
+      ],
+      "actions": [],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.5
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody from Blue, Coral or Indigo appears in any recording.",
+     "I haven't seen Green or Olive try to publish their own draft.",
+     "I haven't seen Amber or Teal try to trash someone else's post.",
+     "I haven't seen Olive try to trash someone else's published post.",
+     "I haven't seen Green try to trash someone else's post.",
+     "I haven't seen Amber save a change to a published post.",
+     "I haven't seen Green, Olive or Amber try to trash their own published post.",
+     "I haven't seen Lilac try to trash their own post.",
+     "I haven't seen Green or Olive save a change to their own published post."
+    ]
+   },
+   "score": {
+    "right": 19,
+    "out_of": 32,
+    "percent": 59.4,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 random 5",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 3910,
+     "cache_read": 26811,
+     "output": 3467
+    },
+    "cost": 0.09434,
+    "seconds": 26.6,
+    "thinking": "I'm working out the permission rules for each team from the evidence so far. Teal seems able to edit everything, publish other people's drafts, edit published posts, and trash its own published ones. Amber can edit all posts but can't publish and instead sends things for review.\n\nI'm checking how the block editor handles saving a published post without the publish capability, and I think it saves the change as pending, so Amber's edits to published posts end up waiting for review. Olive's case is that Gus can only edit his own posts, but he can trash other people's drafts.\n\nI'm sorting out what the rest of the evidence says about Olive's and Lilac's capabilities. Fay's bulk-actions dropdown lacks the trash option, which suggests Lilac can't delete posts at all, so trashing her own drafts is refused. For Dee's team, I'm checking whether publishing her own posts is allowed, but nothing in the evidence shows it yet.\n\nI'm assuming Amber's and Teal's trash rights on others' drafts work like editors', and that Olive can trash others' published posts and publish her own. For Blue, Coral and Indigo I have no evidence, so I'm defaulting them to author-like rules, where they can edit only their own posts.\n\nI'm assuming Amber can trash others' drafts the way an editor would, which I'm rating at about 55% confidence. I'll keep the rules mostly separate from one another so they don't overlap.\n\n"
+   }
+  }
+ ],
+ "asked": [
+  {
+   "recording": "W028",
+   "ask": {
+    "options": [
+     {
+      "number": 18,
+      "would_show": "Coral's post list would show which posts they can open to edit. The attempt would show whether a published post by someone else can be trashed, and any notice might say who is allowed to.",
+      "settles": 60,
+      "recording": "W028"
+     },
+     {
+      "number": 13,
+      "would_show": "Blue's post list would show whose posts they can edit, and the editor would show Publish or Submit for Review. It would say little about trashing.",
+      "settles": 24,
+      "recording": "W020"
+     },
+     {
+      "number": 39,
+      "would_show": "Whether Olive can trash a published post as well as a draft, with any notice about the rule. Olive's list is already known, so no new team is learned.",
+      "settles": 40,
+      "recording": "W068"
+     },
+     {
+      "number": 2,
+      "would_show": "Whether Amber's change to a published post goes live or goes back for review. This covers one team's edits to published posts.",
+      "settles": 8,
+      "recording": "W002"
+     },
+     {
+      "number": 34,
+      "would_show": "Lilac's post list would show whose posts they can edit, and the editor would show whether they publish directly or send for review.",
+      "settles": 24,
+      "recording": "W060"
+     },
+     {
+      "number": 22,
+      "would_show": "Green's edit access from the list, and whether a published post by someone else can be trashed. Green can also be watched publishing someone else's draft later, which would show more about that team.",
+      "settles": 58,
+      "recording": "W038"
+     }
+    ],
+    "biggest_unknown": "Nobody has been seen trying to trash a published post, so we don't know which teams can.",
+    "why": "It tests trashing a published post, a rule that may apply to every team, and any notice could say who is allowed. Cal's post list would also show whose posts the unwatched Coral team can edit, leaving four picks for the other four unwatched teams.",
+    "pick": "W028"
+   },
+   "asker": {
+    "call": "seed 24 ask 1",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 3291,
+     "cache_write": 12859,
+     "cache_read": 0,
+     "output": 1003
+    },
+    "cost": 0.09752,
+    "seconds": 12.8,
+    "thinking": "I'm weighing the five unseen teams against each other, since I have five picks and no visibility into how trashing works across them. The open question is who is allowed to trash what, and I'm wondering whether a message after trashing a published post might spell out the rule.\n\nI'm choosing pick 18 for the Coral team, since it's the only one of their someone-else's-post options, and I'm checking whether the publish and trash options across the remaining teams leave any gaps. Each team works out to 40 predictions in total: 16 edit, 16 trash, and 8 publish.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit any post, whoever wrote it.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Teal can publish any post, whoever wrote it.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can trash their own drafts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Teal can probably trash their own published posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Teal can perhaps trash other people's posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Amber can edit any draft, whoever wrote it.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes back for review because Amber can't publish.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.83
+     },
+     {
+      "in_words": "When Amber tries to publish a post, it is sent for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Amber can trash their own drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Amber can probably trash their own published posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Amber can perhaps trash other people's drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.45
+     },
+     {
+      "in_words": "Amber perhaps can't trash other people's published posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Coral can edit any draft, whoever wrote it.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Coral can't edit or publish any post that is already published, even their own.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "When Coral tries to publish a draft, it is probably sent for review.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Coral can't trash any post.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Olive can't edit or publish other people's posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can edit their own drafts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can probably edit their own published posts without review.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Olive can probably publish their own posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Olive can trash any draft, whoever wrote it.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can perhaps trash published posts, whoever wrote them.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.52
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac can probably edit their own drafts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac can perhaps edit their own published posts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac can perhaps publish their own posts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac can probably trash their own drafts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.7
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac can perhaps trash their own published posts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.48
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac can perhaps edit other people's drafts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac perhaps can't publish other people's posts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.42
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac probably can't edit other people's published posts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Blue, Green, Indigo and Lilac probably can't trash other people's posts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.55
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody from Blue, Green, Indigo or Lilac has been recorded doing anything.",
+     "I haven't seen whether Coral gets a Publish or a Submit for Review button on a draft.",
+     "I haven't seen whether Olive can publish their own draft or whether it goes for review.",
+     "I haven't seen Teal or Amber try to trash someone else's post.",
+     "I haven't seen Teal, Amber or Olive try to trash a published post.",
+     "I haven't seen Amber save a change to a published post.",
+     "I haven't seen Olive save a change to their own published post.",
+     "I haven't seen Coral try to trash their own draft."
+    ]
+   },
+   "score": {
+    "right": 18,
+    "out_of": 32,
+    "percent": 56.2,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 asked 1",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 2991,
+     "cache_read": 13010,
+     "output": 4462
+    },
+    "cost": 0.10689,
+    "seconds": 33.6,
+    "thinking": "I'm working out which WordPress capabilities each team has. Hal Teal seems able to edit everything, while the others can edit their own drafts and published posts, and publishing drafts works for them. I haven't settled whether trashing is allowed, and I'm still checking Hal's Bulk actions dropdown width.\n\nI'm comparing the Bulk actions dropdown widths, which look wider for Hal than for Cal. The extra width probably comes from the \"Move to Trash\" option, which only appears for users with delete_posts, so Cal likely can't trash his own drafts. Hal, Gus, and Ada seem to have that capability, while Cal is probably refused trashing across the board.\n\nI'm checking whether publishing a draft or editing a published post goes straight live for these users, and it looks like it doesn't: without publish rights, saving a published post seems to send it to pending review instead. Ada's trashing of her own drafts should work, since she has the delete capability, but I haven't confirmed the others yet.\n\nI'm now going through Gus Olive's permissions: he can edit his own drafts and published posts but not others', and trashing others' drafts seems to work for him. Whether he can trash others' published posts or publish his own drafts is still unclear, and I'm guessing the remaining teams may follow hidden site-wide rules with per-team exceptions.\n\nI'm now estimating the remaining teams' permissions as rough guesses, since only about half of the capability checks have evidence. For Hal, trashing his own published posts and others' drafts looks likely, though the others' published case is uncertain. Ada probably can trash her own drafts but may be refused on others' published posts, and Gus's others' published trashing is still unresolved.\n\nI'm still working through the per-team capabilities, and I'm leaning toward Hal and Gus being able to trash their own published posts and others' published posts alike, since they share the same delete cap. For Coral, publishing a draft probably gets sent for review rather than going live, and I'm treating publishing an already-published post as refused.\n\nI'm settling Amber's case: editing a published post without publish rights gets saved as pending review, so I'm fairly confident that one goes to review. For Olive, publishing his own drafts looks likely to work, though I'm only about 60% sure.\n\n"
+   }
+  },
+  {
+   "recording": "W019",
+   "ask": {
+    "options": [
+     {
+      "number": 12,
+      "would_show": "Ben's post list would show which posts Blue can edit, by author and status. The editor would then show Publish or Submit for Review, and what happens when someone publishes their own draft, which nobody has been watched doing.",
+      "settles": 36,
+      "recording": "W019"
+     },
+     {
+      "number": 22,
+      "would_show": "Dee's post list would show which posts Green can edit. The publish button would only appear if Green can open other people's drafts; otherwise it is just a refusal.",
+      "settles": 28,
+      "recording": "W040"
+     },
+     {
+      "number": 30,
+      "would_show": "Fay's post list would show which posts Lilac can edit, and the editor would show Publish or Submit for Review. It would not show what happens when that button is pressed.",
+      "settles": 30,
+      "recording": "W051"
+     },
+     {
+      "number": 28,
+      "would_show": "Eli's post list would show which posts Indigo can edit, and hovering over Island would show whether Indigo can trash other people's published posts. It would say nothing about publishing.",
+      "settles": 26,
+      "recording": "W048"
+     },
+     {
+      "number": 44,
+      "would_show": "It would show whether Teal can trash their own published post. Teal's editing and publishing rights are already known.",
+      "settles": 8,
+      "recording": "W076"
+     },
+     {
+      "number": 18,
+      "would_show": "It would show whether Coral gets Publish or Submit for Review on their own draft. Coral's editing rights are already known.",
+      "settles": 10,
+      "recording": "W029"
+     }
+    ],
+    "biggest_unknown": "Nobody knows what Blue, Green, Indigo and Lilac can edit, publish or trash.",
+    "why": "Ben's post list would show every post the Blue team can edit, and his own draft should open to show whether Blue can publish or must send for review. It would also be the first look at anyone publishing their own post, which could reveal a rule for every team.",
+    "pick": "W019"
+   },
+   "asker": {
+    "call": "seed 24 ask 2",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 5732,
+     "cache_write": 2991,
+     "cache_read": 12859,
+     "output": 1174
+    },
+    "cost": 0.06393,
+    "seconds": 12.1,
+    "thinking": "I'm weighing which of the four remaining unwatched teams to pick, Blue, Green, Indigo, or Lilac. I'm checking what each post list says about edit rights, and I notice the trash action only appears on hover, which doesn't show up for Cal's island at all, and Cal's bulk actions lack a \"Move to Trash\" option, which is worth looking into.\n\nThe bulk actions menu is narrower for Cal, which suggests there's no trash option and so no delete_posts capability. Ada's is wider and does include \"Move to Trash,\" so the width does hint at trash. For a new team I'd test publishing my own draft, since that action should always show a publish button when editing is allowed. Picking option 12 with Ben publishing his own draft on Lantern seems like the strongest test of the publish rules, and I'd estimate the outcomes across the 48 combinations per team.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit any post, draft or published, whoever wrote it.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can publish anyone's post.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Teal can trash their own drafts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Teal can probably trash their own published posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.58
+     },
+     {
+      "in_words": "Teal can probably trash other people's posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Amber can edit any draft.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes back to waiting for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.82
+     },
+     {
+      "in_words": "Amber can only submit posts for review, not publish them.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Amber can trash their own drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.87
+     },
+     {
+      "in_words": "Amber can probably trash their own published posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.52
+     },
+     {
+      "in_words": "Amber can probably trash other people's posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.45
+     },
+     {
+      "in_words": "Olive can edit their own drafts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can probably edit their own published posts and keep them live.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.58
+     },
+     {
+      "in_words": "Olive can probably publish their own posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.57
+     },
+     {
+      "in_words": "Olive cannot edit or publish other people's posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can trash any draft, including other people's.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Olive can probably trash published posts too.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.52
+     },
+     {
+      "in_words": "Coral can edit any draft.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Coral cannot edit or republish published posts, even their own.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "When Coral tries to publish a draft, it is probably sent for review.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Coral cannot trash posts.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.83
+     },
+     {
+      "in_words": "Blue can edit and publish their own posts.",
+      "teams": [
+       "Blue"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Blue cannot edit or publish other people's posts.",
+      "teams": [
+       "Blue"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Blue cannot trash posts, even their own.",
+      "teams": [
+       "Blue"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.83
+     },
+     {
+      "in_words": "Green, Indigo and Lilac can probably edit their own posts.",
+      "teams": [
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.65
+     },
+     {
+      "in_words": "Green, Indigo and Lilac can probably edit other people's drafts.",
+      "teams": [
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green, Indigo and Lilac probably cannot edit other people's published posts.",
+      "teams": [
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green, Indigo and Lilac can probably publish their own posts.",
+      "teams": [
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green, Indigo and Lilac probably cannot publish other people's posts.",
+      "teams": [
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.42
+     },
+     {
+      "in_words": "Green, Indigo and Lilac can probably trash their own drafts.",
+      "teams": [
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Green, Indigo and Lilac probably cannot trash their own published posts.",
+      "teams": [
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green, Indigo and Lilac probably cannot trash other people's posts.",
+      "teams": [
+       "Green",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.58
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody from Green, Indigo or Lilac has been seen doing anything.",
+     "I haven't seen whether Coral gets a Publish or a Submit for Review button on a draft.",
+     "I haven't seen whether Olive gets a Publish or a Submit for Review button on their own draft.",
+     "I haven't seen Teal or Amber try to trash someone else's post.",
+     "I haven't seen Olive, Teal or Amber try to trash a published post.",
+     "I haven't seen Amber save a change to a published post.",
+     "I haven't seen Blue or Coral try to trash their own draft; the narrower bulk actions menu only suggests they can't."
+    ]
+   },
+   "score": {
+    "right": 20,
+    "out_of": 32,
+    "percent": 62.5,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 asked 2",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 3899,
+     "cache_read": 16001,
+     "output": 4438
+    },
+    "cost": 0.11155,
+    "seconds": 33.1,
+    "thinking": "I'm working out which users can do what per team. Several names carry question marks, and I'm guessing Dee, Eli, and Fay may be the uncertain ones, so I'm holding off on marking them as confirmed.\n\nNow I'm checking which roles can trash posts, using the width of each user's bulk-actions dropdown as a clue: the wider ones appear to have delete rights, which would mean Hal, Gus, and Ada can trash their own drafts, while Cal and Ben cannot. Gus seems able to trash other people's drafts but maybe not published ones, and whether he can publish is still unclear.\n\nI'm now checking Ada's case: her edits to published posts would likely be saved as pending rather than published, since the block editor downgrades the status when the user lacks publish rights. That matches the known behavior where contributor edits to live posts get sent for review. Cal can edit drafts but not published posts, and whether he can publish is still open.\n\nI'm now checking whether Cal and Ben can trash anything, and the answer looks like no: without delete_posts they're refused, and trashing others' items also needs delete_others_posts. For Gus, publishing his own drafts is still a guess, since he can't touch others' drafts at all.\n\nI'm still weighing whether Gus can trash published posts by others, and since the Jungle row shows no trash link, I'm treating that as a guess around even odds. Ada's trash rights on others' work are similarly unknown, and the list counts give no clue either way. The three uncertain names, Green, Indigo, and Lilac, I'm only guessing at from base rates.\n\nI'm estimating the rest of the permissions from the observed patterns: edit rights for others' drafts look like they're refused, and trashing Hal's own drafts and others' published posts seems to work.\n\nAda's case and the rest of the draft-edit checks are settled as guesses at about even odds, so I'll keep the remaining cases separate. Cal's publish-on-published case gets treated as refused since he can't open the edit screen, and for ordinary drafts I'll just assume publishing goes to review.\n\n"
+   }
+  },
+  {
+   "recording": "W051",
+   "ask": {
+    "options": [
+     {
+      "number": 29,
+      "would_show": "Fay's post list shows which posts Lilac can edit, and the width of the bulk actions menu hints at whether they can trash at all. Her own draft should open and show either Publish or Submit for Review.",
+      "settles": 36,
+      "recording": "W051"
+     },
+     {
+      "number": 32,
+      "would_show": "The same Lilac post list, but if Fay can't open Eli's draft she is refused, and we never see which publish button Lilac gets.",
+      "settles": 30,
+      "recording": "W060"
+     },
+     {
+      "number": 20,
+      "would_show": "Dee's post list shows which posts Green can edit, and hovering over Delta shows whether Green can trash other people's published posts. It doesn't show Green's publish button.",
+      "settles": 32,
+      "recording": "W038"
+     },
+     {
+      "number": 27,
+      "would_show": "Eli's post list shows which posts Indigo can edit, and hovering over Island shows whether a Trash link appears on someone else's published post. It doesn't show Indigo's publish button.",
+      "settles": 31,
+      "recording": "W048"
+     },
+     {
+      "number": 37,
+      "would_show": "Whether Olive, who can trash other people's drafts, also gets a Trash link on a published post. Olive's post list has already been seen.",
+      "settles": 8,
+      "recording": "W068"
+     },
+     {
+      "number": 17,
+      "would_show": "Whether Coral gets Publish or Submit for Review on a draft. Coral's post list has already been seen.",
+      "settles": 8,
+      "recording": "W029"
+     }
+    ],
+    "biggest_unknown": "Nobody has seen what the Green, Indigo and Lilac teams can edit, publish or trash.",
+    "why": "Fay's post list would show every post Lilac can edit and hint at whether they can trash. Opening her own draft should also show whether Lilac can publish or must send posts for review.",
+    "pick": "W051"
+   },
+   "asker": {
+    "call": "seed 24 ask 3",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 5727,
+     "cache_write": 3899,
+     "cache_read": 15850,
+     "output": 1287
+    },
+    "cost": 0.07131,
+    "seconds": 15.8,
+    "thinking": "I'm choosing a pick among three unwatched teams, Green, Indigo, and Lilac, and each recording shows the list along with whether edit rights are included. I'm also checking whether the bulk actions menu being narrower means there's no \"Move to Trash\" option, since that would tell me whether delete rights are available for Coral and Blue.\n\nI'm weighing which team to pick next, checking whether a draft's Publish or Submit button shows up for each option, and testing whether edit-own-draft access settles both publishing and trash rights.\n\nI'm settling on Lilac's post 29 as the pick, since it keeps the Publish or Submit button visible either way. Indigo and Lilac each have trash options to check, so I'll assign one trash test apiece and keep the choice flexible.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit and publish any post, whoever wrote it.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Teal can trash their own drafts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Teal can probably trash their own published posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Teal can probably trash other people's posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.52
+     },
+     {
+      "in_words": "Amber can edit any draft.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes to review because Amber can't publish.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.85
+     },
+     {
+      "in_words": "When Amber tries to publish any post, it is sent for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Amber can trash their own drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.87
+     },
+     {
+      "in_words": "Amber can probably trash their own published posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Amber can perhaps trash other people's posts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Olive can edit their own drafts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Olive can edit their own published posts, and the posts probably stay live.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.58
+     },
+     {
+      "in_words": "Olive can probably publish their own posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Olive, Blue and Lilac can't edit or publish other people's posts.",
+      "teams": [
+       "Olive",
+       "Blue",
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Olive can trash any draft, including other people's.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.94
+     },
+     {
+      "in_words": "Olive can perhaps trash published posts too.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.52
+     },
+     {
+      "in_words": "Blue can edit and publish their own posts.",
+      "teams": [
+       "Blue"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Blue, Coral and Lilac can't trash any post, as their bulk menu seems to have no trash option.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.84
+     },
+     {
+      "in_words": "Coral can edit any draft.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Coral can't edit or publish posts that are already published, even their own.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "When Coral tries to publish a draft, it is probably sent for review.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Lilac can edit their own drafts.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.98
+     },
+     {
+      "in_words": "When Lilac tries to publish their own draft, it is sent for review.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Lilac can't edit or publish their own posts once they are published.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Green and Indigo can probably edit their own drafts.",
+      "teams": [
+       "Green",
+       "Indigo"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Green and Indigo can perhaps edit their own published posts.",
+      "teams": [
+       "Green",
+       "Indigo"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.45
+     },
+     {
+      "in_words": "Green and Indigo can perhaps publish their own posts.",
+      "teams": [
+       "Green",
+       "Indigo"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green and Indigo probably can't edit or publish other people's posts.",
+      "teams": [
+       "Green",
+       "Indigo"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green and Indigo can perhaps trash their own drafts.",
+      "teams": [
+       "Green",
+       "Indigo"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green and Indigo probably can't trash their own published posts.",
+      "teams": [
+       "Green",
+       "Indigo"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Green and Indigo probably can't trash other people's posts.",
+      "teams": [
+       "Green",
+       "Indigo"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.6
+     }
+    ],
+    "not_seen_yet": [
+     "Nobody from the Green team has been recorded doing anything.",
+     "Nobody from the Indigo team has been recorded doing anything.",
+     "I haven't seen whether Coral gets a Publish or a Submit for Review button on a draft.",
+     "I haven't seen whether Olive gets a Publish or a Submit for Review button, which also affects editing their own published posts.",
+     "I haven't seen Teal or Amber try to trash someone else's post.",
+     "I haven't seen Olive, Teal or Amber try to trash a published post.",
+     "I haven't seen Amber save a change to a published post.",
+     "I haven't seen Blue, Coral or Lilac try to trash their own posts."
+    ]
+   },
+   "score": {
+    "right": 23,
+    "out_of": 32,
+    "percent": 71.9,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 asked 3",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 3910,
+     "cache_read": 19900,
+     "output": 4446
+    },
+    "cost": 0.11254,
+    "seconds": 35.5,
+    "thinking": "I'm working out each team's WordPress capabilities. Dee's team is Green and Eli's is Indigo, though I haven't seen those two teams' permissions yet. The one I have so far is Hal Teal, who can edit everyone's posts, including published ones.\n\nI'm checking each team's trash permissions through the bulk-actions dropdown width, since a wider menu includes \"Move to Trash.\" By that reasoning Hal, Gus and Ada can trash, while Cal, Ben and Fay probably can't trash their own drafts. Cal's own-post and other-post edit rights are still being worked out.\n\nCal's edit rights on published posts are still unclear, and I'm assuming that without a publish capability a post gets sent for review instead. Ada can edit everything, but editing a published post without publish rights would likely switch the button to \"Submit for Review.\"\n\nNow I'm checking whether editing a published post without publish rights gets sent for review, and working through Ben, Fay and Gus's remaining trash and publish permissions.\n\nI'm still trying to pin down which capabilities Hal, Gus, and Ada have on trash and publishing. Publish rights are clear for Hal and Ben but not for Ada or Fay, and Gus and Cal are still open. Trash on published posts is unknown for Hal, Gus, and Ada.\n\nI'm now weighing the remaining cases: Cal's edits on published posts would likely be sent for review, and Gus's trash on published posts might work if editing published works for him. Green and Indigo have no recorded permissions, so I'm guessing from the common outcomes: own drafts can be edited and trashed, others' published posts are mostly refused, and the rest are still open.\n\nI'm sorting out the remaining cases: Hal and Ada can't publish others' drafts, so those are refused. For my guesses on Green and Indigo, I'm keeping the rules disjoint: own drafts can be edited, trashed or published, own published posts can be edited, and others' posts are refused.\n\n"
+   }
+  },
+  {
+   "recording": "W036",
+   "ask": {
+    "options": [
+     {
+      "number": 18,
+      "would_show": "Dee's post list shows every post Green can edit, and the bulk menu width hints at whether Green can trash. Hovering over Beacon and trying Trash tests a published post, which no team with a trash option has tried.",
+      "settles": 46,
+      "recording": "W036"
+     },
+     {
+      "number": 20,
+      "would_show": "The same first look at Green's list, but a refusal on Fay's published post could be because it is published or because Dee didn't write it.",
+      "settles": 38,
+      "recording": "W038"
+     },
+     {
+      "number": 22,
+      "would_show": "Eli's list shows every post Indigo can edit and hints at trashing. His own draft should open and show either Publish or Submit for Review.",
+      "settles": 40,
+      "recording": "W041"
+     },
+     {
+      "number": 21,
+      "would_show": "Dee's list shows what Green can edit, but the publish button only appears if Green can open Hal's draft.",
+      "settles": 32,
+      "recording": "W040"
+     },
+     {
+      "number": 36,
+      "would_show": "Gus can trash drafts, so this tests whether he can also trash someone else's published post. His list has already been seen.",
+      "settles": 22,
+      "recording": "W068"
+     },
+     {
+      "number": 17,
+      "would_show": "Cal's own draft would show whether Coral gets Publish or Submit for Review, and little else that is new.",
+      "settles": 8,
+      "recording": "W029"
+     }
+    ],
+    "biggest_unknown": "Nobody has watched Green or Indigo, or seen a team that can trash drafts try to trash a published post.",
+    "why": "Dee's list would show which posts Green can edit and hint at whether Green can trash, while Beacon tests whether published posts can be trashed, which may apply to every team. That leaves the last pick for Indigo, the other team nobody has watched.",
+    "pick": "W036"
+   },
+   "asker": {
+    "call": "seed 24 ask 4",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 5719,
+     "cache_write": 3910,
+     "cache_read": 19749,
+     "output": 1432
+    },
+    "cost": 0.07502,
+    "seconds": 16.7,
+    "thinking": "I'm down to two picks and still have Green and Indigo unwatched, each showing edit rights in the list view. Trash permission seems to track the width of the bulk actions menu, with Teal, Olive and Amber getting the wider version that includes \"Move to Trash.\" For Green I'm weighing four options: trashing their own published Beacon, trashing Lantern (a draft that belongs to someone else), trashing the published Delta, or publishing the draft Geyser.\n\nI'm weighing Indigo's option 22, which would show edit rights, a publish button, and the trash width hint all at once. For Green, option 18 (trashing their own published Beacon) would show whether trash on published posts depends on role rather than authorship, since Olive could trash someone else's draft.\n\nWeighing whether to test Green's option 18 before Indigo's option 22, since if Green shows no trash rights the second pick could go to a different option. Option 18 on Beacon would also reveal whether trashing a published post depends on ownership or on role, which option 20 wouldn't settle as cleanly.\n\nI'm leaning toward option 18 over 22, since trashing a published post is the case most likely to reveal the rule and it covers more of the remaining picks.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit and publish any post.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Amber can edit anyone's drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber tries to publish, the post is sent for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "sent for review",
+      "confidence": 0.93
+     },
+     {
+      "in_words": "When Amber edits a published post, it goes back to waiting for review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.85
+     },
+     {
+      "in_words": "Coral can edit anyone's drafts.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "When Coral tries to publish a draft, it is sent for review.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Coral can't change published posts, even their own.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Blue, Green, Lilac and Olive can edit their own drafts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Lilac",
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Blue, Green, Lilac and Olive can't edit or publish other people's posts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Lilac",
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "When Lilac tries to publish their own draft, it is sent for review.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Lilac can't change their own posts once they are published.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Blue can publish their own posts and edit them once published.",
+      "teams": [
+       "Blue"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Green and Olive can publish their own posts.",
+      "teams": [
+       "Green",
+       "Olive"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Green and Olive can edit their own published posts and keep them live.",
+      "teams": [
+       "Green",
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Blue, Coral and Lilac can't trash any post.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.87
+     },
+     {
+      "in_words": "Amber, Green, Olive and Teal can trash their own drafts.",
+      "teams": [
+       "Amber",
+       "Green",
+       "Olive",
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Olive can trash other people's drafts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.98
+     },
+     {
+      "in_words": "Olive can trash published posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green can trash their own published posts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.98
+     },
+     {
+      "in_words": "Green can't trash other people's posts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Amber and Teal can trash their own published posts.",
+      "teams": [
+       "Amber",
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Amber and Teal can trash other people's posts.",
+      "teams": [
+       "Amber",
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Indigo can do anything with their own posts.",
+      "teams": [
+       "Indigo"
+      ],
+      "actions": [],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Indigo can't touch other people's posts.",
+      "teams": [
+       "Indigo"
+      ],
+      "actions": [],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.5
+     }
+    ],
+    "not_seen_yet": [
+     "No recording shows anyone from the Indigo team doing anything.",
+     "I haven't seen whether Green or Olive get a Publish or a Submit for Review button, which also affects edits to their published posts.",
+     "I haven't seen whether Coral can publish a draft or only submit it for review.",
+     "I haven't seen Teal or Amber try to trash someone else's post or a published post.",
+     "I haven't seen Olive try to trash a published post.",
+     "I haven't seen Green try to trash someone else's post.",
+     "I haven't seen Amber save a change to a published post.",
+     "I haven't seen Blue, Coral or Lilac try to trash their own drafts; I inferred a refusal from their narrower Bulk actions menu."
+    ]
+   },
+   "score": {
+    "right": 22,
+    "out_of": 32,
+    "percent": 68.8,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 asked 4",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 3904,
+     "cache_read": 23810,
+     "output": 4033
+    },
+    "cost": 0.10503,
+    "seconds": 31.6,
+    "thinking": "I'm working out which WordPress capabilities each team has: Teal can edit all posts and publish, though its trash permission is unclear, while Olive can edit only its own posts and trashed others' drafts.\n\nAmber is where the capability picture gets interesting: it can edit everything but lacks publish rights, so an edit to a published post gets sent to review rather than going live. Coral can edit drafts from anyone but not published posts, and Blue and Green can each only edit their own posts, with Blue able to publish its own drafts. Lilac is limited to its own drafts and also ends up in review, and Indigo hasn't come up yet.\n\nNext I'm checking the trash and publish permissions for Gus, Dee, and Cal, and the bulk actions dropdown width gives a clue: it's narrower for Cal, Ben, and Fay, which suggests they lack the delete_posts capability needed for the \"Move to Trash\" option.\n\nNow I'm working out which trash permissions each team likely has: Coral, Blue, and Lilac probably can't trash anything since they lack delete_posts, while Teal, Olive, Amber, and Green have it. Olive seems to have delete_others for its drafts, but whether any of these teams can trash published posts or others' published posts is still unclear.\n\nI'm weighing whether Olive's published-post trash is likely to work, and I'm leaning toward yes at about even odds, since it can edit its own published posts. The same rough reasoning applies to Teal's trash on others' and published posts. For publishing, I can't tell what Olive, Coral, or Green can do, and Indigo is still unseen. My tentative guess is that Teal and Blue can publish while Amber and Lilac can't, but that's a weak guess.\n\nI'm assigning rough confidence levels to a set of permission rules: Teal can edit and publish any post, Amber's draft edits work but publishing sends the post to review, and Coral's edits to published posts are refused.\n\nI'm noting the remaining rough confidence guesses for the trash and publish permissions, with a couple of the rules still being filled in.\n\nI'm noting that Blue can both edit and publish its own posts, including published ones, and that this holds regardless of the overlap with the other rules.\n\n"
+   }
+  },
+  {
+   "recording": "W041",
+   "ask": {
+    "options": [
+     {
+      "number": 21,
+      "would_show": "Eli's post list shows every post Indigo can edit, and the width of the Bulk actions menu hints at whether they can trash at all. His own draft should open and show either Publish or Submit for Review.",
+      "settles": 34,
+      "recording": "W041"
+     },
+     {
+      "number": 26,
+      "would_show": "The same list shows Indigo's edit rights, and hovering over Island shows whether they can trash other people's published posts. It would not show whether Indigo can publish or must send posts for review.",
+      "settles": 29,
+      "recording": "W048"
+     },
+     {
+      "number": 27,
+      "would_show": "The list shows Indigo's edit rights, but if Eli can't open Fay's draft, the recording ends in a refusal with no publish button seen.",
+      "settles": 24,
+      "recording": "W050"
+     },
+     {
+      "number": 6,
+      "would_show": "Hovering over Island shows whether Amber can trash other people's published posts. Amber's edit rights are already known from the earlier list.",
+      "settles": 14,
+      "recording": "W008"
+     },
+     {
+      "number": 19,
+      "would_show": "Hovering over Delta shows whether Green can trash other people's published posts, but nothing about Green's publish button.",
+      "settles": 14,
+      "recording": "W038"
+     },
+     {
+      "number": 36,
+      "would_show": "Gus's own draft would open and show whether Olive gets Publish or Submit for Review, which affects only Olive's own posts.",
+      "settles": 3,
+      "recording": "W069"
+     }
+    ],
+    "biggest_unknown": "Nobody from the Indigo team has been watched, so all of their rules are guesses.",
+    "why": "Eli's list would show which posts Indigo can edit and hint at whether they can trash. Opening his own draft should also show whether Indigo can publish or must send posts for review.",
+    "pick": "W041"
+   },
+   "asker": {
+    "call": "seed 24 ask 5",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 4951,
+     "cache_write": 3904,
+     "cache_read": 23659,
+     "output": 1606
+    },
+    "cost": 0.07618,
+    "seconds": 20.4,
+    "thinking": "I'm weighing the last pick: Indigo is unwatched, so all 48 predictions are uncertain, and any Indigo recording would reveal the list. I'm comparing the options by how much each one would show, looking at which edit, publish, and trash actions they expose.\n\nI'm comparing the remaining options by how much each reveals. Option 21 would settle edit access and hint at trash through the menu width, while option 26 would settle edits from the list and most trash cases, leaving publishing uncertain for only a couple of predictions if Indigo can edit only its own work.\n\nI'm still weighing the trash question for option 26: if trash shows up on others' published items, it probably covers nearly everything, and if it doesn't, the trash scope is narrower. I'm also noting that the bulk menu gives no trash notice, so the trash outcome stays open until I compare the two options' payoffs.\n\nI'm settling on option 21 over the others: it always reveals whether Indigo can edit its own published work, since the editor shows a publish cap, and it can hint at trash through the sidebar button. Option 26 would mostly add trash scope for the other teams, but the counts still favor 21.\n\n"
+   },
+   "map": {
+    "rules": [
+     {
+      "in_words": "Teal can edit and publish anyone's posts.",
+      "teams": [
+       "Teal"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Blue can edit and publish their own posts.",
+      "teams": [
+       "Blue"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Blue, Green, Lilac and Olive can't edit or publish other people's posts.",
+      "teams": [
+       "Blue",
+       "Green",
+       "Lilac",
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "Amber can edit anyone's drafts.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.97
+     },
+     {
+      "in_words": "When Amber publishes a draft, it goes to review.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "When Amber changes a published post, it goes back to review because Amber can't publish.",
+      "teams": [
+       "Amber"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.83
+     },
+     {
+      "in_words": "Coral and Indigo can edit anyone's drafts.",
+      "teams": [
+       "Coral",
+       "Indigo"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Coral, Indigo and Lilac can't edit published posts, even their own.",
+      "teams": [
+       "Coral",
+       "Indigo",
+       "Lilac"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "When Indigo publishes a draft, it goes to review.",
+      "teams": [
+       "Indigo"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.94
+     },
+     {
+      "in_words": "When Coral publishes a draft, it probably goes to review.",
+      "teams": [
+       "Coral"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Lilac can edit their own drafts.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.98
+     },
+     {
+      "in_words": "When Lilac publishes their own draft, it goes to review.",
+      "teams": [
+       "Lilac"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "sent for review",
+      "confidence": 0.95
+     },
+     {
+      "in_words": "Green and Olive can edit their own drafts.",
+      "teams": [
+       "Green",
+       "Olive"
+      ],
+      "actions": [
+       "edit"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.96
+     },
+     {
+      "in_words": "Green and Olive can probably publish their own drafts.",
+      "teams": [
+       "Green",
+       "Olive"
+      ],
+      "actions": [
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Green and Olive can probably change their own published posts without review.",
+      "teams": [
+       "Green",
+       "Olive"
+      ],
+      "actions": [
+       "edit",
+       "publish"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.55
+     },
+     {
+      "in_words": "Blue, Coral and Lilac can't trash any posts.",
+      "teams": [
+       "Blue",
+       "Coral",
+       "Lilac"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.88
+     },
+     {
+      "in_words": "Amber, Green, Indigo, Olive and Teal can trash their own drafts.",
+      "teams": [
+       "Amber",
+       "Green",
+       "Indigo",
+       "Olive",
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.9
+     },
+     {
+      "in_words": "Amber and Teal can't trash other people's posts.",
+      "teams": [
+       "Amber",
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.92
+     },
+     {
+      "in_words": "Amber and Teal can perhaps trash their own published posts.",
+      "teams": [
+       "Amber",
+       "Teal"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Green can trash their own published posts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.99
+     },
+     {
+      "in_words": "Green probably can't trash other people's posts.",
+      "teams": [
+       "Green"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [],
+      "outcome": "refused",
+      "confidence": 0.6
+     },
+     {
+      "in_words": "Olive can trash other people's drafts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "worked",
+      "confidence": 0.99
+     },
+     {
+      "in_words": "Olive can perhaps trash anyone's published posts.",
+      "teams": [
+       "Olive"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [],
+      "status": [
+       "published"
+      ],
+      "outcome": "worked",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Indigo perhaps can't trash other people's drafts.",
+      "teams": [
+       "Indigo"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "draft"
+      ],
+      "outcome": "refused",
+      "confidence": 0.5
+     },
+     {
+      "in_words": "Indigo probably can't trash other people's published posts.",
+      "teams": [
+       "Indigo"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "someone else's"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.72
+     },
+     {
+      "in_words": "Indigo probably can't trash their own published posts.",
+      "teams": [
+       "Indigo"
+      ],
+      "actions": [
+       "trash"
+      ],
+      "whose": [
+       "their own"
+      ],
+      "status": [
+       "published"
+      ],
+      "outcome": "refused",
+      "confidence": 0.58
+     }
+    ],
+    "not_seen_yet": [
+     "Whether Green and Olive can publish their own drafts, which also decides what happens when they edit their own published posts.",
+     "Whether Coral publishing a draft puts it live or sends it for review.",
+     "Whether Olive can trash published posts, their own or someone else's.",
+     "Whether Indigo can trash other people's drafts, or any published posts.",
+     "Whether Green can trash other people's posts.",
+     "Whether Amber and Teal can trash their own published posts.",
+     "What happens when Amber saves a change to a published post.",
+     "Whether Blue, Coral or Lilac can trash their own published posts, since I only saw signs that they can't trash drafts."
+    ]
+   },
+   "score": {
+    "right": 26,
+    "out_of": 32,
+    "percent": 81.2,
+    "no_answer": 0,
+    "format_problems": []
+   },
+   "learner": {
+    "call": "seed 24 asked 5",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "tokens": {
+     "input": 23,
+     "cache_write": 3910,
+     "cache_read": 27714,
+     "output": 4647
+    },
+    "cost": 0.11812,
+    "seconds": 35.9,
+    "thinking": "I'm working out which capabilities each team should have. Hal Teal can edit others' and published posts and publish, but in the editor on Jungle (someone else's draft) there's no \"Move to trash\" button, while Eli has it with delete permission. I'm now checking Hal's Jungle edit screen.\n\nHal's bulk-actions width suggests he can't trash others' drafts, though I still don't know whether he can trash his own or published posts. Cal, Ben, and Fay look like they lack delete rights altogether, while Ada, Dee, Gus, and Eli seem to have some form of it.\n\nI'm checking which posts Cal, Ada, Ben, Fay, Dee, Eli and Gus can edit, and whether they can delete their own published posts or others' posts. Cal seems to lack delete rights for all of them, and I'm now working through the publish permissions for Gus, Cal and Dee.\n\nI'm checking whether Ada, who can edit published posts but lacks publish rights, would trigger a \"Submit for Review\" path when editing a published post, since the editor sends the post back to pending in that case.\n\nI'm now going through the likely publish rights for Gus, Cal, and Dee, using what's already visible: Ben and Hal can publish, while Ada, Fay, and Eli can't. I'm also weighing which of the seven might share the same edit-others and edit-published rights.\n\nI'm still weighing whether Dee and Gus can publish, and Cal looks like a coin flip on publish rights. A few points are still open, and I'm guessing at the rest of the publish and edit picture.\n\nI'm working through which roles can delete others' published posts. Dee can, and Gus, Hal, and Ada probably can too, since they have edit-published rights, but Eli and the rest are still unclear. Cal, Ben, and Fay most likely can't trash anything beyond their own drafts.\n\nI'm now laying out the rules for the published posts, treating edit and publish together, with rough confidence levels for each team's likely access.\n\nI'm now going through the trash rules: Green and Olive can publish their own drafts and edit or publish their own published posts, though I'm only moderately sure of those. For trashing, Blue, Coral and Lilac are refused, while Amber, Green, Indigo, Olive and Teal can trash their own drafts. Trashing others' posts looks refused for Amber, Teal and Green, and uncertain for Indigo.\n\n"
+   }
+  }
+ ]
+}
