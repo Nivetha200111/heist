@@ -23,9 +23,10 @@ from rule_map import ACTIONS, PAGES, applies, facts
 from run import EXTRA, JUDGE_AT, report
 
 sys.path.insert(0, str(ROOT / "video"))
+os.environ.setdefault("HEIST_CUT", "study")  # the video on the page
 from make_walkthrough import SHOTS as WALK_SHOTS, data as walkthrough, poster_time  # noqa: E402  the same numbers as in the video
 
-VIDEO = ROOT / "video/heist-walkthrough.mp4"
+VIDEO = ROOT / f"video/heist-{os.environ['HEIST_CUT']}.mp4"
 
 def round_1():
     """Round 1's result, worked out by its own settings."""

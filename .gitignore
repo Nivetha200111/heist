@@ -26,3 +26,5 @@ dist/
 dist-preview/
 # Rendered by video/make.py
 video/*.mp4
+# three.js, fetched by video/make_walkthrough.py
+video/vendor/

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Heist, the eval study in 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--ink:#1d1136;--paper:#fffdf7;--muted:#5d5378;--pink:#ff2e7e;--mango:#ffc21a;--grey:#dfe2ea;--blue:#3d6bff;--bad:#e0122f;--ok:#0f9d58}
+*{box-sizing:border-box}body{margin:0;width:960px;height:540px;overflow:hidden;background:#ffd23f;color:var(--ink);font:600 18px/1.35 Archivo,sans-serif;position:relative}
+#fx,#gl,#labs{position:absolute;left:0;top:0;width:960px;height:540px}#labs{overflow:hidden}
+.bar{position:absolute;inset:0 0 auto;height:44px;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:16px}.bar b{font-weight:900;font-size:17px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 14px}.bar .title{font-weight:800;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:1px 14px}.bar .note{margin-left:auto;font-weight:800;font-size:15px}
+.sub{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:700;background:var(--ink);color:#fff;padding:0 24px}
+.hud{position:absolute;inset:44px 0 58px;visibility:hidden}.hud>*{position:absolute}
+.pane{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);padding:12px 16px}.pane h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--muted)}
+.code{background:var(--ink);color:#fff;box-shadow:5px 5px 0 rgba(255,255,255,.8)}.code h3{color:#c9bfe6}.code .hot{color:#ffd23f}
+pre{margin:0;font:500 14px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}.dim{color:var(--muted)}
+.big{font-size:60px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border:3px solid var(--ink);border-radius:18px;padding:4px 16px;box-shadow:4px 4px 0 var(--ink);min-width:150px;text-align:center}.pill.h{background:var(--pink);color:#fff}.pill.r{background:var(--grey)}.pill.m{background:var(--mango)}.pill.b{background:var(--blue);color:#fff}
+.tag{font-size:19px;font-weight:800;margin-left:12px}.row{white-space:nowrap}
+.stamp{border:5px solid;border-radius:10px;padding:0 16px;font-size:38px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;transform-origin:center;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.bubble{background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:16px;padding:6px 14px;font-size:17px;font-weight:800;white-space:nowrap;transform-origin:center}
+.chip{display:inline-block;background:#fff;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:800;white-space:nowrap}
+.head{font-size:22px;font-weight:900;white-space:nowrap}.key{font-size:14.5px;font-weight:800;white-space:nowrap}.key i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);margin:0 5px 0 12px;vertical-align:-1px}
+.shout{color:#fff;-webkit-text-stroke:3px #1d1136;paint-order:stroke fill;text-shadow:4px 4px 0 #1d1136;font-weight:900;line-height:1.05}
+.lab{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:800;white-space:nowrap;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:1px 11px;box-shadow:2px 2px 0 var(--ink)}
+.lab.plain{background:none;border:0;box-shadow:none;padding:0;font-size:13px}.lab.say{font-size:18px;padding:5px 14px;border-width:3px;border-radius:16px;box-shadow:3px 3px 0 var(--ink)}
+.lab.q{background:none;border:0;box-shadow:none;font-size:70px;font-weight:900;color:#fff;-webkit-text-stroke:4px #1d1136;paint-order:stroke fill}
+</style></head><body>
+<svg id="fx" width="960" height="540"></svg><canvas id="gl"></canvas><div id="labs"></div>
+<div class="bar"><b>Heist</b><span class="title" id="title"></span><span class="note" id="note"></span></div>
+
+<div class="hud" id="h0"><div class="shout" id="q0" style="left:40px;top:8px;width:880px;text-align:center;font-size:40px">Can an AI agent work out<br>what it needs to learn next?</div>
+ <div class="chip" id="k0" style="left:50%;top:386px;font-size:17px">An eval study: 3 studies, 20 scored runs, 1 case study</div></div>
+
+<div class="hud" id="h1"><div class="pane code" id="p1" style="left:536px;top:16px;width:400px;height:306px"><h3>What the agent writes: one rule, as JSON</h3><pre id="json1"></pre></div>
+ <div class="chip" id="k1a" style="left:536px;top:340px">Who can approve what?</div><div class="chip" id="k1b" style="left:752px;top:340px">Who can edit what?</div></div>
+
+<div class="hud" id="h2"><div class="chip" id="k2" style="left:50%;top:232px;font-size:17px;background:#ffd23f">Same model: Claude Opus 5.6</div></div>
+
+<div class="hud" id="h3"><div class="bubble" id="b3" style="left:406px;top:132px;width:148px;white-space:normal;text-align:center;line-height:1.25;font-size:15px;padding:6px 8px">Pass mark set before each study</div>
+ <div class="pane code" id="p3" style="left:170px;top:346px;width:620px;height:86px;padding:9px 16px"><h3 style="margin-bottom:2px">score.py marks every answer. No AI judge.</h3><pre id="code3" style="font-size:13px"></pre></div></div>
+
+<div class="hud" id="h4"><div class="head" style="left:24px;top:4px">Study 1: Wikipedia's software, 5 runs</div><div class="key" style="left:24px;top:36px"><i style="background:var(--pink);margin-left:0"></i>choosing agent<i style="background:#aab1c2"></i>random agent</div>
+ <div id="n4" style="left:612px;top:20px;width:340px"><div class="row" id="na4"><span class="big pill h" id="a4"></span><span class="tag">choosing</span></div><div class="row" id="nb4" style="margin-top:12px"><span class="big pill r" id="b4"></span><span class="tag">random</span></div></div>
+ <div class="stamp" id="st4" style="left:612px;top:200px;color:var(--bad);border-color:var(--bad)">Failed</div></div>
+
+<div class="hud" id="h5"><div class="head" style="left:24px;top:4px">Study 2: Wikipedia's software, fresh rules, 5 runs</div><div class="key" style="left:24px;top:36px"><i style="background:var(--pink);margin-left:0"></i>choosing agent<i style="background:#aab1c2"></i>random agent</div>
+ <div id="n5" style="left:612px;top:20px;width:340px"><div class="row" id="na5"><span class="big pill h" id="a5"></span><span class="tag">choosing</span></div><div class="row" id="nb5" style="margin-top:12px"><span class="big pill r" id="b5"></span><span class="tag">random</span></div></div>
+ <div class="stamp" id="st5" style="left:612px;top:200px;color:var(--ok);border-color:var(--ok)">Passed</div>
+ <div class="bubble" id="say5" style="left:590px;top:262px;font-size:19px">Show me the administrator.</div><div class="chip" id="k5" style="left:590px;top:310px;background:#ffd23f"></div></div>
+
+<div class="hud" id="h6"><div class="head" id="t6" style="left:24px;top:4px"></div><div class="key" style="left:24px;top:36px"><i style="background:var(--pink);margin-left:0"></i>choosing agent<i style="background:#aab1c2"></i>random agent</div>
+ <div id="n6" style="left:612px;top:20px;width:340px"><div class="row" id="na6"><span class="big pill h" id="a6"></span><span class="tag">choosing</span></div><div class="row" id="nb6" style="margin-top:12px"><span class="big pill r" id="b6"></span><span class="tag">random</span></div></div>
+ <div class="stamp" id="st6" style="left:612px;top:200px;color:var(--ok);border-color:var(--ok)">Passed</div><div class="chip" id="k6" style="left:612px;top:276px;background:#ffd23f"></div></div>
+
+<div class="hud" id="h7"><div id="n7" style="left:0;top:4px;width:960px;text-align:center;white-space:nowrap"><span class="big pill h" id="w7" style="font-size:42px;min-width:0;margin:0 9px"></span><span class="big pill m" id="e7" style="font-size:42px;min-width:0;margin:0 9px"></span><span class="big pill b" id="l7" style="font-size:42px;min-width:0;margin:0 9px"></span></div></div>
+
+<div class="hud" id="h8"><div class="head" style="left:24px;top:4px">Case study: real expense software, in a test company I set up</div>
+ <div class="pane" id="p8" style="left:612px;top:296px;width:324px;height:124px;padding:9px 16px"><h3 style="margin-bottom:0">Agent's confidence that the new hire's claims approve themselves</h3><div style="display:flex;align-items:center;gap:14px"><div class="big" id="conf8" style="font-size:54px"></div><div style="flex:1;height:18px;background:#ece5d6;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden"><i id="bar8" style="display:block;height:100%;background:var(--pink)"></i></div></div></div></div>
+
+<div class="hud" id="h9"><div id="say9" style="left:500px;top:14px;width:440px;font-size:25px;font-weight:800;line-height:1.22">An agent that knows what it doesn't know could learn your software's rules from a few recordings.</div>
+ <div class="shout" id="mark9" style="left:500px;top:168px;font-size:74px;transform-origin:left center">Heist</div><div id="chips9" style="left:500px;top:256px;white-space:nowrap"></div>
+ <div class="pane" id="by9" style="left:500px;top:304px;padding:7px 18px"><div style="font-size:26px;font-weight:900">Built by Nivetha</div><div class="dim" style="font-size:17px">github.com/Nivetha200111</div></div><div id="fine9" style="left:500px;top:392px;font-size:14px;font-weight:700">Results and details: link in the post. Voice: AI, from ElevenLabs.</div></div>
+
+<div class="sub" id="sub"></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "./vendor/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
+
+const $ = (id) => document.getElementById(id), clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => 1 - (1 - clamp(x)) ** 3, mix = (a, b, k) => a + (b - a) * k, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])), avg = (a, k) => a.reduce((s, r) => s + r[k], 0) / a.length;
+const INK = "#1d1136", PINK = "#ff2e7e", GREY = "#aab1c2", GOOD = "#12b76a", BAD = "#ff3b5c", MANGO = "#ffc21a", BLUE = "#3d6bff", NS = "http://www.w3.org/2000/svg";
+const TITLES = ["The question", "The task", "The setup", "The exam", "Study 1", "Study 2", "Study 3", "All 20 runs", "Case study", ""];
+const BG = [["#ff4d97", "#ffb81f"], ["#19c8ff", "#8a7dff"], ["#a6f02a", "#12d8a0"], ["#bb86ff", "#ff62c0"], ["#5fa4ff", "#b088ff"], ["#8eed2f", "#14d6b3"], ["#ff9a1f", "#ff5a95"], ["#ffc61a", "#ff6fb5"], ["#ff5f86", "#ffb52e"], ["#ff4d97", "#ffb81f"]];
+const FLOOR = ["#ffd95e", "#a9e4ff", "#d9ff8f", "#eac4ff", "#c4d8ff", "#d2ff9e", "#ffd09a", "#ffe98a", "#ffc4b0", "#ffd95e"];
+const PEOPLE = ["#8b4dff", "#2ec4ff", "#ff7a1a", "#3d6bff", "#ff5fa8", "#ffc21a", "#a8f03c"];
+let V, D;
+const hopAt = (t, t0, d = .42, h = .5) => { const k = (t - t0) / d; return k > 0 && k < 1 ? h * Math.sin(Math.PI * k) : 0; };
+const pop = (t, t0, d = .3) => { const k = clamp((t - t0) / d); return k <= 0 ? 0 : ease(k) * (1 + .22 * Math.sin(Math.PI * k)); };
+const typed = (s, t, t0, cps) => s.slice(0, Math.max(0, Math.floor((t - t0) * cps)));
+// ---- the 2D layer on top ----
+const hpop = (id, t, t0, tf = "") => { const z = pop(t, t0), e = $(id); e.style.opacity = z > 0 ? 1 : 0; e.style.transform = `${tf} scale(${z})`; };
+const show = (id, t, t0, d = .25, dy = 10) => { const k = ease((t - t0) / d), e = $(id); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * dy}px)`; };
+function slam(id, t, t0, rot) { const k = clamp((t - t0) / .18), e = $(id); e.style.opacity = k > 0 ? 1 : 0; e.style.transform = `rotate(${rot}deg) scale(${mix(3, 1, ease(k))})`; }
+function count(id, row, t, t0, to) { $(row).style.opacity = ease((t - t0 + .1) / .2); $(id).textContent = Math.round(mix(50, to, ease((t - t0) / .7))) + "%"; }
+// ---- the 3D stage ----
+const R = new THREE.WebGLRenderer({ canvas: $("gl"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+R.setPixelRatio(2); R.setSize(960, 540, false); R.setClearColor(0, 0); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NoToneMapping;
+const S = new THREE.Scene(), CAM = new THREE.PerspectiveCamera(32, 16 / 9, .1, 100);
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .45;
+S.add(new THREE.HemisphereLight("#ffffff", "#ffd6ec", .75));
+const KEY = new THREE.DirectionalLight("#ffffff", 1.35); KEY.position.set(5, 9, 6); KEY.castShadow = true; KEY.shadow.mapSize.set(2048, 2048); KEY.shadow.bias = -.0004; KEY.shadow.normalBias = .03; KEY.shadow.radius = 5;
+Object.assign(KEY.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 32 }); KEY.shadow.camera.updateProjectionMatrix(); S.add(KEY);
+const RIM = new THREE.DirectionalLight("#ff9ad5", 1.1); RIM.position.set(-6, 5, -7); S.add(RIM);
+const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .34, clearcoat: .7, clearcoatRoughness: .25, ...o }), flat = (color) => new THREE.MeshBasicMaterial({ color });
+const mesh = (geo, m) => { const x = new THREE.Mesh(geo, m); x.castShadow = x.receiveShadow = true; return x; };
+const STAGE = mesh(new THREE.CylinderGeometry(9.5, 9.5, .5, 120), mat("#ffffff", { clearcoat: .3, roughness: .5 })); STAGE.position.y = -.25; STAGE.castShadow = false; S.add(STAGE);
+const SETS = TITLES.map(() => { const g = new THREE.Group(); S.add(g); return g; }), PINS = TITLES.map(() => []);
+const add = (n, o) => { SETS[n].add(o); return o; };
+const at = (o, x, y, z, s = 1, ry = 0) => { o.position.set(x, y, z); o.scale.setScalar(Math.max(s, .0001)); o.visible = s > .001; o.rotation.y = ry; return o; };
+function cam(px, py, pz, lx, ly, lz) { CAM.position.set(px, py, pz); CAM.lookAt(lx, ly, lz); CAM.updateMatrixWorld(true); }
+function lab(n, text, cls = "", v = null) { const e = document.createElement("div"); e.className = "lab " + cls; e.textContent = text; e.dataset.s = n; $("labs").append(e); if (v) PINS[n].push([e, v]); return e; }
+function pin(e, v, o = 1, s = 1) { const p = v.clone().project(CAM); e.style.left = (p.x * .5 + .5) * 960 + "px"; e.style.top = (-p.y * .5 + .5) * 540 + "px"; e.style.opacity = o; e.style.transform = `translate(-50%,-50%) scale(${s})`; }
+const G = { body: new THREE.CapsuleGeometry(.33, .46, 8, 24), head: new THREE.SphereGeometry(.29, 32, 24), eye: new THREE.SphereGeometry(.045, 12, 12), smile: new THREE.TorusGeometry(.075, .015, 8, 16, Math.PI),
+  ball: new THREE.SphereGeometry(.14, 24, 18), rod: new THREE.CylinderGeometry(.045, .045, 1, 14), tile: new RoundedBoxGeometry(.36, .36, .1, 3, .06), die: new RoundedBoxGeometry(.42, .42, .42, 4, .09), coin: new THREE.CylinderGeometry(.23, .23, .1, 36) };
+function person(color) {  // a little toy figure
+  const g = new THREE.Group(), m = mat(color), body = mesh(G.body, m), head = mesh(G.head, m), black = flat(INK); body.position.y = .56; head.position.y = 1.34; g.add(body, head);
+  [-.1, .1].forEach((x) => { const e = new THREE.Mesh(G.eye, black); e.position.set(x, 1.39, .262); g.add(e); }); const sm = new THREE.Mesh(G.smile, black); sm.rotation.z = Math.PI; sm.position.set(0, 1.3, .29); g.add(sm); return g;
+}
+function robot(eye) {  // the agent
+  const g = new THREE.Group(), white = mat("#ffffff"), col = mat(eye, { emissive: eye, emissiveIntensity: .3 });
+  const body = mesh(new RoundedBoxGeometry(.78, .62, .6, 6, .16), white), chest = mesh(new RoundedBoxGeometry(.4, .14, .08, 4, .035), col), head = mesh(new RoundedBoxGeometry(1.02, .78, .74, 6, .22), white);
+  const socket = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .06, 40), flat(INK)), pupil = new THREE.Mesh(new THREE.SphereGeometry(.11, 20, 16), flat(eye)), rod = mesh(new THREE.CylinderGeometry(.03, .03, .3, 12), mat(INK)), ball = mesh(new THREE.SphereGeometry(.09, 16, 12), col);
+  const blind = mesh(new RoundedBoxGeometry(1.1, .36, .82, 4, .08), mat(INK, { clearcoat: .2 })); body.position.y = .36; chest.position.set(0, .4, .29); head.position.y = 1.14; socket.rotation.x = Math.PI / 2; socket.position.set(0, 1.14, .37); pupil.position.set(0, 1.14, .41);
+  rod.position.y = 1.66; ball.position.y = 1.84; blind.position.y = 1.16; blind.visible = false; g.add(body, chest, head, socket, pupil, rod, ball, blind); g.userData = { pupil, blind }; return g;
+}
+function look(bot, target) { bot.updateMatrixWorld(true); const p = bot.worldToLocal(target.clone()), dx = p.x, dy = p.y - 1.14, d = Math.hypot(dx, dy) || 1, e = bot.userData.pupil; e.position.x = dx / d * .11; e.position.y = 1.14 + dy / d * .11; }
+function card(tex, w = 1.6) {  // a recording: a real screenshot on a card
+  const h = w * .7, g = new THREE.Group(), rim = mesh(new RoundedBoxGeometry(w + .2, h + .2, .05, 4, .025), mat(INK)), back = mesh(new RoundedBoxGeometry(w + .1, h + .1, .07, 4, .03), mat("#ffffff")), front = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+  rim.position.z = -.02; front.position.z = .037; g.add(rim, back, front); g.userData = { w, h }; return g;
+}
+function ring(c, px, py, pw, ph) {  // a red box around part of the cropped screenshot
+  const { w, h } = c.userData, x0 = ((px - 440) / 560 - .5) * w, y1 = (.5 - (py - 60) / 392) * h, rw = pw / 560 * w, rh = ph / 392 * h, g = new THREE.Group(), m = flat("#ff2e2e"), k = .045;
+  [[x0 + rw / 2, y1, rw + k, k], [x0 + rw / 2, y1 - rh, rw + k, k], [x0, y1 - rh / 2, k, rh], [x0 + rw, y1 - rh / 2, k, rh]].forEach(([x, y, a, b]) => { const s = new THREE.Mesh(new THREE.BoxGeometry(a, b, .01), m); s.position.set(x, y, .045); g.add(s); }); c.add(g); return g;
+}
+const UP = V3(0, 1, 0);
+function stick(m, a, b) { const d = b.clone().sub(a), len = d.length(); m.visible = len > .001; if (!m.visible) return; m.position.copy(a).addScaledVector(d, .5); m.scale.set(1, len, 1); m.quaternion.setFromUnitVectors(UP, d.normalize()); }
+// charts: a board that stands on the stage. Scores from 50% to 100%.
+const X = (i) => -2.5 + i, Y = (p) => .45 + (p - 50) / 50 * 3;
+function board(n, cx, w) {
+  const g = new THREE.Group(); g.position.x = cx; add(n, g); const slab = mesh(new RoundedBoxGeometry(w, 3.7, .16, 4, .08), mat("#fffdf7")), rim = mesh(new RoundedBoxGeometry(w + .14, 3.84, .1, 4, .05), mat(INK)); slab.position.set(0, 1.97, -.12); rim.position.set(0, 1.97, -.17); g.add(rim, slab);
+  [50, 75, 100].forEach((p) => { const l = new THREE.Mesh(new THREE.BoxGeometry(w - .9, .022, .01), flat("#d9d2c0")); l.position.set(.25, Y(p), -.03); g.add(l); lab(n, p + "%", "plain", V3(cx - w / 2 + .42, Y(p), 0)); }); return g;
+}
+function curves(n, cx, c) {  // score as it watches more: one line each
+  const g = board(n, cx, 6.6), line = (ys, color, z, r) => {
+    const m = mat(color), geo = new THREE.CylinderGeometry(r, r, 1, 16), jg = new THREE.SphereGeometry(r, 16, 12), segs = [0, 1, 2, 3, 4].map(() => { const s = mesh(geo, m); g.add(s); return s; }), joints = ys.map(() => { const j = mesh(jg, m); g.add(j); return j; }), tip = mesh(new THREE.SphereGeometry(r * 2.4, 24, 18), m), P = (i) => V3(X(i) + .25, Y(ys[i]), z); g.add(tip);
+    return (p) => { segs.forEach((s, i) => { const f = clamp(p - i); if (f <= 0) { s.visible = false; return; } stick(s, P(i), P(i).lerp(P(i + 1), f)); }); joints.forEach((j, i) => { j.visible = p >= i; j.position.copy(P(i)); }); const k = Math.min(4, Math.floor(p)); tip.position.copy(P(k).lerp(P(k + 1), clamp(p - k))); };
+  }, a = line(c.random, GREY, .1, .05), b = line(c.asked, PINK, .3, .065);
+  const f = (p) => { a(p); b(p); }; f.xl = [...c.random.map((_, i) => lab(n, i ? `+${i}` : "3", "plain", V3(cx + X(i) + .25, .26, 0))), lab(n, "recordings watched", "plain", V3(cx + .25, -.02, .6))]; return f;
+}
+function bells(n, g, cx, runs, xs) {  // one pair of balls per run: random and choosing
+  return runs.map(([r, h], i) => { const pm = mat(PINK), cm = mat("#ffffff"), a = mesh(G.ball, mat(GREY)), b = mesh(G.ball, pm), c = mesh(G.rod, cm); a.position.set(xs[i], Y(r), .12); b.position.set(xs[i], Y(h), .3); g.add(a, b, c); return { a, b, c, pm, cm, r, h }; });
+}
+function drawBells(list, t, t0, gap) { list.forEach((d, i) => { const z = pop(t, t0 + i * gap); [d.a, d.b].forEach((o) => { o.visible = z > .001; o.scale.setScalar(Math.max(z, .0001)); }); if (z > .6) stick(d.c, d.a.position, d.b.position); else d.c.visible = false; }); }
+function wall(n, cx, right, total) {  // the exam: one tile per situation, marked right or wrong
+  const g = new THREE.Group(); g.position.x = cx; add(n, g); const slab = mesh(new RoundedBoxGeometry(3.9, 3.0, .16, 4, .08), mat("#fffdf7")), rim = mesh(new RoundedBoxGeometry(4.04, 3.14, .1, 4, .05), mat(INK)); slab.position.set(0, 1.75, -.12); rim.position.set(0, 1.75, -.17); g.add(rim, slab);
+  const tiles = [...Array(total)].map((_, i) => { const m = mat("#e9e4f5"), x = mesh(G.tile, m); x.position.set(-1.54 + (i % 8) * .44, 2.85 - Math.floor(i / 8) * .44, 0); g.add(x); return { x, m }; });
+  return { g, set: (k) => tiles.forEach(({ x, m }, i) => { m.color.set(i < k ? (i < right ? GOOD : BAD) : "#e9e4f5"); x.position.z = i < k ? .05 : 0; }) };
+}
+function pips() { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 128, 128); x.fillStyle = INK; [[34, 34], [94, 34], [64, 64], [34, 94], [94, 94]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 11, 0, 7); x.fill(); }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function sheet() {  // an expense claim, stamped
+  const c = document.createElement("canvas"); c.width = 300; c.height = 400; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 300, 400); x.fillStyle = "#c9c2d8"; [50, 90, 130, 170].forEach((y, i) => x.fillRect(40, y, i === 3 ? 130 : 220, 14));
+  x.translate(150, 280); x.rotate(-.2); x.strokeStyle = x.fillStyle = "#e0122f"; x.lineWidth = 10; x.strokeRect(-130, -40, 260, 80); x.font = "900 42px Archivo"; x.textAlign = "center"; x.fillText("APPROVED", 0, 15);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const g = new THREE.Group(), front = new THREE.Mesh(new THREE.PlaneGeometry(.9, 1.2), new THREE.MeshBasicMaterial({ map: t })); front.position.z = .032; g.add(mesh(new RoundedBoxGeometry(.98, 1.28, .05, 4, .025), mat("#ffffff")), front); return g;
+}
+const SCN = [];
+// ---- every frame ----
+window.render = (t) => {
+  let n = V.scenes.findIndex((s, i) => t >= s.start && (!V.scenes[i + 1] || t < V.scenes[i + 1].start)); if (n < 0) n = 0;
+  const s = V.scenes[n], u = t - s.start; $("title").textContent = TITLES[n]; $("title").style.display = TITLES[n] ? "" : "none"; $("note").textContent = n >= 4 && n <= 7 ? "Score: % of unseen situations it predicted right" : n === 9 ? "" : "Model: Claude Opus 5.6";
+  document.body.style.background = `linear-gradient(135deg, ${BG[n][0]}, ${BG[n][1]})`; STAGE.material.color.set(FLOOR[n]);
+  [...$("fx").children].forEach((e, i) => { e.setAttribute("cx", (i * 173 + 60) % 960 + 46 * Math.sin(t * .55 + i * 1.7)); e.setAttribute("cy", (i * 97 + 30) % 300 + 30 * Math.cos(t * .45 + i * 2.3)); });
+  SETS.forEach((g, i) => { g.visible = i === n; }); document.querySelectorAll(".hud").forEach((e, i) => { e.style.visibility = i === n ? "visible" : "hidden"; e.style.opacity = i === n && n ? ease(u / .18) : 1; });
+  document.querySelectorAll(".lab").forEach((e) => { e.style.display = +e.dataset.s === n ? "" : "none"; });
+  const line = V.lines.filter((l) => t >= l[0] - .05).at(-1); $("sub").textContent = line ? line[1] : "";
+  SCN[n](t, s.c, u); PINS[n].forEach(([e, v]) => pin(e, v, e.dataset.off ? 0 : 1)); R.render(S, CAM);
+};
+window.ready = (async () => {
+  [V, D] = await Promise.all(["voice.json", "data.json"].map((f) => fetch(f).then((r) => r.json()))); if (V.scenes.length !== TITLES.length) throw new Error("one screen per scene");
+  await Promise.all(["900 20px Archivo", "700 20px Archivo", "500 15px 'JetBrains Mono'"].map((x) => document.fonts.load(x))); await document.fonts.ready;
+  for (let i = 0; i < 9; i++) { const e = document.createElementNS(NS, "circle"); Object.entries(i % 3 ? { r: 34 + (i * 37) % 80, fill: "#fff", opacity: .17 } : { r: 26 + (i * 23) % 50, fill: "none", stroke: "#fff", "stroke-width": 7, opacity: .32 }).forEach(([k, v]) => e.setAttribute(k, v)); $("fx").append(e); }
+  const loader = new THREE.TextureLoader(), tex = async (u) => { const x = await loader.loadAsync(u); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; return x; };
+  const [wiki, wp, odoo, ...film] = await Promise.all(["shot/wiki-boss", "shot/wp", "shot/odoo-new-2", ...D.film.slice(0, 8).map((id) => "thumb/" + id)].map(tex)), mixed = [film[0], wiki, film[1], wp, film[2], wiki, film[3], wp, film[4]];
+  const crop = odoo.clone(); crop.repeat.set(.56, .56); crop.offset.set(.44, 1 - (60 + 392) / 700); crop.needsUpdate = true;
+  const pct = (x) => Math.round(x), st = D.study;
+
+  // 0: the question
+  { const bot = add(0, robot(PINK)), cards = mixed.map((x) => add(0, card(x, 1.5))), q = lab(0, "?", "q");
+    SCN[0] = (t, c, u) => { const k = ease(u / 8); cam(.9 * Math.sin(t * .4), mix(3.1, 2.6, k), mix(13.8, 11, k), 0, 1.75, 0);
+      at(bot, 0, hopAt(t, c[1], .45, .6), .9, 1.5); look(bot, V3(4 * Math.sin(t * 1.3), 3.4, -3));
+      cards.forEach((cd, i) => { const a = (-64 + i * 16) * Math.PI / 180; at(cd, Math.sin(a) * 5.8, 1.45 + (i % 2) * 1.6 + .12 * Math.sin(t * 1.4 + i), 1.2 - Math.cos(a) * 5.8, pop(t, .1 + i * .1), -a); });
+      pin(q, V3(1.85, 2.7 + hopAt(t, c[1], .45, .6), .9), t > c[1] ? 1 : 0, pop(t, c[1])); show("q0", t, c[0] - .1, .3, 12); hpop("k0", t, c[2], "translateX(-50%)"); }; }
+
+  // 1: the task
+  { const bot = add(1, robot(PINK)), cards = film.slice(0, 6).map((x) => add(1, card(x, 1.9))); $("json1").dataset.full = "{\n" + ["in_words", "actions", "claimants", "outcome", "confidence"].map((k) => `  "${k}": ${JSON.stringify(D.rule[k])}`).join(",\n") + "\n}";
+    SCN[1] = (t, c) => { cam(.4 * Math.sin(t * .4), 2.7, 11.8, 0, 1.45, 0); at(bot, -4.05, hopAt(t, c[1], .35, .3), .8, 1.6, .45); let seen = V3(0, 2.5, .9);
+      cards.forEach((cd, i) => { const k = (t - c[0] + .2 - i * .5) / 1.5; if (k <= 0 || k >= 1) { cd.visible = false; return; } at(cd, mix(.05, -2.7, k), 2.5 + .3 * Math.sin(Math.PI * k), .9, Math.min(1, k * 6) * (1 - ease((k - .78) / .22)), .35); seen = cd.position; }); look(bot, seen);
+      const full = $("json1").dataset.full, text = typed(full, t, c[1], 110), done = text.length >= full.length; show("p1", t, c[1] - .15, .25, 12);
+      if (done) $("json1").innerHTML = full.split("\n").map((l) => l.includes('"confidence"') ? `<span class="hot" style="font-weight:700">${esc(l)}</span>` : esc(l)).join("\n"); else $("json1").textContent = text + "▌";
+      hpop("k1a", t, c[2]); hpop("k1b", t, c[3]); }; }
+
+  // 2: the setup, two agents
+  { const pods = [GREY, PINK].map((col, j) => { const p = add(2, mesh(new THREE.CylinderGeometry(1.05, 1.15, .35, 48), mat(col))); p.position.set(j ? 2.7 : -2.7, .175, 0); return p; }), bots = [add(2, robot("#8d93a3")), add(2, robot(PINK))];
+    const same = [0, 1].map(() => film.slice(0, 3).map((x) => add(2, card(x, .92)))), dm = new THREE.MeshPhysicalMaterial({ map: pips(), roughness: .3, clearcoat: .7 }), dice = [0, 1, 2, 3, 4].map(() => add(2, mesh(G.die, dm)));
+    const coins = [0, 1, 2, 3, 4].map(() => { const g = new THREE.Group(), c = mesh(G.coin, mat(PINK)), dot = new THREE.Mesh(new THREE.SphereGeometry(.08, 16, 12), flat("#ffffff")); c.rotation.x = Math.PI / 2; dot.position.z = .05; g.add(c, dot); return add(2, g); });
+    lab(2, "Random agent", "", V3(-2.7, .1, 1.25)); lab(2, "Choosing agent", "", V3(2.7, .1, 1.25)); const l3 = [lab(2, "the same 3 recordings", "plain"), lab(2, "the same 3 recordings", "plain")], lr = lab(2, "+5 at random"), lh = lab(2, "+5 it chooses");
+    SCN[2] = (t, c) => { cam(.5 * Math.sin(t * .35), 2.8, 12.2, 0, 2.05, 0);
+      bots.forEach((b, j) => { const x = j ? 2.7 : -2.7; at(b, x, .35 + hopAt(t, c[j ? 5 : 4], .4, .45), 0, pop(t, c[0] + j * .25) * 1.3); look(b, V3(x + Math.sin(t * 1.6 + j), 3.7, 2));
+        same[j].forEach((cd, i) => at(cd, x + (i - 1) * 1.08, 4.22 + .05 * Math.sin(t * 2 + i), 0, pop(t, c[2] + i * .1))); pin(l3[j], V3(x, 4.76, 0), ease((t - c[2] - .2) / .2)); });
+      dice.forEach((d, i) => { at(d, -2.7 + (i - 2) * .58, 3.42, .2, pop(t, c[4] + i * .1)); d.rotation.x = d.rotation.z = (1 - ease((t - c[4] - i * .1) / .6)) * 5; });
+      coins.forEach((d, i) => at(d, 2.7 + (i - 2) * .58, 3.42, .2, pop(t, c[5] + i * .1))); pin(lr, V3(-4.95, 3.42, .2), t > c[4] ? 1 : 0, pop(t, c[4] + .3)); pin(lh, V3(4.95, 3.42, .2), t > c[5] ? 1 : 0, pop(t, c[5] + .3)); hpop("k2", t, c[1], "translateX(-50%)"); }; }
+
+  // 3: the exam
+  { const [rr, hr, total] = st.exam, walls = [wall(3, -3.1, rr, total), wall(3, 3.1, hr, total)], names = [lab(3, ""), lab(3, "")], what = lab(3, `${total} situations neither agent has seen`, "say"); $("code3").textContent = D.score;
+    SCN[3] = (t, c) => { cam(.45 * Math.sin(t * .4), 2.7, 12.8, 0, 1.75, 0); const k = Math.floor(clamp((t - c[2] - .2) / 1.7) * total);
+      walls.forEach((w, j) => { const z = ease((t - c[0] - j * .15) / .5); w.g.scale.y = Math.max(z, .0001); w.g.visible = z > .001; w.set(k); const right = Math.min(k, j ? hr : rr);
+        names[j].textContent = (j ? "Choosing agent" : "Random agent") + (k ? `: ${right} of ${k < total ? k : total} right` : ""); pin(names[j], V3(j ? 3.1 : -3.1, 3.6, 0), ease((t - c[0] - .4) / .2)); });
+      pin(what, V3(0, 4.25, 0), t > c[1] ? 1 : 0, pop(t, c[1])); show("p3", t, c[2] - .1, .25, 12); hpop("b3", t, c[3]); }; }
+
+  // 4: study 1
+  { const draw = curves(4, -1.9, D.curves.one), bot = add(4, robot(PINK)), why = lab(4, "It never saw the screenshots.", "say"); bot.userData.blind.visible = true;
+    SCN[4] = (t, c) => { cam(.5 * Math.sin(t * .4), 2.5, 12.4, 0, 1.75, 0); draw(5 * ease((t - c[0] - .3) / 2.4)); count("a4", "na4", t, c[1], avg(D.one, 1)); count("b4", "nb4", t, c[2], avg(D.one, 0)); slam("st4", t, c[3], -8);
+      at(bot, 4.0, hopAt(t, c[4], .4, .4), 2.5, pop(t, c[4] - .2) * .8, -.3); pin(why, V3(1.85, .3, 2.5), t > c[5] ? 1 : 0, pop(t, c[5])); }; }
+
+  // 5: study 2
+  { const draw = curves(5, -1.9, D.curves.two), bot = add(5, robot(PINK)), minis = [0, 1, 2, 3, 4].map(() => add(5, robot(PINK))), boss = add(5, person("#8b4dff")), crown = mesh(new THREE.ConeGeometry(.22, .24, 6), mat(MANGO)); crown.position.y = 1.74; boss.add(crown);
+    const xl = draw.xl; $("k5").textContent = `Its first request, in ${st.admin[0]} of ${st.admin[1]} runs`;
+    SCN[5] = (t, c) => { cam(.5 * Math.sin(t * .4), 2.5, 12.4, 0, 1.75, 0); const off = ease((t - c[1]) / .6), b = bot.userData.blind; at(bot, 4.0, hopAt(t, c[1], .5, .6), 2.5, .8 * (1 - ease((t - c[5] + .5) / .3)), -.3);
+      b.visible = off < 1; b.position.set(off * 1.2, 1.16 + off * 1.6, 0); b.rotation.z = off * 1.4; draw(5 * ease((t - c[2]) / 1.9)); count("a5", "na5", t, c[3], avg(D.two, 1)); count("b5", "nb5", t, c[4], avg(D.two, 0)); slam("st5", t, c[4] + .9, -7);
+      at(boss, 4.3, hopAt(t, c[6], .4, .3), 3.2, pop(t, c[5] + .35) * .78, -.4); const head = V3(4.3, 1.1, 3.2); minis.forEach((m, i) => { at(m, -3.75 + i * 1.05, hopAt(t, c[6] + i * .07, .35, .25), 3.4, pop(t, c[5] + i * .08) * .58, .25); look(m, t > c[5] + .5 ? head : V3(0, 3, 0)); });
+      xl.forEach((e) => { e.dataset.off = t > c[5] - .2 ? "1" : ""; }); hpop("say5", t, c[6]); hpop("k5", t, c[6] + .5); }; }
+
+  // 6: study 3, a second app
+  { const g = board(6, -1.9, 6.6), list = bells(6, g, -1.9, D.wp, D.wp.map((_, i) => -2.45 + i * .6)), bot = add(6, robot(PINK)), won = D.wp.filter(([r, h]) => h > r).length; lab(6, `one pair per run, ${st.wp_exam} unseen situations each`, "plain", V3(-1.65, .27, 0));
+    $("t6").textContent = `Study 3: WordPress, ${D.wp.length} runs`; $("k6").textContent = `Ahead in ${won} of ${D.wp.length} runs`;
+    SCN[6] = (t, c) => { cam(.5 * Math.sin(t * .4), 2.5, 12.4, 0, 1.75, 0); drawBells(list, t, c[1], .09); count("a6", "na6", t, c[2], avg(D.wp, 1)); count("b6", "nb6", t, c[3], avg(D.wp, 0)); slam("st6", t, c[3] + .9, -7); hpop("k6", t, c[3] + 1.3);
+      at(bot, 4.0, hopAt(t, c[3] + .9, .4, .5), 2.5, pop(t, c[0] + .2) * .8, -.3); look(bot, V3(-1, 2.5, 0)); }; }
+
+  // 7: every scored run
+  { const g = board(7, 0, 9.8), all = [...D.one, ...D.two, ...D.wp], xs = all.map((_, i) => (i < 5 ? -3.94 : i < 10 ? -3.64 : -3.34) + i * .42), list = bells(7, g, 0, all, xs);
+    [["Study 1", -3.1], ["Study 2", -.7], ["Study 3", 2.75]].forEach(([x, cx]) => lab(7, x, "", V3(cx, -.12, .5)));
+    $("w7").textContent = `${st.tally[0]} won`; $("e7").textContent = `${st.tally[1]} tied`; $("l7").textContent = `${st.tally[2]} lost`;
+    SCN[7] = (t, c) => { cam(.6 * Math.sin(t * .4), 2.5, 13.8, 0, 1.9, 0); drawBells(list, t, c[0], .045);
+      list.forEach((d) => { const win = d.h > d.r, tie = d.h === d.r, at0 = win ? c[1] : tie ? c[2] : c[3], on = t > at0, pulse = 1 + .5 * Math.sin(Math.PI * clamp((t - at0) / .45)); d.cm.color.set(on ? (win ? PINK : BLUE) : "#ffffff"); d.pm.color.set(on && tie ? MANGO : PINK);
+        if (on && d.b.visible) (win || tie ? d.b : d.a).scale.setScalar(pulse); });
+      hpop("w7", t, c[1]); hpop("e7", t, c[2]); hpop("l7", t, c[3]); }; }
+
+  // 8: the case study
+  { const crowd = PEOPLE.slice(0, 6).map((col) => add(8, person(col))), nina = add(8, person(PEOPLE[6])), claim = add(8, sheet()), big = add(8, card(crop, 3.9)), r1 = ring(big, 838, 106, 98, 40), r2 = ring(big, 510, 272, 214, 38), bot = add(8, robot(PINK));
+    const name = lab(8, "New hire"), say = lab(8, "Show me the new hire.", "say");
+    SCN[8] = (t, c) => { cam(.45 * Math.sin(t * .4), 2.6, 12.4, 0, 1.7, 0); crowd.forEach((p, i) => at(p, -5.5 + i * .62, .06 * Math.abs(Math.sin(t * 2.4 + i)), -.3, .85, .2));
+      const k = ease((t - c[1]) / .5); at(nina, mix(-1.8, -1.5, k), hopAt(t, c[1], .5, .7), mix(-.3, 1.1, k), mix(.85, 1.05, k), .15); at(claim, -1.5, 2.55 + .06 * Math.sin(t * 2), 1.1, pop(t, c[1] + .35), .1); claim.rotation.z = .05 * Math.sin(t * 1.7);
+      pin(name, V3(-1.5, -.05, 1.9), ease((t - c[1] - .2) / .2)); at(big, 3.35, 2.6, -.6, pop(t, c[0] + .3), -.26); r1.visible = t > c[1] + .5; r2.visible = t > c[1] + .9;
+      const drop = ease((t - c[2] + .5) / .5); at(bot, .55, mix(7, 0, drop) + hopAt(t, c[4], .4, .5), 1.5, t > c[2] - .5 ? 1 : 0, 0); look(bot, t > c[3] ? V3(-1.5, 1.4, 1.1) : V3(-1.5, 2.55, 1.1)); pin(say, V3(.55, 2.35, 1.5), t > c[3] ? 1 : 0, pop(t, c[3]));
+      const v = mix(D.sure[0], D.sure[3], ease((t - c[4]) / .45)) * 100; show("p8", t, c[2] - .1, .25, 12); $("conf8").textContent = Math.round(v) + "%"; $("bar8").style.width = v + "%"; }; }
+
+  // 9: what it means
+  { const bot = add(9, robot(PINK)), crowd = PEOPLE.map((col) => add(9, person(col))), few = film.slice(0, 3).map((x) => add(9, card(x, 1.0)));
+    $("chips9").innerHTML = [["Python", "#63d8ff"], ["Playwright", "#b3f562"], ["Claude Opus 5.6", "#ffb454"]].map(([x, col]) => `<span class="chip" style="background:${col};margin-right:10px;font-size:17px">${x}</span>`).join("");
+    SCN[9] = (t, c) => { cam(.5 * Math.sin(t * .4), 2.5, 11.6, .4, 1.55, 0); at(bot, -3.5, hopAt(t, c[2], .4, .6) + hopAt(t, c[3], .4, .6), 1.2, 1.3, .3); look(bot, V3(2, 2.2, 4));
+      crowd.forEach((p, i) => at(p, -2.35 + i * .42, .35 * Math.max(0, Math.sin(t * 5 - i * .7)) ** 2, -.6 - .12 * Math.abs(i - 3), .8, .2)); few.forEach((cd, i) => at(cd, -2.35 + i * 1.12, 2.95 + .08 * Math.sin(t * 2 + i), -.6, pop(t, c[1] + i * .12), .15));
+      show("say9", t, c[0] - .1, .3, 12); hpop("mark9", t, c[2]); [...$("chips9").children].forEach((e, i) => { const z = pop(t, c[2] + .25 + i * .15); e.style.opacity = z > 0 ? 1 : 0; e.style.transform = `scale(${z})`; }); show("by9", t, c[3], .3, 14); $("fine9").style.opacity = ease((t - c[3] - .5) / .3); }; }
+
+  window.render(0); return V.length;
+})();
+</script></body></html>

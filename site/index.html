@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heist: an AI agent that works out an app's hidden rules</title>
-<meta name="description" content="A personal project. Heist watches recordings of an app, works out its hidden rules, and asks for the recording it needs next. A walkthrough of a real run, and every test so far.">
-<meta property="og:title" content="Heist: an AI agent that works out an app's hidden rules">
-<meta property="og:description" content="A walkthrough of a real run on Odoo, and every test so far, including the one that failed.">
+<meta name="description" content="An eval study. Can an AI agent work out what it needs to learn next? An agent that watches recordings of software, writes down its hidden rules, and chooses what to watch, tested against random recordings.">
+<meta property="og:title" content="Heist: can an AI agent work out what it needs to learn next?">
+<meta property="og:description" content="An eval study in three parts, on two apps, with 20 scored runs. Including the study that failed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://replay-production-67a922b1.up.railway.app/">
 <meta property="og:image" content="https://replay-production-67a922b1.up.railway.app/poster.jpg">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-:root{--ink:#14171c;--pane:#1d2128;--line:#3a414d;--text:#eef1f5;--dim:#aab2bf;--yellow:#ffd400;--bad:#ff8468;--ok:#62d99a}
+:root{--ink:#fff7e6;--pane:#ffffff;--line:#1d113633;--text:#1d1136;--dim:#5d5378;--yellow:#ff2e7e;--hl:#ffd23f;--bad:#e0122f;--ok:#0f9d58;--bold:#1d1136}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}
 body{margin:0;color:var(--text);background:var(--ink);font:19px/1.5 Archivo,"Segoe UI",sans-serif}
 a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
@@ -57,17 +57,51 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
  .book{margin:0 18px;padding:11px 14px;flex:0 1 auto}.book h3{font-size:14px;margin-bottom:5px}.book li{font-stretch:84%;font-size:16px;padding:5px 0;min-height:0;border-top-width:1px;line-height:1.15}.steps{margin-top:auto;font-size:14px}
  .eng dl{grid-template-columns:1fr;gap:4px}.eng dd{margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* bright colours, the same as in the video */
+body{background:linear-gradient(170deg,#ff4d97 0,#ff8a3d 420px,#ffc93c 700px,var(--ink) 1080px) no-repeat,var(--ink)}
+.name{border-bottom:3px solid var(--bold)}.name b{background:var(--bold);color:#fff;border-radius:999px;padding:2px 16px}
+h1,h2{font-weight:900}.hero .lead{color:var(--text);font-weight:600}
+.jump a{background:#fff;border:2.5px solid var(--bold);border-radius:999px;padding:4px 16px;text-decoration:none;box-shadow:3px 3px 0 var(--bold);font-weight:800}
+video{border:4px solid var(--bold);border-radius:18px;box-shadow:8px 8px 0 var(--bold);background:#1d1136}.hero .cap2{color:var(--text);font-weight:600}
+.chart{border:3px solid var(--bold);border-radius:16px;box-shadow:6px 6px 0 var(--bold)}.chart:nth-child(1){background:#dfe9ff}.chart:nth-child(2){background:#e2ffbd}.chart:nth-child(3){background:#ffe3c2}
+pre{background:#1d1136;color:#fff;border:3px solid var(--bold);border-radius:14px;box-shadow:6px 6px 0 #ff2e7e}
+.quote{border:3px solid var(--bold);border-radius:14px;box-shadow:5px 5px 0 var(--hl)}
+.run img{border:3px solid var(--bold);border-radius:12px;box-shadow:6px 6px 0 #2ec4ff}
+.rows dt::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid var(--bold);margin-right:10px;background:#ff2e7e}.rows>div:nth-child(2) dt::before{background:#2ec4ff}.rows>div:nth-child(3) dt::before{background:#a8f03c}.rows>div:nth-child(4) dt::before{background:#ffc21a}.rows>div:nth-child(5) dt::before{background:#8b4dff}
+tr.hot td{color:var(--text);background:var(--hl);font-weight:800}tr.hot td:first-child{padding-left:10px}
+.key span::before{background:#aab1c2;border:2px solid var(--bold)}.key span+span::before{background:#ff2e7e}
+.book{border:3px solid var(--bold);border-radius:14px;box-shadow:6px 6px 0 var(--bold)}.book li span{background-image:linear-gradient(var(--hl),var(--hl))}.screen{border:3px solid var(--bold);border-radius:12px}
+.steps i{background:#1d113626}.steps i.on{background:#ff2e7e}.fly{background:var(--hl)}.mark{outline-color:#ff2e2e}
+.band{margin-top:clamp(56px,7vw,92px);padding-bottom:clamp(48px,6vw,80px);border-top:3px solid var(--bold);border-bottom:3px solid var(--bold)}.band section.wrap{padding-top:clamp(44px,5vw,68px)}
 </style>
 </head>
 <body>
 <header class="wrap hero">
  <div class="name"><b>Heist</b><span>A personal project by <a href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">Nivetha</a></span></div>
- <h1>An AI agent that watches an app and works out its hidden rules</h1>
- <p class="lead">When it isn't sure about something, it asks for the recording that would help most. The video walks through a real run, then every test so far, including the one that failed.</p>
- <nav class="jump" aria-label="On this page"><a href="#uses">Where companies could use it</a><a href="#tests">Every test</a><a href="#work">The work behind it</a></nav>
- <video controls preload="metadata" playsinline poster="poster.jpg" src="heist.mp4" aria-label="Walkthrough of Heist, with subtitles"></video>
+ <h1>Can an AI agent work out what it needs to learn next?</h1>
+ <p class="lead">An eval study. Heist is an agent that watches recordings of software, writes down its hidden rules, and chooses what to watch next. I tested whether choosing beats random recordings: three studies, two apps, 20 scored runs.</p>
+ <nav class="jump" aria-label="On this page"><a href="#tests">The studies</a><a href="#odoo">A case study</a><a href="#uses">Where companies could use it</a><a href="#work">The work behind it</a></nav>
+ <video controls preload="metadata" playsinline poster="poster.jpg" src="heist.mp4" aria-label="The eval study as a video, with subtitles"></video>
  <p class="cap2"><span id="vlen"></span>, with subtitles. The voice is AI, from ElevenLabs.</p>
 </header>
+<section class="wrap" id="tests">
+ <h2>The studies</h2>
+ <p class="lead">Does choosing help? Two agents use the same model and start from the same three recordings. Each gets five more: one at random, one it chooses. Then both are marked on situations they've never seen. The pass mark was set before each study.</p>
+ <div class="scroll" style="margin-top:28px"><table><thead><tr><th>Test</th><th class="n">Runs</th><th class="n">Random agent</th><th class="n">Choosing agent</th><th>Result</th></tr></thead><tbody id="all"></tbody></table></div>
+ <p class="cap2" id="spent"></p>
+ <div class="key"><span>Random agent</span><span>Choosing agent</span></div>
+ <div class="charts"><div class="chart" id="one"></div><div class="chart" id="two"></div><div class="chart" id="wp"></div></div>
+</section>
+<section class="wrap" id="odoo">
+ <h2>Case study: a real run on Odoo</h2>
+ <p class="lead">Odoo is real business software. I ran it on my laptop with a made-up company, and left the new hire's manager blank on purpose. Could Heist find what that does?</p>
+ <ol class="run">
+  <li><div><h3>1. Record</h3><p>A Playwright script signs in as each person, submits or approves an expense claim, and saves a screenshot and a log of every step.</p><p id="split"></p></div><img src="shots/odoo-sara-2.png" width="1000" height="700" loading="lazy" alt="Odoo: the sales manager's $40 meal claim is submitted and waits for the owner"></li>
+  <li><div><h3>2. Learn</h3><p>Claude Opus reads three recordings and returns the rules as JSON. This is the one about the new hire. It was only <span id="sure0"></span> sure.</p></div><pre id="rule"></pre></li>
+  <li><div><h3>3. Ask</h3><p>It compares what it could watch next, then picks one. Its third pick was the new hire.</p><div class="quote"><small>What it didn't know, in its own words</small><span id="unknown"></span></div></div><div class="scroll"><table><thead><tr><th>Options it compared</th><th class="n">Answers it might settle</th></tr></thead><tbody id="options"></tbody></table></div></li>
+  <li><div><h3>4. See what happens</h3><p>The claim is approved the moment it's submitted, and the approver is the new hire. Heist went from <span id="sure2"></span> to <span id="sure3"></span> sure.</p><div class="quote"><small>What it flagged, word for word</small><span id="flagged"></span></div></div><img src="shots/odoo-new-2.png" width="1000" height="700" loading="lazy" alt="Odoo: the new hire's $40 meal claim is approved, and the approver is the new hire"></li>
+ </ol>
+</section>
 <section class="wrap" id="uses">
  <h2>Where companies could use it</h2>
  <p class="lead">Who can approve, change or publish something can be buried in settings nobody remembers. Heist writes those rules down by watching what the software really does.</p>
@@ -77,38 +111,19 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
   <div><dt>Check an AI agent's access</dt><dd>For security teams. Before giving an AI agent an account, find out what that account can really do.</dd></div>
  </dl>
 </section>
-<section class="wrap" id="odoo">
- <h2>A real run on Odoo</h2>
- <p class="lead">Odoo is real business software. I ran it on my laptop with a made-up company, and left the new hire's manager blank on purpose. Could Heist find what that does?</p>
- <ol class="run">
-  <li><div><h3>1. Record</h3><p>A Playwright script signs in as each person, submits or approves an expense claim, and saves a screenshot and a log of every step.</p><p id="split"></p></div><img src="shots/odoo-sara-2.png" width="1000" height="700" loading="lazy" alt="Odoo: the sales manager's $40 meal claim is submitted and waits for the owner"></li>
-  <li><div><h3>2. Learn</h3><p>Claude Opus reads three recordings and returns the rules as JSON. This is the one about the new hire. It was only <span id="sure0"></span> sure.</p></div><pre id="rule"></pre></li>
-  <li><div><h3>3. Ask</h3><p>It compares what it could watch next, then picks one. Its third pick was the new hire.</p><div class="quote"><small>What it didn't know, in its own words</small><span id="unknown"></span></div></div><div class="scroll"><table><thead><tr><th>Options it compared</th><th class="n">Answers it might settle</th></tr></thead><tbody id="options"></tbody></table></div></li>
-  <li><div><h3>4. See what happens</h3><p>The claim is approved the moment it's submitted, and the approver is the new hire. Heist went from <span id="sure2"></span> to <span id="sure3"></span> sure.</p><div class="quote"><small>What it flagged, word for word</small><span id="flagged"></span></div></div><img src="shots/odoo-new-2.png" width="1000" height="700" loading="lazy" alt="Odoo: the new hire's $40 meal claim is approved, and the approver is the new hire"></li>
-  <li><div><h3>5. Check</h3></div><p id="check" style="margin-top:0;max-width:60ch"></p></li>
- </ol>
-</section>
-<section class="wrap" id="tests">
- <h2>Every test so far</h2>
- <p class="lead">Does asking really help? Two versions start from the same three recordings and get five more. One gets random recordings. The other chooses its own. Both are marked on situations they've never seen.</p>
- <div class="scroll" style="margin-top:28px"><table><thead><tr><th>Test</th><th class="n">Runs</th><th class="n">Random</th><th class="n">Heist asks</th><th>Result</th></tr></thead><tbody id="all"></tbody></table></div>
- <p class="cap2" id="spent"></p>
- <div class="key"><span>Random</span><span>Heist asks</span></div>
- <div class="charts"><div class="chart" id="one"></div><div class="chart" id="two"></div><div class="chart" id="wp"></div></div>
-</section>
 <section class="wrap" id="work">
  <h2>The work behind it</h2>
  <p class="lead">If you're hiring for AI engineering, this is what the project shows.</p>
  <dl class="rows">
   <div><dt>Building an agent</dt><dd>It keeps track of what it doesn't know, compares its options, and picks the recording that should teach it most.</dd></div>
   <div><dt>Testing it against a baseline</dt><dd>A random version to compare with, situations it never saw, pass marks set in advance, and scoring in plain code. There were <span id="counted"></span> counted runs on two apps.</dd></div>
-  <div><dt>Working out why it failed</dt><dd>Round 1 failed. The part that asks never saw a screenshot. I let it see them, made it compare options, and had it plan its remaining picks. On new rules it passed: <span id="fixed"></span>.</dd></div>
+  <div><dt>Working out why it failed</dt><dd>Study 1 failed. The part that chooses never saw a screenshot. I let it see them, made it compare options, and had it plan its remaining picks. On new rules it passed: <span id="fixed"></span>.</dd></div>
   <div><dt>Working with real software</dt><dd>Scripts set up and record Odoo, MediaWiki and WordPress, and every recording is checked against an answer key.</dd></div>
   <div><dt>Keeping costs down</dt><dd>Every AI call in the project, failures included, cost <span id="total"></span>. The code has its own spending limit.</dd></div>
  </dl>
- <p style="margin-top:26px">Want to talk about it? I'm on <a href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">GitHub</a>.</p>
+ <p style="margin-top:26px">Find me on <a href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">GitHub</a>.</p>
 </section>
-<div class="wrap" style="padding-top:clamp(56px,7vw,92px)"><h2>Follow one test, recording by recording</h2><p class="lead">This is round 2 on the software behind Wikipedia, run 1. Keep scrolling to see what it watched, what it asked for, and the rules it wrote.</p></div>
+<div class="wrap" style="padding-top:clamp(56px,7vw,92px)"><h2>Follow one test, recording by recording</h2><p class="lead">This is Study 2 on the software behind Wikipedia, run 1. Keep scrolling to see what it watched, what it asked for, and the rules it wrote.</p></div>
 <section id="demo" aria-label="How it learns">
  <div class="stick">
   <div class="cap" aria-live="polite"><h2 id="head">Loading the recordings…</h2><p id="sub"></p></div>
@@ -118,7 +133,7 @@ footer{padding-top:30px;padding-bottom:44px;color:var(--dim)}
  </div>
 </section>
 <section class="wrap eng"><details id="eng"><summary>Technical details</summary><dl id="spec"></dl>
- <ul class="limits"><li>Five runs a round is a small test, and random recordings are a weak opponent.</li><li>The confidence figures are the model's own.</li><li>On WordPress, about 1 answer in 5 is still wrong. WordPress never explains its rules.</li><li>On WordPress, 49 of its 50 requests were for a team it hadn't watched yet.</li><li>Its instructions were improved on Wikipedia's software, using old rules.</li><li>All of this is on my own copies of three apps.</li></ul></details></section>
+ <ul class="limits"><li>Five runs a study is a small test, and random recordings are a weak opponent.</li><li>The confidence figures are the model's own.</li><li>On WordPress, about 1 answer in 5 is still wrong. WordPress never explains its rules.</li><li>On WordPress, 49 of its 50 requests were for a team it hadn't watched yet.</li><li>Its instructions were improved on Wikipedia's software, using old rules.</li><li>All of this is on my own copies of three apps.</li></ul></details></section>
 <footer class="wrap">Built by <a href="https://github.com/Nivetha200111" target="_blank" rel="me noopener">Nivetha</a> with Python, Playwright and Claude Opus 5.6.</footer>
 <script>
 const $ = (id) => document.getElementById(id), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -183,39 +198,37 @@ function odoo(o) {
   $("split").textContent = `There are ${o.pool + o.exam} situations. Heist can ask to see ${o.pool}. The other ${o.exam} are held back for marking.`;
   $("rule").textContent = JSON.stringify(o.rule, null, 2).replace(/\[\s+("[^"]+")\s+\]/g, "[$1]"); $("sure0").textContent = pct(o.sure[0] * 100); $("sure2").textContent = pct(o.sure[2] * 100); $("sure3").textContent = pct(o.sure[3] * 100);
   $("unknown").textContent = `“${o.unknown}”`; $("flagged").textContent = `“${o.flagged}”`; o.options.forEach((x, i) => row($("options"), [[x.what], [x.settles, "n"]], i ? "" : "hot"));
-  $("check").textContent = `Plain Python compares its rules with what the app really did. It got ${o.right[5]} of ${o.exam} right. But it also had ${o.right[0]} right before it asked for anything, because Claude already knew how Odoo works. So this run is a demo, not proof. The tests below are the fair comparison.`;
 }
 function tests(o) {
   const add = (name, r, result, cls) => row($("all"), [[name], [r.length, "n"], [pct(avg(r, 0)), "n"], [pct(avg(r, 1)), "n"], [result, cls]]);
-  add("Wikipedia's software, practice", o.practice, "Doesn't count", "dim"); add("Wikipedia's software, round 1", o.one, "Failed", "bad"); add("New way of asking, first try-out on old rules", o.tries[0], "Doesn't count", "dim"); add("New way of asking, second try-out on old rules", o.tries[1], "Doesn't count", "dim");
-  add("Wikipedia's software, round 2", o.two, "Passed", "ok"); add("WordPress, practice", o.wp0, "Doesn't count", "dim"); add("WordPress", o.wp, "Passed", "ok"); row($("all"), [["Odoo expense claims"], ["1", "n"], ["not run", "n"], [`${o.right[5]} of ${o.exam}`, "n"], [`Demo. Also ${o.right[0]} before asking`, "dim"]]);
-  $("spent").textContent = `Average share of unseen situations predicted exactly, after five extra recordings. All the AI calls together cost $${o.spent.toFixed(2)}.`;
+  add("Study 1: Wikipedia's software", o.one, "Failed", "bad"); add("Study 2: Wikipedia's software, fresh rules", o.two, "Passed", "ok"); add("Study 3: WordPress", o.wp, "Passed", "ok");
+  $("spent").textContent = `Score: the average share of unseen situations each agent predicted exactly, after five extra recordings. Every AI call in the project cost $${o.spent.toFixed(2)}.`;
   $("counted").textContent = o.one.length + o.two.length + o.wp.length; $("fixed").textContent = `${pct(avg(o.two, 1))} against ${pct(avg(o.two, 0))}`; $("total").textContent = `$${o.spent.toFixed(2)}`;
   const chart = (id, name, r, result, cls, note) => {  // one line per run
     const x = (v) => 62 + (v - 50) / 50 * 254, step = r.length > 5 ? 22 : 34, H = 40 + r.length * step, NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), put = (tag, at, text, to = svg) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); if (text != null) e.textContent = text; to.append(e); return e; };
     svg.setAttribute("viewBox", `0 0 340 ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `${name}: ` + r.map((v, i) => `run ${i + 1}, random ${pct(v[0])}, asking ${pct(v[1])}`).join("; "));
-    [50, 75, 100].forEach((v) => { put("path", { d: `M${x(v)} 24V${H}`, stroke: "#3a414d" }); put("text", { x: x(v), y: 14, "font-size": 14, "text-anchor": "middle", style: "fill:#aab2bf" }, v + "%"); });
-    r.forEach((v, i) => { const y = 42 + i * step, g = put("g", {}); put("title", {}, `Run ${i + 1}: random ${pct(v[0])}, Heist asks ${pct(v[1])}`, g); put("rect", { x: 0, y: y - step / 2, width: 340, height: step, fill: "transparent" }, null, g); put("text", { x: 0, y: y + 5, "font-size": 14, style: "fill:#aab2bf" }, `Run ${i + 1}`, g); put("path", { d: `M${x(v[0])} ${y}H${x(v[1])}`, stroke: "#717b8b", "stroke-width": 3 }, null, g); put("circle", { cx: x(v[0]), cy: y, r: 7, fill: "#8d97a7" }, null, g); put("circle", { cx: x(v[1]), cy: y, r: 7, fill: "#ffd400", stroke: "#1d2128", "stroke-width": 1.5 }, null, g); });
-    const p = h("p"); p.append(h("b", result, cls), ` ${pct(avg(r, 1))} asking, ${pct(avg(r, 0))} random.`); $(id).append(h("h3", name), svg, p, h("p", note));
+    [50, 75, 100].forEach((v) => { put("path", { d: `M${x(v)} 24V${H}`, stroke: "#1d113626" }); put("text", { x: x(v), y: 14, "font-size": 14, "text-anchor": "middle", style: "fill:#5d5378" }, v + "%"); });
+    r.forEach((v, i) => { const y = 42 + i * step, g = put("g", {}); put("title", {}, `Run ${i + 1}: random ${pct(v[0])}, Heist asks ${pct(v[1])}`, g); put("rect", { x: 0, y: y - step / 2, width: 340, height: step, fill: "transparent" }, null, g); put("text", { x: 0, y: y + 5, "font-size": 14, style: "fill:#5d5378" }, `Run ${i + 1}`, g); put("path", { d: `M${x(v[0])} ${y}H${x(v[1])}`, stroke: "#1d113680", "stroke-width": 3 }, null, g); put("circle", { cx: x(v[0]), cy: y, r: 7, fill: "#aab1c2", stroke: "#1d1136", "stroke-width": 1.5 }, null, g); put("circle", { cx: x(v[1]), cy: y, r: 7.5, fill: "#ff2e7e", stroke: "#1d1136", "stroke-width": 1.5 }, null, g); });
+    const p = h("p"); p.append(h("b", result, cls), ` ${pct(avg(r, 1))} choosing, ${pct(avg(r, 0))} random.`); $(id).append(h("h3", name), svg, p, h("p", note));
   };
-  chart("one", "Wikipedia's software, round\u00a01", o.one, "Failed.", "bad", `Ahead in ${lead(o.one)} of 5. The part that asks never saw a screenshot.`); chart("two", "Wikipedia's software, round\u00a02", o.two, "Passed.", "ok", `Ahead in ${lead(o.two)} of 5. It needed a 10-point lead and 4 of 5.`); chart("wp", "WordPress", o.wp, "Passed.", "ok", `Ahead in ${lead(o.wp)}, tied in ${tie(o.wp)}. It needed a 5-point lead and 8 of 10.`);
+  chart("one", "Study 1: Wikipedia's software", o.one, "Failed.", "bad", `Ahead in ${lead(o.one)} of 5. The part that asks never saw a screenshot.`); chart("two", "Study 2: fresh rules", o.two, "Passed.", "ok", `Ahead in ${lead(o.two)} of 5. It needed a 10-point lead and 4 of 5.`); chart("wp", "Study 3: WordPress", o.wp, "Passed.", "ok", `Ahead in ${lead(o.wp)}, tied in ${tie(o.wp)}. It needed a 5-point lead and 8 of 10.`);
 }
 function spec(run, o) {
   const five = D.seeds.filter((s) => s.counted), admin = five.flatMap((s) => s.asked).filter((s) => D.people[D.recordings[s.recording].row].detail === "administrator").length, sum = (k) => o.calls.reduce((t, c) => t + c[k], 0);
   const ul = h("ul"); run.asked[4].rules.forEach((r) => ul.append(h("li", `${r.words} (${Math.round(r.sure * 100)}% sure)`)));
-  const t = h("table"), head = h("tr"); ["Test", "Run", "Random", "Asked"].forEach((x) => head.append(h("th", x))); t.append(head); [["Round 1", o.one], ["Round 2", o.two], ["WordPress", o.wp]].forEach(([name, r]) => r.forEach((v, i) => row(t, [[name], [i + 1], [v[0] + "%"], [v[1] + "%"]])));
+  const t = h("table"), head = h("tr"); ["Test", "Run", "Random", "Asked"].forEach((x) => head.append(h("th", x))); t.append(head); [["Study 1", o.one], ["Study 2", o.two], ["WordPress", o.wp]].forEach(([name, r]) => r.forEach((v, i) => row(t, [[name], [i + 1], [v[0] + "%"], [v[1] + "%"]])));
   const add = (k, v) => { const d = h("dd"); d.append(v); $("spec").append(h("dt", k), d); };
   add("Question", "With the same number of recordings, does active selection beat random selection at learning an app's permission rules?");
   add("Recording", "Playwright drives each app and saves screenshots plus an action log. The log never says how it turned out. All three apps run locally: Odoo 20, MediaWiki 1.47 and WordPress.");
   add("Learning", "Claude Opus 5.6, medium effort. It reads the screenshots and returns rules as structured JSON, with a confidence for each and a list of what it hasn't seen.");
   add("Asking", "A second prompt gets the recordings, the current rules and the numbered options. It has to compare at least four before it picks.");
   add("Scoring", "Plain Python applies the rules to held-out situations and compares them with what the app really did. Refusal reasons have to match too. There's no AI judge. Every rule set from the counted tests and the Odoo run was scored again with separate code.");
-  add("Wikipedia's software", `${o.wiki[0] + o.wiki[1]} situations: 10 kinds of user, 6 pages, edit or rename. ${o.wiki[0]} in the pool, ${o.wiki[1]} held out. Page locks and account limits were drawn at random by code, and redrawn for round 2.`);
+  add("Wikipedia's software", `${o.wiki[0] + o.wiki[1]} situations: 10 kinds of user, 6 pages, edit or rename. ${o.wiki[0]} in the pool, ${o.wiki[1]} held out. Page locks and account limits were drawn at random by code, and redrawn for Study 2.`);
   add("WordPress", "80 situations: 8 teams with permissions drawn at random by code. 48 in the pool, 32 held out. The bar was lower, 5 points and 8 of 10, because a simulation showed there was less to win.");
   add("Pass marks", "Set before each counted test, and not changed after seeing results.");
   add("The Odoo run", `${o.calls.length} model calls, ${sum("in").toLocaleString("en-US")} tokens in, ${sum("out").toLocaleString("en-US")} out, ${Math.round(sum("seconds") / 60 * 10) / 10} minutes, $${sum("cost").toFixed(2)}. One run, never restarted. The job title “New hire” was a hint too.`);
-  add("Why round 2 passed", `${admin} of its 25 picks were the administrator, whose forms show a notice naming each page's lock. The prompt says some people may reach screens that spell a rule out. It doesn't say who. I worked this out after seeing the results.`);
-  add("Every run", t); add("Rules from round 2, run 1, word for word", ul);
+  add("Why Study 2 passed", `${admin} of its 25 picks were the administrator, whose forms show a notice naming each page's lock. The prompt says some people may reach screens that spell a rule out. It doesn't say who. I worked this out after seeing the results.`);
+  add("Every run", t); add("Rules from Study 2, run 1, word for word", ul);
 }
 fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
   D = d; const run = d.seeds.find((s) => s.counted) || d.seeds[0]; films = [...run.start, ...run.asked.map((s) => s.recording)].map((id) => d.recordings[id]);

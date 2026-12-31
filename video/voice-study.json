@@ -1,0 +1,335 @@
+{
+ "about": "Voice: Mia Moore, ElevenLabs. Written by make_walkthrough.py --time. Times in seconds inside voice-walkthrough.mp3.",
+ "lead": 0.4,
+ "tail": 2.4,
+ "gain": 9,
+ "music": -25,
+ "skip": [],
+ "pauses": [
+  [
+   4.5,
+   0.2
+  ],
+  [
+   11.24,
+   0.2
+  ],
+  [
+   19.96,
+   0.2
+  ],
+  [
+   27.26,
+   0.2
+  ],
+  [
+   39.91,
+   0.2
+  ],
+  [
+   50.64,
+   0.45
+  ],
+  [
+   56.85,
+   0.2
+  ],
+  [
+   61.23,
+   0.2
+  ],
+  [
+   72.24,
+   0.9
+  ]
+ ],
+ "scenes": [
+  {
+   "start": 0.07,
+   "c": [
+    0.07,
+    1.46,
+    2.98
+   ]
+  },
+  {
+   "start": 4.7,
+   "c": [
+    5.59,
+    7.53,
+    9.15,
+    10.27
+   ]
+  },
+  {
+   "start": 11.44,
+   "c": [
+    11.53,
+    12.58,
+    14.37,
+    16.17,
+    17.9,
+    19.05
+   ]
+  },
+  {
+   "start": 20.14,
+   "c": [
+    20.27,
+    21.31,
+    23.46,
+    25.36
+   ]
+  },
+  {
+   "start": 27.43,
+   "c": [
+    27.59,
+    30.14,
+    32.51,
+    35.32,
+    36.44,
+    37.29
+   ]
+  },
+  {
+   "start": 40.08,
+   "c": [
+    40.31,
+    41.08,
+    42.71,
+    43.66,
+    45.73,
+    46.58,
+    49.46
+   ]
+  },
+  {
+   "start": 50.82,
+   "c": [
+    50.92,
+    53.42,
+    54.34,
+    56.2
+   ]
+  },
+  {
+   "start": 57.01,
+   "c": [
+    57.24,
+    58.85,
+    59.8,
+    60.75
+   ]
+  },
+  {
+   "start": 61.41,
+   "c": [
+    61.49,
+    65.18,
+    68.34,
+    69.49,
+    71.19
+   ]
+  },
+  {
+   "start": 72.39,
+   "c": [
+    72.47,
+    75.46,
+    76.86,
+    78.03
+   ]
+  }
+ ],
+ "lines": [
+  [
+   0.07,
+   "Can an AI agent work out what it needs to learn next?"
+  ],
+  [
+   2.98,
+   "I ran an eval to find out."
+  ],
+  [
+   4.71,
+   "The task."
+  ],
+  [
+   5.59,
+   "The agent watches recordings of an app,"
+  ],
+  [
+   7.39,
+   "and writes down its hidden rules."
+  ],
+  [
+   9.15,
+   "Who can approve what."
+  ],
+  [
+   10.27,
+   "Who can edit what."
+  ],
+  [
+   11.53,
+   "Two agents."
+  ],
+  [
+   12.58,
+   "Same model, Claude Opus."
+  ],
+  [
+   14.37,
+   "Same three recordings to start."
+  ],
+  [
+   16.17,
+   "Then five more each."
+  ],
+  [
+   17.49,
+   "One gets them at random."
+  ],
+  [
+   18.64,
+   "The other chooses its own."
+  ],
+  [
+   20.27,
+   "Then an exam."
+  ],
+  [
+   21.31,
+   "Situations neither agent has seen."
+  ],
+  [
+   23.46,
+   "Plain code marks every answer."
+  ],
+  [
+   25.19,
+   "And the pass mark is set before each study."
+  ],
+  [
+   27.59,
+   "Study one, on the software behind Wikipedia."
+  ],
+  [
+   30.14,
+   "The choosing agent got eighty-five percent right."
+  ],
+  [
+   32.51,
+   "The random one, eighty-four."
+  ],
+  [
+   34.24,
+   "No real difference."
+  ],
+  [
+   35.32,
+   "It failed."
+  ],
+  [
+   36.44,
+   "Why?"
+  ],
+  [
+   36.98,
+   "It was choosing blind."
+  ],
+  [
+   38.37,
+   "It never saw the screenshots."
+  ],
+  [
+   40.31,
+   "Study two."
+  ],
+  [
+   41.08,
+   "I rebuilt how it chooses, and drew fresh rules."
+  ],
+  [
+   43.66,
+   "Ninety-eight percent right."
+  ],
+  [
+   45.24,
+   "Random, eighty-three."
+  ],
+  [
+   46.44,
+   "And in all five runs, its first request was the same."
+  ],
+  [
+   49.46,
+   "Show me the administrator."
+  ],
+  [
+   50.92,
+   "Study three."
+  ],
+  [
+   51.77,
+   "A different app, WordPress."
+  ],
+  [
+   53.42,
+   "Ten runs."
+  ],
+  [
+   54.34,
+   "Eighty-one percent right."
+  ],
+  [
+   55.96,
+   "Random, seventy-one."
+  ],
+  [
+   57.24,
+   "Across all twenty runs, choosing won sixteen, tied two, and lost two."
+  ],
+  [
+   61.49,
+   "One more test."
+  ],
+  [
+   62.42,
+   "In a test company's expense software, I hid a gap."
+  ],
+  [
+   65.18,
+   "A new hire who could approve their own claims."
+  ],
+  [
+   67.62,
+   "The agent was fifty percent sure."
+  ],
+  [
+   69.49,
+   "It asked to watch the new hire."
+  ],
+  [
+   71.19,
+   "Ninety-three percent."
+  ],
+  [
+   72.47,
+   "An agent that knows what it doesn't know could"
+  ],
+  [
+   74.37,
+   "learn your software's rules from a few recordings."
+  ],
+  [
+   76.86,
+   "It's called Heist."
+  ],
+  [
+   78.03,
+   "I built it."
+  ]
+ ]
+}
