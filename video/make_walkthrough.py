@@ -1,0 +1,180 @@
+"""Render the demonstration video: the Odoo run step by step, then every test so far. Free: no model calls.
+
+Usage: python video/make_walkthrough.py --time words.json original.mp3 1.12   first, once per voiceover
+       python video/make_walkthrough.py [--stills 1,2.5,4 DIR]
+Every number, rule, request and line of code on screen is read from the repo's saved files.
+Needs ffmpeg on the PATH. Writes video/heist-walkthrough.mp4.
+"""
+import io
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "video"))
+import make  # noqa: E402
+
+VOICE_FILE = ROOT / "video/voice-walkthrough.mp3"
+FPS, WORKERS, BASE = 30, 6, "http://heist.test/"
+# First words of each scene, then the words at which things appear.
+SCENES = [
+    ("This is", "It's an AI", "works out", "and asks", "Let me"),
+    ("The app is", "I made up", "an owner", "I left"),
+    ("Step one", "A Playwright", "submits", "and saves", "There are", "Heist can", "The other"),
+    ("Step two", "and returns", "Each rule", "what happens", "and how", "This one", "It's only"),
+    ("Step three", "its own", "and everything", "It compares", "Its third"),
+    ("And here's", "The claim", "and the approver", "So its", "and it flags"),
+    ("Step four", "It got all", "But it also", "because", "So this run"),
+    ("For proof", "with rules", "One version", "The other", "five runs"),
+    ("Round one", "It was choosing", "drew new", "Round two", "and ahead"),
+    ("Then WordPress", "Ten runs", "Ahead in", "It still", "and it mostly"),
+    ("Here's every", "All the", "Next"),
+]
+# Recordings Heist was allowed to watch. Never the exam ones.
+SHOTS = {"odoo-sara-1": "recordings/odoo/E029/1.png", "odoo-sara-2": "recordings/odoo/E029/2.png", "odoo-approve": "recordings/odoo/E018/2.png", "odoo-refused": "recordings/odoo/E040/1.png",
+         "odoo-new-1": "recordings/odoo/E017/1.png", "odoo-new-2": "recordings/odoo/E017/2.png", "wiki-boss": "recordings/round-2/R098/2.png", "wp": "recordings/wordpress/W019/2.png"}
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def load_voice():
+    make.VOICE = json.loads(VOICE_FILE.with_suffix(".json").read_text(encoding="utf-8"))
+    make.SPOKEN = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(VOICE_FILE)], capture_output=True, text=True, check=True).stdout)
+
+
+def plain(text):
+    return re.sub(r"[^a-z0-9' -]", "", text.lower()).split()
+
+
+def time_voice(words_file, original, speed):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", original, "-af", f"atempo={speed}", "-b:a", "192k", str(VOICE_FILE)], check=True)
+    words = [w for w in json.loads(Path(words_file).read_text(encoding="utf-8"))["words"] if w.get("type", "word") == "word" and not w["text"].startswith("[")]
+    for w in words:
+        w["start"] /= speed
+    said, here, scenes = [(plain(w["text"]) or [""])[0] for w in words], 0, []
+
+    def find(phrase, start):
+        want = plain(phrase)
+        return next(i for i in range(start, len(said)) if said[i:i + len(want)] == want)
+
+    for first, *moments in SCENES:
+        here = at = find(first, here)
+        c = []
+        for m in moments:
+            at = find(m, at)
+            c.append(round(words[at]["start"], 2))
+            at += 1
+        scenes.append({"start": round(words[here]["start"], 2), "c": c})
+        here = at
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(VOICE_FILE), "-af", "silencedetect=noise=-38dB:d=0.15", "-f", "null", "-"], capture_output=True, text=True).stderr
+    quiet = [(float(a), float(b)) for a, b in zip(re.findall(r"silence_start: ([\d.]+)", log), re.findall(r"silence_end: ([\d.]+)", log))]
+    pauses = []
+    for s in scenes[1:]:
+        a, b = min(quiet, key=lambda q: abs(q[1] - s["start"]))
+        assert abs(b - s["start"]) < 0.5, f"no silence near {s['start']}"
+        s["start"] = round(b, 2)
+        pauses.append([round((a + b) / 2, 2), 0.35])
+    # subtitles: one sentence at a time, long ones split into even parts, at a comma where there is one nearby
+    lines, sentence = [], []
+    size = lambda ws: len(" ".join(x["text"] for x in ws))  # noqa: E731
+    for w in words:
+        sentence.append(w)
+        if not re.search(r"[.?!]$", w["text"]):
+            continue
+        while sentence:
+            parts = -(-size(sentence) // 72)
+            goal = size(sentence) / parts
+            cut = len(sentence) if parts == 1 else min(range(1, len(sentence)), key=lambda n: abs(size(sentence[:n]) - goal) - 14 * bool(re.search(r"[,:]$", sentence[n - 1]["text"])))
+            lines.append([round(sentence[0]["start"], 2), " ".join(x["text"] for x in sentence[:cut])])
+            sentence = sentence[cut:]
+    about = "Voice: Mia Moore, ElevenLabs. Written by make_walkthrough.py --time. Times in seconds inside voice-walkthrough.mp3."
+    VOICE_FILE.with_suffix(".json").write_text(json.dumps({"about": about, "lead": 0.4, "tail": 3.5, "gain": 9, "music": -70, "skip": [], "pauses": pauses, "scenes": scenes, "lines": lines}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(len(scenes), "scenes", [s["start"] for s in scenes], len(lines), "subtitles")
+
+
+def data():
+    d, pool = read("runs/odoo/demo.json"), {s["id"]: s["description"] for s in read("data/odoo/pool.json")}
+    assert set(d["start"]) == {"E029", "E018", "E040"} and d["asked"][2]["recording"] == "E017"
+    steps, third = [d["first"], *d["asked"]], d["asked"][2]
+    nina = [next(r for r in reversed(s["map"]["rules"]) if "submit" in r["actions"] and "Nina (New hire)" in r["claimants"]) for s in steps]
+    calls = [json.loads(line) for line in (ROOT / "runs/odoo/calls.jsonl").read_text(encoding="utf-8").splitlines()]
+    calls = [{"call": c["call"], "in": sum(v for k, v in c["tokens"].items() if k != "output"), "out": c["tokens"]["output"], "seconds": c["seconds"], "cost": c["cost"]} for c in calls]
+
+    def runs(pattern):
+        out = []
+        for p in sorted(ROOT.glob(pattern)):
+            r = json.loads(p.read_text(encoding="utf-8"))
+            out.append([r["random"][4]["score"]["percent"], r["asked"][4]["score"]["percent"], r["counted"]])
+        return out
+
+    first, two, wp, wp0 = runs("runs/seed-*.json"), runs("runs/round-2/seed-*.json"), runs("runs/wordpress/seed-*.json"), runs("runs/wordpress-practice/seed-*.json")
+    practice, one = [r for r in first if not r[2]], [r for r in first if r[2]]
+    tries = [[[one[n - 1][0], read(f"runs/round-2/tryout-{v}-{n}.json")[4]["score"]["percent"], False] for n in ns] for v, ns in (("v2", range(1, 6)), ("v3", range(2, 6)))]
+    assert [len(x) for x in (practice, one, two, wp0, wp, *tries)] == [1, 5, 5, 1, 10, 5, 4]
+    spent = sum(json.loads(line)["cost"] for p in ROOT.glob("runs/**/calls.jsonl") for line in p.read_text(encoding="utf-8").splitlines())
+
+    def lines(path, starts):
+        source = (ROOT / path).read_text(encoding="utf-8").splitlines()
+        return "\n".join(next(x for x in source if x.strip().startswith(s)).strip() for s in starts)
+
+    return {
+        "pool": len(pool), "exam": len(read("sealed/odoo/exam.json")), "wiki": [len(read("data/round-2/pool.json")), len(read("sealed/round-2/exam.json"))],
+        "rule": {k: v for k, v in nina[0].items() if v not in (None, [])}, "sure": [r["confidence"] for r in nina], "right": [s["score"]["right"] for s in steps],
+        "options": [{"what": pool[o["recording"]], "settles": o["settles"]} for o in third["ask"]["options"]], "unknown": third["ask"]["biggest_unknown"], "flagged": third["map"]["worth_checking"][0],
+        "asked": [pool[a["recording"]] for a in d["asked"]], "calls": calls, "model": d["model"], "effort": d["effort"], "log": read("recordings/odoo/E029/actions.json")["steps"],
+        "record": lines("scripts/record_odoo.py", ['page.fill("input[name=login]"', "total.fill(", 'press("Submit")', "page.screenshot(", "steps.append("]),
+        "score": lines("scripts/score.py", ["guesses = {}", "right = len(exam)"]),
+        "one": one, "two": two, "wp": wp, "practice": practice, "tries": tries, "wp0": wp0, "spent": spent,
+    }
+
+
+def serve(route):
+    name = route.request.url.removeprefix(BASE)
+    if name.startswith("shot/"):
+        im = Image.open(ROOT / SHOTS[name[5:]]).convert("RGB"); out = io.BytesIO()
+        im.resize((im.width * 2, im.height * 2), Image.LANCZOS).save(out, "PNG")
+        return route.fulfill(body=out.getvalue(), content_type="image/png")
+    if name == "voice.json":
+        return route.fulfill(json={**make.timeline(), "lines": [[make.when(t), text] for t, text in make.VOICE["lines"]]})
+    if name == "data.json":
+        return route.fulfill(json=data())
+    return route.fulfill(path=ROOT / "video/walkthrough.html") if name == "walkthrough.html" else route.fulfill(status=404)
+
+
+def shoot(job):
+    load_voice()
+    folder, times = job
+    with sync_playwright() as p:
+        b = p.chromium.launch(); g = b.new_page(viewport={"width": 960, "height": 540}, device_scale_factor=2)
+        errors = []; g.on("pageerror", lambda e: errors.append(str(e))); g.route(BASE + "**", serve); g.goto(BASE + "walkthrough.html")
+        length = g.evaluate("ready"); assert g.evaluate("document.fonts.check('700 20px Archivo') && document.fonts.check(\"500 15px 'JetBrains Mono'\")"), "font missing"
+        for n, t in times or []:
+            g.evaluate("async t => { render(t); await Promise.all([...document.images].filter((i) => i.src).map((i) => i.decode())); }", t)
+            g.screenshot(path=f"{folder}/{n:05}.jpg", type="jpeg", quality=95)
+        b.close(); assert not errors, errors
+    return length
+
+
+if __name__ == "__main__":
+    if "--time" in sys.argv:
+        time_voice(sys.argv[2], sys.argv[3], float(sys.argv[4])); sys.exit()
+    if "--stills" in sys.argv:
+        out = sys.argv[-1]; Path(out).mkdir(parents=True, exist_ok=True)
+        print("length", shoot((out, [(i, float(t)) for i, t in enumerate(sys.argv[sys.argv.index("--stills") + 1].split(","))]))); sys.exit()
+    length = shoot(("", None)); total = round(length * FPS); load_voice()
+    with tempfile.TemporaryDirectory() as tmp:
+        with ProcessPoolExecutor(WORKERS) as pool:
+            list(pool.map(shoot, [(tmp, [(n, n / FPS) for n in range(k, total, WORKERS)]) for k in range(WORKERS)]))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", "-i", str(VOICE_FILE), "-i", str(ROOT / "video/music.mp3"),
+                        "-filter_complex", "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];" + make.sound_filter(length), "-map", "[v]", "-map", "[a]", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                        "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-t", str(length), "-movflags", "+faststart", str(ROOT / "video/heist-walkthrough.mp4")], check=True)
+    print(f"{length:.1f}s, {total} frames")

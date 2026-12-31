@@ -1,0 +1,374 @@
+{
+ "about": "Voice: Mia Moore, ElevenLabs. Written by make_walkthrough.py --time. Times in seconds inside voice-walkthrough.mp3.",
+ "lead": 0.4,
+ "tail": 3.5,
+ "gain": 9,
+ "music": -70,
+ "skip": [],
+ "pauses": [
+  [
+   11.3,
+   0.35
+  ],
+  [
+   25.43,
+   0.35
+  ],
+  [
+   41.75,
+   0.35
+  ],
+  [
+   56.28,
+   0.35
+  ],
+  [
+   69.4,
+   0.35
+  ],
+  [
+   78.87,
+   0.35
+  ],
+  [
+   94.19,
+   0.35
+  ],
+  [
+   106.43,
+   0.35
+  ],
+  [
+   123.04,
+   0.35
+  ],
+  [
+   136.67,
+   0.35
+  ]
+ ],
+ "scenes": [
+  {
+   "start": 0.0,
+   "c": [
+    2.75,
+    5.79,
+    7.57,
+    9.93
+   ]
+  },
+  {
+   "start": 11.64,
+   "c": [
+    15.64,
+    17.21,
+    22.86
+   ]
+  },
+  {
+   "start": 25.72,
+   "c": [
+    27.79,
+    30.29,
+    32.43,
+    35.39,
+    37.43,
+    39.61
+   ]
+  },
+  {
+   "start": 42.06,
+   "c": [
+    46.5,
+    48.64,
+    50.36,
+    51.24,
+    53.02,
+    54.71
+   ]
+  },
+  {
+   "start": 56.63,
+   "c": [
+    59.93,
+    60.79,
+    62.71,
+    65.79
+   ]
+  },
+  {
+   "start": 69.69,
+   "c": [
+    71.19,
+    73.02,
+    74.96,
+    77.36
+   ]
+  },
+  {
+   "start": 79.19,
+   "c": [
+    84.5,
+    86.62,
+    89.29,
+    91.93
+   ]
+  },
+  {
+   "start": 94.48,
+   "c": [
+    97.5,
+    100.71,
+    102.81,
+    105.5
+   ]
+  },
+  {
+   "start": 106.69,
+   "c": [
+    111.21,
+    114.64,
+    118.0,
+    121.12
+   ]
+  },
+  {
+   "start": 123.31,
+   "c": [
+    126.29,
+    129.29,
+    131.57,
+    133.62
+   ]
+  },
+  {
+   "start": 136.97,
+   "c": [
+    141.0,
+    144.64
+   ]
+  }
+ ],
+ "lines": [
+  [
+   0.0,
+   "This is Heist, a project I built."
+  ],
+  [
+   2.75,
+   "It's an AI agent that watches recordings of an app,"
+  ],
+  [
+   5.79,
+   "works out the app's hidden rules,"
+  ],
+  [
+   7.57,
+   "and asks for the recording it needs next."
+  ],
+  [
+   9.93,
+   "Let me show you a real run."
+  ],
+  [
+   11.64,
+   "The app is Odoo, real business software, running on my laptop."
+  ],
+  [
+   15.64,
+   "I made up a small company: an owner, finance, two managers,"
+  ],
+  [
+   19.61,
+   "a sales rep, a support agent, and a new hire."
+  ],
+  [
+   22.86,
+   "I left the new hire's manager blank on purpose."
+  ],
+  [
+   25.86,
+   "Step one: record."
+  ],
+  [
+   27.79,
+   "A Playwright script signs in as each person, submits or approves"
+  ],
+  [
+   31.25,
+   "an expense claim, and saves a screenshot and a log of every step."
+  ],
+  [
+   35.39,
+   "There are forty-nine situations."
+  ],
+  [
+   37.43,
+   "Heist can ask to see twenty-eight."
+  ],
+  [
+   39.61,
+   "The other twenty-one are held back for marking."
+  ],
+  [
+   42.14,
+   "Step two: learn."
+  ],
+  [
+   44.21,
+   "Claude Opus reads the first three recordings,"
+  ],
+  [
+   46.5,
+   "and returns the rules as JSON."
+  ],
+  [
+   48.64,
+   "Each rule says who it covers, what happens, and how confident it is."
+  ],
+  [
+   53.02,
+   "This one is about the new hire."
+  ],
+  [
+   54.71,
+   "It's only fifty percent sure."
+  ],
+  [
+   56.71,
+   "Step three: ask."
+  ],
+  [
+   58.74,
+   "It looks at the recordings, its own rules,"
+  ],
+  [
+   60.79,
+   "and everything it could watch next."
+  ],
+  [
+   62.71,
+   "It compares at least four options, then picks one."
+  ],
+  [
+   65.79,
+   "Its third pick: the new hire, submitting a forty-dollar claim."
+  ],
+  [
+   69.74,
+   "And here's what it sees."
+  ],
+  [
+   71.19,
+   "The claim is approved straight away, and the approver is the new hire."
+  ],
+  [
+   74.96,
+   "So its confidence goes up to ninety-three percent,"
+  ],
+  [
+   77.36,
+   "and it flags the problem."
+  ],
+  [
+   79.29,
+   "Step four: check."
+  ],
+  [
+   81.26,
+   "Plain Python compares its rules with what the app really did."
+  ],
+  [
+   84.5,
+   "It got all twenty-one right."
+  ],
+  [
+   86.62,
+   "But it also got twenty-one before it asked for anything,"
+  ],
+  [
+   89.29,
+   "because Claude already knew how Odoo works."
+  ],
+  [
+   91.93,
+   "So this run is a demo, not proof."
+  ],
+  [
+   94.6,
+   "For proof, I used the software behind Wikipedia,"
+  ],
+  [
+   97.5,
+   "with rules drawn at random, so it couldn't already know them."
+  ],
+  [
+   100.71,
+   "One version gets random recordings."
+  ],
+  [
+   102.81,
+   "The other gets to choose."
+  ],
+  [
+   104.5,
+   "Same number each, five runs."
+  ],
+  [
+   106.71,
+   "Round one failed."
+  ],
+  [
+   108.21,
+   "Eighty-five percent, against eighty-four for random."
+  ],
+  [
+   111.21,
+   "It was choosing without seeing the screenshots."
+  ],
+  [
+   113.62,
+   "So I fixed that, drew new rules, set the pass mark, and ran it again."
+  ],
+  [
+   118.0,
+   "Round two: ninety-eight percent against eighty-three,"
+  ],
+  [
+   121.12,
+   "and ahead in all five runs."
+  ],
+  [
+   123.36,
+   "Then WordPress, which never explains its rules."
+  ],
+  [
+   126.29,
+   "Ten runs: eighty-one percent against seventy-one."
+  ],
+  [
+   129.29,
+   "Ahead in nine, and tied in one."
+  ],
+  [
+   131.57,
+   "It still gets about one in five wrong,"
+  ],
+  [
+   133.62,
+   "and it mostly won by watching whichever team it hadn't seen yet."
+  ],
+  [
+   137.0,
+   "Here's every test so far, including the practice runs that don't count."
+  ],
+  [
+   141.0,
+   "All the AI calls together cost about forty-three dollars."
+  ],
+  [
+   144.64,
+   "Next, I want to try it on an app the AI doesn't already know."
+  ]
+ ]
+}
