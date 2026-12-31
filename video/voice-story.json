@@ -1,0 +1,14 @@
+{
+ "about": "Voice: Mia Moore, ElevenLabs. Times in seconds inside voice-story.mp3. pauses: [where, extra silence]. c holds the moments things appear.",
+ "lead": 0.25, "tail": 2.8, "gain": 9, "music": -9, "skip": [],
+ "pauses": [[5.5, 0.35], [21.15, 0.25], [22.05, 2.5], [28.4, 0.2]],
+ "scenes": [
+  {"start": 0, "c": [1.5, 3.3, 4.66]},
+  {"start": 5.72, "c": [5.84, 7.8, 9.0]},
+  {"start": 9.38, "c": [10.28, 11.95, 14.32]},
+  {"start": 16.45, "c": [17.0, 18.8, 19.73]},
+  {"start": 21.38, "c": [21.4, 21.95]},
+  {"start": 22.28, "c": [23.3, 24.0, 25.55, 27.34]},
+  {"start": 28.6, "c": [29.3, 30.34, 31.35]}
+ ]
+}
