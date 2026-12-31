@@ -1,8 +1,8 @@
 // Serves the replay. No API key, no model calls, no writes.
 // Set SITE_PASSWORD to make visitors enter it (any user name works).
 const http = require("http"), fs = require("fs"), path = require("path"), crypto = require("crypto");
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png" };
-const files = { "/": "index.html", "/data.json": "data.json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4" };
+const files = { "/": "index.html", "/data.json": "data.json", "/heist.mp4": "heist.mp4", "/poster.jpg": "poster.jpg" };
 for (const f of fs.readdirSync(path.join(__dirname, "shots"))) files[`/shots/${f}`] = `shots/${f}`;
 
 // A second lock: test data never runs on Railway, whatever was uploaded.
@@ -27,8 +27,17 @@ http.createServer((req, res) => {
   // Only files on this list can be served.
   const file = Object.hasOwn(files, url) ? files[url] : null;
   if (!file || !["GET", "HEAD"].includes(req.method)) return res.writeHead(404).end("Not found");
-  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)], "X-Content-Type-Options": "nosniff",
-    "Cache-Control": file.endsWith(".png") ? "public, max-age=86400" : "no-cache" });
+  const full = path.join(__dirname, file), size = fs.statSync(full).size, kind = path.extname(file);
+  const headers = { "Content-Type": TYPES[kind], "X-Content-Type-Options": "nosniff", "Accept-Ranges": "bytes",
+    "Cache-Control": kind === ".png" ? "public, max-age=86400" : kind === ".html" || kind === ".json" ? "no-cache" : "public, max-age=600" };
+  // Browsers fetch video in pieces, and Safari won't play it any other way.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+  let start = 0, end = size - 1;
+  if (range && (range[1] || range[2])) {
+    if (range[1]) { start = +range[1]; if (range[2]) end = Math.min(+range[2], end); } else start = Math.max(0, size - +range[2]);
+    if (start > end) return res.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
+    res.writeHead(206, { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+  } else res.writeHead(200, { ...headers, "Content-Length": size });
   if (req.method === "HEAD") return res.end();
-  fs.createReadStream(path.join(__dirname, file)).pipe(res);
+  const stream = fs.createReadStream(full, { start, end }); stream.on("error", () => res.destroy()); res.on("close", () => stream.destroy()); stream.pipe(res);
 }).listen(process.env.PORT || 4100, () => console.log(`Heist replay on port ${process.env.PORT || 4100}`));
