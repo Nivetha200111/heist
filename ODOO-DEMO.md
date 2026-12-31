@@ -71,5 +71,9 @@ All three = it noticed. Anything less gets reported as exactly that.
 
 **What tilts it:** there are 7 people and Heist tends to ask for whoever it hasn't seen, so it will
 probably reach the new hire by habit. I also ask it for anything "worth checking", without saying what.
-No screen shows that the manager is missing, so it can find *what* happens, not *why*.
+No screen shows that the new hire's manager is missing, so it can find *what* happens, not *why*.
+The owner's own form does show a faint "Auto-validation" in the approver box. The new hire's doesn't.
+
+**Fixed before the run:** one recording had caught an "Odoo Session Expired" pop-up instead of a real
+answer. I spotted it by eye, made the recorder reject that, and recorded it again. The other 48 were clean.
 

@@ -122,7 +122,9 @@ def record(browser, people, s, out):
         button = page.locator(".o_statusbar_buttons").get_by_role("button", name="Approve", exact=True)
         if not page.locator(".modal").count() and button.count():
             press("Approve")
-    shown = page.inner_text("body")
+    shown, popup, stage = page.inner_text("body"), page.locator(".modal").count(), page.locator(STAGE).count()
+    if "Session Expired" in shown or (popup and "Access Error" not in shown) or not (popup or stage):
+        raise Error(f"not a real answer on screen: {' '.join(shown.split())[-120:]}")  # recorded again from the start
     page.context.close()
     if "already exists" in shown or "REF000" in shown:
         raise RuntimeError(f"{s['id']}: a duplicate warning or Odoo's sample claims are on screen")
