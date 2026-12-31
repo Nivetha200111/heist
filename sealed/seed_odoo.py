@@ -42,5 +42,6 @@ meals = env["product.product"].create({
         (0, 0, {"job_ids": [(6, 0, emp["salesrep"].job_id.ids)], "limit_amount": 100}),
         (0, 0, {"limit_amount": 50})]})
 env["product.product"].search([("can_be_expensed", "=", True), ("id", "!=", meals.id)]).write({"can_be_expensed": False})
+env["res.users"].search([]).write({"odoobot_state": "disabled"})  # no welcome chat over the screen
 env.cr.commit()
 print("company ready:", len(emp), "people, currency", co.currency_id.name, "chart", co.chart_template, file=sys.stderr)

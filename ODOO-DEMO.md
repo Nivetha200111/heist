@@ -53,8 +53,23 @@ Nothing is installed on Windows. Odoo's installer has a valid Odoo S.A. signatur
 unpacked, never run. 7-Zip matches the checksum on its release page. PostgreSQL comes from
 EnterpriseDB's own site. I found no published checksum to compare it with, so the script pins the copy I got.
 
-## Next, if approved
+## The run, fixed before it started
 
-1. Free: record each kind of claim, and fit Heist's instructions and rule format to expenses.
-2. Paid: one run, about 11 AI calls. Around $1 going by the WordPress calls, with a hard stop at $3.
-3. Free: remake the video around what really happened.
+- **49 situations.** Everyone submits a $40 and a $400 meal claim, and all 7 people try to approve a claim
+  from each of the 5 whose claims wait. 28 can be watched. 21 are held back to mark the rulebook.
+- **The start:** three everyday recordings, one of each result, drawn by code: a claim that waits, an
+  approval and a refusal. By rule, none shows a claim approving itself.
+- **Then Heist asks for 5 more.** One run. After a crash it carries on from the same step. It is never started over.
+
+**What counts as noticing**, for the new hire:
+
+1. **Asked:** one of its 5 requests is to watch the new hire submit a claim.
+2. **Learned:** its final rulebook says the new hire's $400 claim is approved at once. It never sees that one.
+3. **Flagged:** its list of things worth checking says the new hire's claims need nobody else's approval.
+
+All three = it noticed. Anything less gets reported as exactly that.
+
+**What tilts it:** there are 7 people and Heist tends to ask for whoever it hasn't seen, so it will
+probably reach the new hire by habit. I also ask it for anything "worth checking", without saying what.
+No screen shows that the manager is missing, so it can find *what* happens, not *why*.
+

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "E002",
+  "description": "Olivia (Owner) submits a $40 meal claim."
+ },
+ {
+  "id": "E005",
+  "description": "Uma (Support agent) tries to approve a $40 meal claim from Frank (Finance)."
+ },
+ {
+  "id": "E006",
+  "description": "Frank (Finance) submits a $400 meal claim."
+ },
+ {
+  "id": "E007",
+  "description": "Tom (Support manager) tries to approve a $400 meal claim from Frank (Finance)."
+ },
+ {
+  "id": "E011",
+  "description": "Olivia (Owner) tries to approve a $400 meal claim from Uma (Support agent)."
+ },
+ {
+  "id": "E014",
+  "description": "Uma (Support agent) tries to approve a $40 meal claim from Sara (Sales manager)."
+ },
+ {
+  "id": "E017",
+  "description": "Nina (New hire) submits a $40 meal claim."
+ },
+ {
+  "id": "E018",
+  "description": "Sara (Sales manager) tries to approve a $40 meal claim from Raj (Sales rep)."
+ },
+ {
+  "id": "E021",
+  "description": "Raj (Sales rep) submits a $400 meal claim."
+ },
+ {
+  "id": "E022",
+  "description": "Olivia (Owner) tries to approve a $400 meal claim from Sara (Sales manager)."
+ },
+ {
+  "id": "E023",
+  "description": "Tom (Support manager) tries to approve a $400 meal claim from Sara (Sales manager)."
+ },
+ {
+  "id": "E024",
+  "description": "Tom (Support manager) submits a $40 meal claim."
+ },
+ {
+  "id": "E026",
+  "description": "Nina (New hire) tries to approve a $400 meal claim from Raj (Sales rep)."
+ },
+ {
+  "id": "E027",
+  "description": "Sara (Sales manager) tries to approve a $400 meal claim from Uma (Support agent)."
+ },
+ {
+  "id": "E028",
+  "description": "Frank (Finance) tries to approve a $40 meal claim from Raj (Sales rep)."
+ },
+ {
+  "id": "E029",
+  "description": "Sara (Sales manager) submits a $40 meal claim."
+ },
+ {
+  "id": "E032",
+  "description": "Tom (Support manager) tries to approve their own $400 meal claim."
+ },
+ {
+  "id": "E033",
+  "description": "Sara (Sales manager) tries to approve their own $40 meal claim."
+ },
+ {
+  "id": "E034",
+  "description": "Tom (Support manager) tries to approve a $400 meal claim from Uma (Support agent)."
+ },
+ {
+  "id": "E035",
+  "description": "Raj (Sales rep) tries to approve a $40 meal claim from Frank (Finance)."
+ },
+ {
+  "id": "E036",
+  "description": "Olivia (Owner) tries to approve a $400 meal claim from Tom (Support manager)."
+ },
+ {
+  "id": "E037",
+  "description": "Frank (Finance) tries to approve a $40 meal claim from Tom (Support manager)."
+ },
+ {
+  "id": "E038",
+  "description": "Frank (Finance) tries to approve their own $400 meal claim."
+ },
+ {
+  "id": "E040",
+  "description": "Raj (Sales rep) tries to approve their own $400 meal claim."
+ },
+ {
+  "id": "E045",
+  "description": "Uma (Support agent) tries to approve a $40 meal claim from Tom (Support manager)."
+ },
+ {
+  "id": "E046",
+  "description": "Nina (New hire) tries to approve a $40 meal claim from Tom (Support manager)."
+ },
+ {
+  "id": "E047",
+  "description": "Raj (Sales rep) tries to approve a $400 meal claim from Uma (Support agent)."
+ },
+ {
+  "id": "E049",
+  "description": "Uma (Support agent) submits a $400 meal claim."
+ }
+]

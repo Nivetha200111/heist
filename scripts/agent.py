@@ -9,7 +9,7 @@ import json
 import threading
 import time
 
-from rounds import POOL_RECORDINGS, ROUND, RUNS, WORDPRESS
+from rounds import ODOO, POOL_RECORDINGS, ROUND, RUNS, WORDPRESS
 from rule_map import ACTIONS, PAGES, PEOPLE, REASONS, SCHEMA, facts, problems
 
 MODEL, EFFORT, MAX_TOKENS = "claude-opus-5-6", "medium", 32000
@@ -17,7 +17,7 @@ MODEL, EFFORT, MAX_TOKENS = "claude-opus-5-6", "medium", 32000
 PRICE = {"input": 4.00, "cache_write": 5.00, "cache_read": 0.20, "output": 20.00}
 # Round 2's budget covers trying out the new asker too. WordPress has $19 in all: at most $3
 # for practice, and the tests that count get whatever practice didn't use.
-BUDGET = {1: 60.00, 2: 15.00, 3: 19.00, 30: 3.00}[ROUND]
+BUDGET = {1: 60.00, 2: 15.00, 3: 19.00, 30: 3.00, 4: 3.00}[ROUND]
 if ROUND == 3:
     _practice = RUNS.with_name("wordpress-practice") / "calls.jsonl"
     if _practice.exists():
@@ -211,3 +211,5 @@ def ask_2(client, ledger, label, rule_map, watched, choices, earlier, left, trie
 
 if WORDPRESS:
     from words_wordpress import ASKER_2, LEARNER, table  # noqa: E402, F811
+if ODOO:
+    from words_odoo import ASKER_2, LEARNER, table  # noqa: E402, F811

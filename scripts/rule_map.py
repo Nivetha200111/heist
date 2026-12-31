@@ -15,7 +15,7 @@ import re
 
 import jsonschema
 
-from rounds import WORDPRESS
+from rounds import ODOO, WORDPRESS
 
 ACTIONS = ["edit", "move"]
 PAGES = ["Volcano", "Comet", "Glacier", "Harbour", "Lantern", "Orchid"]
@@ -98,3 +98,5 @@ def predict(rule_map, scenario):
 
 if WORDPRESS:  # its own format and its own way of reading a scenario
     from rule_map_wordpress import SCHEMA, applies, facts, predict, problems  # noqa: E402, F401
+if ODOO:
+    from rule_map_odoo import SCHEMA, applies, facts, predict, problems  # noqa: E402, F401
