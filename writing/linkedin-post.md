@@ -14,13 +14,13 @@ Study 1, the software behind Wikipedia: 84.6% against 83.8%. It failed. The part
 
 I fixed that, drew new hidden rules and ran it again.
 
-Study 2, same app, fresh rules: 98.3% against 83.3%, ahead in 5 of 5 runs. In every run its first request was to watch the administrator, because that screen spells out who is allowed. I never told it to.
+Study 2, same app, fresh rules: 98.3% against 83.3%, ahead in 5 of 5 runs. In every run its first request was to watch the administrator, because that screen spells out who is allowed. I hadn't named the administrator. I had told it that some people reach screens that spell a rule out.
 
 Study 3, WordPress: 80.6% against 70.6%, ahead in 9 of 10 runs.
 
 Across all 20 scored runs, choosing won 16, tied 2 and lost 2. Total model cost: $43.12.
 
-One more run, on Odoo expense software. I left one setting empty on purpose, so a new hire's claims approved themselves. The agent watched three ordinary claims, asked to see the new hire's, and flagged it: "Nina's $40 claim was approved the moment she submitted it, with herself recorded as approver."
+One more run, a demo on Odoo expense software. I left one setting empty on purpose, so a new hire's claims approved themselves. Claude already knows how Odoo works in general. It couldn't know who at this company was slipping through. It watched three ordinary claims, asked to see the new hire's, and flagged it: "Nina's $40 claim was approved the moment she submitted it, with herself recorded as approver..."
 
 Where I think it helps: finance teams checking who can really approve what, teams writing down what an old system does before replacing it, and security teams checking an account before an AI agent gets it.
 

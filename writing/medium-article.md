@@ -77,7 +77,7 @@ The learning worked. From eight recordings, either agent predicted about 84% of 
 
 When I went through the saved runs, one rule explained most of it. Anyone could edit a page called Volcano, but only trusted editors could move it. In all five runs, the choosing agent got the same four Volcano questions wrong. That was 20 of its 37 mistakes. In none of those runs had it asked to see anyone move Volcano. It assumed an ordinary page and was 70% to 90% sure. In three runs its own notes said it was unsure about Volcano, and it asked about something else anyway.
 
-The cause was a design mistake of mine. The part that chose what to watch only saw the rulebook as text. It never saw the screenshots.
+I worked this out after seeing the results, so it's a lead and not a finding. But one design choice of mine stood out. The part that chose what to watch only saw the rulebook as text. It never saw the screenshots.
 
 ## What I changed
 
@@ -107,7 +107,7 @@ Three more picks, one page each: 31, 35, 42. It saves its last pick for one open
 
 The random agent, with the same model and the same start, finishes on 41.
 
-Across the five runs, 17 of its 25 requests were to watch the administrator, including the first request every time. When someone who is allowed in opens a locked page's move form, MediaWiki shows a notice naming who may edit and who may move it. People who are refused only learn that the page is locked. One recording of the right person can settle a whole page. I never told it to pick the administrator.
+Across the five runs, 17 of its 25 requests were to watch the administrator, including the first request every time. When someone who is allowed in opens a locked page's move form, MediaWiki shows a notice naming who may edit and who may move it. People who are refused only learn that the page is locked. One recording of the right person can settle a whole page. I never told it to pick the administrator. I did tell it, after Study 1, that some people reach screens that spell a rule out.
 
 ## Study 3: WordPress. It passed, with a caveat.
 

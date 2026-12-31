@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Heist article, ready to paste into Medium</title><style>body{max-width:720px;margin:40px auto;padding:0 20px;font:19px/1.6 Georgia,serif;color:#111}h1{font:700 34px/1.2 Georgia,serif}h2{font:700 24px/1.3 Georgia,serif;margin-top:36px}pre{background:#f4f4f4;padding:14px;overflow-x:auto;font:14px/1.5 Consolas,monospace}blockquote{border-left:3px solid #111;margin:0;padding-left:18px;font-style:italic}</style></head><body>
+<h1>I built an AI agent that works out an app's hidden rules by watching. The first version failed.</h1>
+<p><em>What it took to make an agent choose what to watch next, and how I tested whether choosing helps at all.</em></p>
+<p>Every app has rules nobody wrote down. Who can approve this expense? Who can edit that page? Who can publish? The answers sit in settings someone chose years ago, and most teams only find out when something goes wrong.</p>
+<p>New people learn those rules by watching others work, then asking the right question. I wanted to know if an AI agent could learn the same way. So I built one. It's called Heist.</p>
+<p>This is the full write-up: how it works, how I tested it, the test it failed, what I changed, and what the results do and don't show.</p>
+<ul>
+<li>Watch a real run, replayed: <a href="https://replay-production-67a922b1.up.railway.app">https://replay-production-67a922b1.up.railway.app</a></li>
+<li>Code: <a href="https://github.com/Nivetha200111/heist">https://github.com/Nivetha200111/heist</a></li>
+</ul>
+<h2>What Heist does</h2>
+<p>Heist runs a loop with four parts.</p>
+<p><strong>1. Record.</strong> A Playwright script signs in to the app as one person, tries one thing, and saves a screenshot at each step plus a plain log of what was clicked. The log never says how it turned out. The screenshots show that, the way they would to a person watching.</p>
+<p><strong>2. Learn.</strong> Claude Opus 5.6 reads the recordings and returns a rulebook as structured JSON. Every rule carries a confidence, and the agent also lists what it hasn't seen. Here is one real rule it wrote, about a new hire in an expense app:</p>
+<pre><code>
+{
+  "in_words": "Nina may have no approver set yet, so her claims are approved as soon as she submits them.",
+  "actions": ["submit"],
+  "claimants": ["Nina (New hire)"],
+  "outcome": "approved",
+  "confidence": 0.5
+}
+</code></pre>
+<p><strong>3. Ask.</strong> A second prompt gets the recordings, the current rulebook and a numbered list of recordings it could watch next. It has to name its biggest unknown, compare at least four options by how many open questions each might settle, pick one, and say what it expects to see.</p>
+<p><strong>4. Check.</strong> The agent never marks its own work. Plain Python applies the rulebook to situations the agent has never seen and compares each prediction with what the real app did. A prediction only counts if the reason matches too: "refused because the page is protected" is a different answer from "refused because the account is too new".</p>
+<p>Then it goes round again.</p>
+<h2>The question I was testing</h2>
+<p>Learning rules from recordings is the easy half. The half I cared about is the asking. With the same number of recordings, do the ones the agent asks for give a more accurate rulebook than random ones?</p>
+<p>That gives a clean experiment:</p>
+<ul>
+<li>Two agents use the same model and the same prompts for learning.</li>
+<li>Both start from the same three recordings.</li>
+<li>Each gets five more. One is dealt them at random. The other chooses.</li>
+<li>Both are scored on a hidden exam of unseen situations.</li>
+</ul>
+<p>I'll call them the random agent and the choosing agent.</p>
+<h2>How I kept the test fair</h2>
+<p>I knew I'd be tempted to tune things until the numbers looked good, so I set rules for myself before running anything.</p>
+<ul>
+<li><strong>The pass mark came first.</strong> It was written into the plan and pushed before each study. For the first two studies: the choosing agent had to beat random by 10 points on average and be ahead in at least 4 of 5 runs.</li>
+<li><strong>Code drew the hidden rules.</strong> A script picked each app's settings at random, so I couldn't choose ones that favoured the agent.</li>
+<li><strong>The answer key was sealed.</strong> The app's source and the true rules live in a folder the agent's code never reads. Exam recordings never enter the pool the agent picks from.</li>
+<li><strong>No AI judge.</strong> Scoring is deterministic Python. After each study I rescored every saved rulebook with separately written code and got the same numbers.</li>
+<li><strong>Spending had a hard stop in code.</strong> Each study had a dollar cap that the runner enforced.</li>
+</ul>
+<p>I also ran a simulation before each study to estimate how often a near-perfect agent would pass by skill and how often a useless one would pass by luck. That changed two design choices before any real run: six pages instead of eight, and judging after five extra recordings instead of ten. Both changes are recorded in the plan.</p>
+<h2>Study 1: the software behind Wikipedia. It failed.</h2>
+<p>I ran my own private copy of MediaWiki, the software behind Wikipedia, with settings drawn by code: which pages are locked and for whom, how old an account must be, how many edits it needs. Ten kinds of user, six pages, two actions. That gives 120 situations. 72 went into the pool and 48 were held back as the exam.</p>
+<p>The result after five extra recordings:</p>
+<ul>
+<li>Choosing agent: <strong>84.6%</strong></li>
+<li>Random agent: <strong>83.8%</strong></li>
+<li>Lead: 0.8 points, where 10 were needed</li>
+<li>Ahead in 2 of 5 runs, with 1 tie and 2 behind</li>
+</ul>
+<p>It failed. The original rule, judged at ten recordings, would have failed too.</p>
+<p>The learning worked. From eight recordings, either agent predicted about 84% of 48 unseen situations exactly, with the reason. What made no difference was who picked the recordings.</p>
+<p>When I went through the saved runs, one rule explained most of it. Anyone could edit a page called Volcano, but only trusted editors could move it. In all five runs, the choosing agent got the same four Volcano questions wrong. That was 20 of its 37 mistakes. In none of those runs had it asked to see anyone move Volcano. It assumed an ordinary page and was 70% to 90% sure. In three runs its own notes said it was unsure about Volcano, and it asked about something else anyway.</p>
+<p>I worked this out after seeing the results, so it's a lead and not a finding. But one design choice of mine stood out. The part that chose what to watch only saw the rulebook as text. It never saw the screenshots.</p>
+<h2>What I changed</h2>
+<p>Four things, all in the asking step:</p>
+<ol>
+<li>It now sees the screenshots it has already watched.</li>
+<li>It has to compare at least four options and estimate how many open questions each would settle.</li>
+<li>It's told that some people reach screens that spell a rule out, and to think about what each screen would show.</li>
+<li>It plans all its remaining picks as a set, leaving room both for unknowns that belong to one page and for limits that apply everywhere.</li>
+</ol>
+<p>Then I locked the code, drew <strong>new</strong> hidden rules, recorded everything again, and reran the study. The first set of rules was known by then, so reusing it would have proved nothing. Study 1 stays failed.</p>
+<h2>Study 2: same app, fresh rules. It passed.</h2>
+<ul>
+<li>Choosing agent: <strong>98.3%</strong></li>
+<li>Random agent: <strong>83.3%</strong></li>
+<li>Lead: 15 points, where 10 were needed</li>
+<li>Ahead in 5 of 5 runs</li>
+</ul>
+<p>Here is one run, which is the one the video replays.</p>
+<p>The agent starts with three recordings and writes six rules. On the hidden exam it gets 25 of 48. Its biggest unknown, in its own words: "Nobody has opened Volcano, Comet, Harbour or Orchid, so their protection against edits and moves is unknown."</p>
+<p>It compares its options and asks to watch the administrator move Volcano. It predicts that a notice there will say who is allowed. The notice is there. The rulebook goes from 6 rules to 11 and the score to 29.</p>
+<p>Three more picks, one page each: 31, 35, 42. It saves its last pick for one open question, how new an account can be, and finishes on 48 of 48.</p>
+<p>The random agent, with the same model and the same start, finishes on 41.</p>
+<p>Across the five runs, 17 of its 25 requests were to watch the administrator, including the first request every time. When someone who is allowed in opens a locked page's move form, MediaWiki shows a notice naming who may edit and who may move it. People who are refused only learn that the page is locked. One recording of the right person can settle a whole page. I never told it to pick the administrator. I did tell it, after Study 1, that some people reach screens that spell a rule out.</p>
+<h2>Study 3: WordPress. It passed, with a caveat.</h2>
+<p>WordPress is a harder test because no screen explains its rules. It only says you're not allowed. A simulation suggested there was less to win, so I set a lower bar before running anything, 5 points and ahead in 8 of 10, and doubled the runs to ten.</p>
+<p>80 situations: 48 in the pool, 32 in the exam.</p>
+<ul>
+<li>Choosing agent: <strong>80.6%</strong></li>
+<li>Random agent: <strong>70.6%</strong></li>
+<li>Lead: 10 points</li>
+<li>Ahead in 9 of 10 runs, with 1 tie</li>
+</ul>
+<p>The caveat matters. 49 of its 50 requests were for a team it hadn't watched yet. A fixed habit of "watch whoever you've seen least" would probably do about as well. So this study shows that choosing beats random. It doesn't show that the agent chooses better than a simple rule would.</p>
+<p>It also still got about one answer in five wrong. In all ten runs it missed that one team could trash other people's posts without being able to edit them. WordPress never explains that, and the agent assumed the rules would be sensible.</p>
+<h2>A case study: the new hire who approves her own expenses</h2>
+<p>Wiki pages are a hard sell, so I set up something closer to work. I installed Odoo, real business software, built a made-up company of seven people, and left one setting empty on purpose: the new hire has no approver.</p>
+<p>In Odoo, that means her expense claims approve themselves the moment she submits them.</p>
+<p>The agent watched three ordinary claims. Its rulebook already suspected the gap, at 0.5 confidence. Over five picks it asked to watch the new hire submit a $40 meal claim, and its confidence went to 0.93. It then flagged this, word for word:</p>
+<blockquote>"Nina's $40 claim was approved the moment she submitted it, with herself recorded as approver, apparently because she has no approver set."</blockquote>
+<p>This run is a demonstration and I don't count it as a score. Claude already knows how Odoo usually works. After the first three recordings its rulebook got all 21 held-back situations right, before it had asked for anything. What it couldn't know from memory was who at this company was slipping through. It had a suspicion, asked for the recording that would settle it, and came back with the evidence.</p>
+<h2>All 20 scored runs</h2>
+<ul>
+<li>Study 1, Wikipedia's software: 84.6% against 83.8%. Failed.</li>
+<li>Study 2, same app, fresh rules: 98.3% against 83.3%. Passed.</li>
+<li>Study 3, WordPress: 80.6% against 70.6%. Passed.</li>
+</ul>
+<p>Across all 20 runs the choosing agent won 16, tied 2 and lost 2. Every Claude API call in the project, including practice runs and try-outs, cost $43.12.</p>
+<h2>Limits</h2>
+<ul>
+<li>Two apps, both private copies with settings I drew at random. Twenty scored runs is a small sample.</li>
+<li>Several things changed between the failed version and the passing one, so I can't say which change mattered most.</li>
+<li>I improved the asking step on the same app, using its old rules. Fresh rules guard against memorising answers, but the app's habits were familiar by then.</li>
+<li>On WordPress, a simple habit may explain most of the win.</li>
+<li>The model knows these apps in general. The secret was always the settings, never the software.</li>
+</ul>
+<h2>Where this could be useful</h2>
+<ul>
+<li><strong>Finance and audit teams:</strong> check who can really approve what, and find gaps like the one above.</li>
+<li><strong>Teams replacing an old system:</strong> write down what the old system really lets people do before it's switched off.</li>
+<li><strong>Security teams:</strong> see what an account can really do before an AI agent is given one.</li>
+</ul>
+<h2>What I'd tell another engineer building agents</h2>
+<ul>
+<li><strong>Write the pass mark before you run anything.</strong> It's the only thing that stopped me from explaining away the first result.</li>
+<li><strong>Let the failure stand.</strong> Study 1 is still on the page as failed. The fix only counts because it had to pass a new test.</li>
+<li><strong>Always run a baseline with the same model.</strong> Without the random agent, 98% would have looked like the agent's doing. Random recordings alone reached 83%.</li>
+<li><strong>Don't let the model mark itself.</strong> Deterministic scoring took an afternoon and removed a whole class of doubt.</li>
+<li><strong>Give the deciding step the same evidence as the learning step.</strong> My agent failed because the part that chose what to watch couldn't see.</li>
+<li><strong>Read the saved runs.</strong> The reason for the failure was sitting in the agent's own notes.</li>
+</ul>
+<h2>How it's built</h2>
+<ul>
+<li><strong>Python</strong> for the runner, the scorer and the checks</li>
+<li><strong>Playwright</strong> to drive each app and take the recordings</li>
+<li><strong>Claude Opus 5.6</strong> at medium effort, with structured outputs for the rulebook and the choice</li>
+<li><strong>MediaWiki 1.47, WordPress and Odoo 20</strong>, all running locally</li>
+<li>A static results page on Railway, with a replay video rendered from the saved runs</li>
+</ul>
+<p>The run you see in the video is replayed from saved files: the screens the agent was shown, and what it wrote at each step.</p>
+<ul>
+<li>Results and the replay: <a href="https://replay-production-67a922b1.up.railway.app">https://replay-production-67a922b1.up.railway.app</a></li>
+<li>Code: <a href="https://github.com/Nivetha200111/heist">https://github.com/Nivetha200111/heist</a></li>
+</ul>
+<p>It's a personal project and I'm still testing it. Next I want to try an app the model doesn't already know, and run the simple-habit baseline on the real apps. If you work on agents or evals, I'd like to hear what you would test next.</p>
+</body></html>
