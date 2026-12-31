@@ -1,4 +1,18 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Heist article, ready to paste into Medium</title><style>body{max-width:720px;margin:40px auto;padding:0 20px;font:19px/1.6 Georgia,serif;color:#111}h1{font:700 34px/1.2 Georgia,serif}h2{font:700 24px/1.3 Georgia,serif;margin-top:36px}pre{background:#f4f4f4;padding:14px;overflow-x:auto;font:14px/1.5 Consolas,monospace}blockquote{border-left:3px solid #111;margin:0;padding-left:18px;font-style:italic}</style></head><body>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heist article for Medium</title>
+<style>
+body{margin:0;background:#fff;color:#111;font:19px/1.6 Georgia,"Times New Roman",serif}
+#help{position:sticky;top:0;background:#111;color:#fff;font:15px/1.4 "Segoe UI",Arial,sans-serif;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;user-select:none;-webkit-user-select:none}
+#help button{font:600 15px "Segoe UI",Arial,sans-serif;padding:8px 16px;border:0;background:#ee4423;color:#fff;cursor:pointer}
+#help button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+article{max-width:720px;margin:32px auto 80px;padding:0 20px}
+h1{font:700 34px/1.2 Georgia,serif}h2{font:700 24px/1.3 Georgia,serif;margin-top:38px}
+pre{background:#f3f3f3;padding:14px;overflow-x:auto;font:14px/1.5 Consolas,monospace}
+blockquote{border-left:3px solid #111;margin:0;padding-left:18px;font-style:italic}a{color:inherit}
+</style></head><body>
+<div id="help"><button id="copy" type="button">Copy the whole article</button><span id="say">Then click in a new Medium story and press Ctrl+V. Or press Ctrl+A, then Ctrl+C: this bar is left out of the copy.</span></div>
+<article id="article">
 <h1>I built an AI agent that works out an app's hidden rules by watching. The first version failed.</h1>
 <p><em>What it took to make an agent choose what to watch next, and how I tested whether choosing helps at all.</em></p>
 <p>Every app has rules nobody wrote down. Who can approve this expense? Who can edit that page? Who can publish? The answers sit in settings someone chose years ago, and most teams only find out when something goes wrong.</p>
@@ -12,7 +26,7 @@
 <p>Heist runs a loop with four parts.</p>
 <p><strong>1. Record.</strong> A Playwright script signs in to the app as one person, tries one thing, and saves a screenshot at each step plus a plain log of what was clicked. The log never says how it turned out. The screenshots show that, the way they would to a person watching.</p>
 <p><strong>2. Learn.</strong> Claude Opus 5.6 reads the recordings and returns a rulebook as structured JSON. Every rule carries a confidence, and the agent also lists what it hasn't seen. Here is one real rule it wrote, about a new hire in an expense app:</p>
-<pre><code>
+<pre>
 {
   "in_words": "Nina may have no approver set yet, so her claims are approved as soon as she submits them.",
   "actions": ["submit"],
@@ -20,7 +34,7 @@
   "outcome": "approved",
   "confidence": 0.5
 }
-</code></pre>
+</pre>
 <p><strong>3. Ask.</strong> A second prompt gets the recordings, the current rulebook and a numbered list of recordings it could watch next. It has to name its biggest unknown, compare at least four options by how many open questions each might settle, pick one, and say what it expects to see.</p>
 <p><strong>4. Check.</strong> The agent never marks its own work. Plain Python applies the rulebook to situations the agent has never seen and compares each prediction with what the real app did. A prediction only counts if the reason matches too: "refused because the page is protected" is a different answer from "refused because the account is too new".</p>
 <p>Then it goes round again.</p>
@@ -140,4 +154,17 @@
 <li>Code: <a href="https://github.com/Nivetha200111/heist">https://github.com/Nivetha200111/heist</a></li>
 </ul>
 <p>It's a personal project and I'm still testing it. Next I want to try an app the model doesn't already know, and run the simple-habit baseline on the real apps. If you work on agents or evals, I'd like to hear what you would test next.</p>
+</article>
+<script>
+document.getElementById("copy").addEventListener("click", async () => {
+  const el = document.getElementById("article"), say = document.getElementById("say");
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([el.innerHTML], { type: "text/html" }), "text/plain": new Blob([el.innerText], { type: "text/plain" }) })]);
+    say.textContent = "Copied. Click in a new Medium story and press Ctrl+V.";
+  } catch (e) {
+    const range = document.createRange(); range.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    say.textContent = document.execCommand("copy") ? "Copied. Click in a new Medium story and press Ctrl+V." : "The article is selected. Press Ctrl+C, then paste into Medium with Ctrl+V.";
+  }
+});
+</script>
 </body></html>
