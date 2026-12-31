@@ -1,6 +1,6 @@
 # Demo: expense approvals in Odoo
 
-**Status, 31 December 2026: Odoo runs here and the rules below are checked. No AI has seen any of it, and nothing has been spent.**
+**Status, 31 December 2026: the one run is done. Heist spotted the new hire, but it already knew how Odoo works. See [RESULT-ODOO.md](RESULT-ODOO.md).**
 
 This is a demo, not a third pass-or-fail test. The two tests are in [RESULT2.md](RESULT2.md) and
 [RESULT-WORDPRESS.md](RESULT-WORDPRESS.md).

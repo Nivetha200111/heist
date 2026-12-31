@@ -11,7 +11,8 @@ was 98% right, against 83% for random ones, and it was ahead in all 5 runs. See 
 Heist watches recordings of an app, works out the app's hidden rules, and asks
 for the exact recording that would clear up what it is least sure about.
 
-**Next: a demo on business software,** expense approvals in Odoo. See [ODOO-DEMO.md](ODOO-DEMO.md).
+**A demo on business software, Odoo:** it suspected a new hire's expenses were approving themselves, asked to
+see one, and confirmed it. It already knew how Odoo works, so this isn't a test. See [RESULT-ODOO.md](RESULT-ODOO.md).
 
 ## Status: kill test
 

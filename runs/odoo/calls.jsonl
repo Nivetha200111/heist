@@ -1,0 +1,11 @@
+{"call": "start", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 6474, "cache_read": 0, "output": 1769}, "cost": 0.06784, "seconds": 15.5}
+{"call": "ask 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 2463, "cache_write": 5845, "cache_read": 0, "output": 1103}, "cost": 0.06114, "seconds": 11.7}
+{"call": "asked 1", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1875, "cache_read": 6474, "output": 2476}, "cost": 0.06028, "seconds": 20.0}
+{"call": "ask 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 2945, "cache_write": 1875, "cache_read": 5845, "output": 1112}, "cost": 0.04456, "seconds": 14.4}
+{"call": "asked 2", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1874, "cache_read": 8349, "output": 2245}, "cost": 0.05603, "seconds": 17.7}
+{"call": "ask 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 3012, "cache_write": 1874, "cache_read": 7720, "output": 1698}, "cost": 0.05692, "seconds": 17.3}
+{"call": "asked 3", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1868, "cache_read": 10223, "output": 2394}, "cost": 0.05936, "seconds": 20.4}
+{"call": "ask 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 3117, "cache_write": 1868, "cache_read": 9594, "output": 1601}, "cost": 0.05575, "seconds": 17.2}
+{"call": "asked 4", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 1870, "cache_read": 12091, "output": 1968}, "cost": 0.05122, "seconds": 15.7}
+{"call": "ask 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 3032, "cache_write": 1870, "cache_read": 11462, "output": 2070}, "cost": 0.06517, "seconds": 21.4}
+{"call": "asked 5", "model": "claude-opus-5-6", "stop": "end_turn", "tokens": {"input": 23, "cache_write": 962, "cache_read": 13961, "output": 2442}, "cost": 0.05653, "seconds": 20.4}
