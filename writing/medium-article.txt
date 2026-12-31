@@ -162,7 +162,7 @@ What I'd tell another engineer building agents
 • Let the failure stand. Study 1 is still on the page as failed. The fix only counts because it had to pass a new test.
 • Always run a baseline with the same model. Without the random agent, 98% would have looked like the agent's doing. Random recordings alone reached 83%.
 • Don't let the model mark itself. Deterministic scoring took an afternoon and removed a whole class of doubt.
-• Give the deciding step the same evidence as the learning step. My agent failed because the part that chose what to watch couldn't see.
+• Give the deciding step the same evidence as the learning step. In my failed version, the part that chose what to watch couldn't see the screenshots.
 • Read the saved runs. The reason for the failure was sitting in the agent's own notes.
 
 How it's built
